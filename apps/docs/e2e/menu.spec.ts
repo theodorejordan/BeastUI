@@ -38,3 +38,23 @@ test('small: a click beside the drawer closes it', async ({ page }) => {
   await page.mouse.click(370, 400);
   await expect(drawer).toBeHidden();
 });
+
+test('wide: the menu opens with the current page in the middle of the column', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 500 });
+  await page.goto('/components/veil/');
+  const menu = page.getByRole('navigation', { name: 'Docs' });
+  const link = menu.getByRole('link', { name: 'Veil', exact: true });
+  const [box, at] = await Promise.all([menu.boundingBox(), link.boundingBox()]);
+  expect(await menu.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+  expect(Math.abs(at!.y + at!.height / 2 - (box!.y + box!.height / 2))).toBeLessThan(40);
+  // The page itself stays at the top.
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test('small: the drawer opens on the current page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 500 });
+  await page.goto('/components/veil/');
+  await page.getByRole('button', { name: 'Menu' }).click();
+  const drawer = page.getByRole('dialog', { name: 'Docs' });
+  await expect(drawer.getByRole('link', { name: 'Veil', exact: true })).toBeInViewport();
+});
