@@ -1,0 +1,136 @@
+---
+layout: ../../layouts/Docs.astro
+group: Data display
+title: Tabs
+description: Switch between panels of content that share one place. A mark slides under the selected tab.
+---
+import TabsDemo from '../../components/TabsDemo';
+import Pre from '../../components/Pre.astro';
+
+export const components = { pre: Pre };
+
+# Tabs
+
+<p class="docs-lead">Switch between panels of content that share one place. A mark slides under the selected tab.</p>
+
+<figure class="docs-demo">
+  <div class="docs-demo__stage"><TabsDemo client:visible /></div>
+</figure>
+
+## When to use it
+
+For a few views of one thing that the user reads one at a time: a project's files, its activity, its settings.
+
+- The choice filters or sorts one view: use a segmented control.
+- The user needs to compare what two tabs hold: show both on one page. Tabs hide what isn't selected ([GOV.UK](https://design-system.service.gov.uk/components/tabs/)).
+- Each view has its own address, or the choice moves to another page: use links in a `<nav>` with `aria-current="page"`, not tabs.
+
+## Examples
+
+### Disabled tab
+
+A tab that can't be opened right now fades and is skipped by the arrow keys.
+
+<figure class="docs-demo">
+  <div class="docs-demo__stage"><TabsDemo variant="disabled" client:visible /></div>
+</figure>
+
+### Many tabs
+
+When the tabs don't fit, the list scrolls sideways (swipe or trackpad) and keeps the selected tab in view: pick 2025, then press End. Keep tabs few and their labels short: past five or six, a select or a side menu reads better.
+
+<figure class="docs-demo">
+  <div class="docs-demo__stage"><TabsDemo variant="many" client:visible /></div>
+</figure>
+
+## How it behaves
+
+- The mark is the bold line, in ink (amber in `tool`).
+- In `playful` the tabs float as pills: no line, a tinted pill on hover, and a solid ink pill that slides to the selected tab.
+- A tab's panel is removed while another tab is selected; `keepMounted` keeps it, hidden.
+
+## Accessibility
+
+- [WAI-ARIA tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/): a screen reader says "Project, tab list, Files, tab, selected, 1 of 3".
+- One tab stop for the list: Tab lands on the selected tab, the arrow keys move between tabs (right to left too), Home and End go to the ends, and the next Tab goes to the panel.
+- By default an arrow key also selects the tab, as the pattern advises when panels show at once. With `activation="manual"`, the arrows only move focus and Enter or Space selects: use it when a panel takes time to load.
+- Every panel can take focus, so a panel without buttons or links is still reached by keyboard.
+- The selected tab has ink text **and** a 2px mark at 3:1, never colour alone. In forced colours the mark keeps showing.
+- Under "reduce motion", the mark jumps instead of sliding.
+
+## In HTML
+
+The CSS draws the tabs; switching panels and the keyboard need a script. Without the Preact component, write this markup and update `aria-selected`, `tabindex` and `hidden` from your own code.
+
+```html
+<div class="b-tabs" role="tablist" aria-label="Project">
+  <button class="b-tab" type="button" role="tab" id="t-files" aria-controls="p-files" aria-selected="true">Files</button>
+  <button class="b-tab" type="button" role="tab" id="t-activity" aria-controls="p-activity" aria-selected="false" tabindex="-1">Activity</button>
+</div>
+<div role="tabpanel" id="p-files" aria-labelledby="t-files" tabindex="0">…</div>
+<div role="tabpanel" id="p-activity" aria-labelledby="t-activity" tabindex="0" hidden></div>
+```
+
+| Markup | Effect |
+|---|---|
+| `class="b-tabs" role="tablist" aria-label="…"` | The list, its line and its name. |
+| `<button class="b-tab" type="button" role="tab">` | One tab. |
+| `aria-selected="true"` | The selected tab: ink text and the mark. The others take `tabindex="-1"`. |
+| `id` / `aria-controls` on the tab, `id` / `aria-labelledby` on the panel | Ties a tab to its panel, both ways. |
+| `disabled` on a tab | The tab fades. |
+| `role="tabpanel" tabindex="0"`, `hidden` when not selected | A panel. It has no class: its space and layout are the page's. |
+| `<span class="b-tabs__mark" aria-hidden="true">` + `data-mark` + `--b-tabs-x`, `--b-tabs-w` on the list | The sliding mark, placed by script. Without `data-mark`, the selected tab draws its own. |
+
+The list pulls itself out by 4px on each side (room for the focus ring, which a scrolling list would cut): the first tab's text lines up with the content under it.
+
+## In Preact
+
+Four parts, so the list and the panels can sit apart, e.g. tabs in a header and panels in the body. `<Tabs>` renders no element of its own.
+
+```tsx
+import { Tab, TabList, TabPanel, Tabs } from '@beastui/preact';
+
+<Tabs defaultValue="files">
+  <TabList label="Project">
+    <Tab value="files">Files</Tab>
+    <Tab value="activity">Activity</Tab>
+    <Tab value="settings">Settings</Tab>
+  </TabList>
+  <TabPanel value="files">…</TabPanel>
+  <TabPanel value="activity">…</TabPanel>
+  <TabPanel value="settings">…</TabPanel>
+</Tabs>
+```
+
+To keep the selected tab in your own state (the address, a saved choice), pass `value` and `onChange` instead of `defaultValue`.
+
+### Tabs
+
+| Prop | Type | Default | |
+|---|---|---|---|
+| `defaultValue` | `string` | | The tab selected first; the tabs then keep their own state. |
+| `value` | `string` | | The selected tab, controlled. Pass this or `defaultValue`. |
+| `onChange` | `(value) => void` | | Called when the user picks a tab. Required with `value`. |
+| `activation` | `'automatic' \| 'manual'` | `'automatic'` | Whether an arrow key selects the tab it moves to, or only focuses it. |
+
+### TabList
+
+| Prop | Type | Default | |
+|---|---|---|---|
+| `label` | `string` | required | What the tabs switch between, for a screen reader. |
+| `class` | `string` | | Extra classes, after `b-tabs`. |
+
+### Tab
+
+| Prop | Type | Default | |
+|---|---|---|---|
+| `value` | `string` | required | Ties the tab to the panel with the same value. |
+| `disabled` | `boolean` | `false` | Faded, skipped by the arrow keys. |
+
+### TabPanel
+
+| Prop | Type | Default | |
+|---|---|---|---|
+| `value` | `string` | required | The tab this panel belongs to. |
+| `keepMounted` | `boolean` | `false` | Keep the content while another tab is selected, hidden: what was typed in a form, a scroll position. By default it is removed. |
+| `class` | `string` | | Classes for the panel. |

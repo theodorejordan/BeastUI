@@ -55,6 +55,7 @@ Fonts are not bundled: load Inter Tight (300, 400, 500), Outfit (300) and IBM Pl
 | Menu | `<div class="b-menu" role="menu" popover="auto">`; parts `b-menu-item` (`role="menuitem"`, `data-tone="danger"`), `-group`, `-label`, `-separator` |
 | Popover | `<div class="b-popover" role="dialog" popover="auto">` |
 | Segmented control | `b-seg` |
+| Tabs | `b-tabs` (`role="tablist"`) with `b-tab` buttons (`role="tab"`, `aria-selected`); panels are plain `role="tabpanel"`; `b-tabs__mark` + `data-mark`, `--b-tabs-x`, `--b-tabs-w` = the sliding mark (needs a script) |
 | Table | `b-table`, with `data-grow` and `data-align` on cells |
 | Tag | `b-tag`, `data-variant="warn"` |
 | Tree | `b-tree` |

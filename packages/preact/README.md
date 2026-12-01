@@ -49,6 +49,7 @@ import { Button } from '@beastui/preact';
 | `Menu`, `MenuItem`, `MenuGroup`, `MenuSeparator` | the APG menu button keys (arrows, Home/End, letters), one highlight for pointer and keys, focus back to the button, placed and flipped in the top layer |
 | `Popover` | any content in a non-modal box, placed and flipped; `open`/`onOpenChange` to close it from inside |
 | `SegmentedControl` | One choice out of a few, with arrow keys |
+| `Tabs`, `TabList`, `Tab`, `TabPanel` | APG tabs keyboard (one tab stop, arrows, Home/End, RTL), automatic or manual activation, tab ↔ panel ids, sliding mark, list scrolls to the selected tab, `keepMounted` panels |
 | `SortHeader`, `useSort`, `useSelection`, `useDetail` | Sortable columns, row selection and detail rows for a `b-table` |
 | `Tree` | Nested items that fold, from data |
 

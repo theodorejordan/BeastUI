@@ -1,0 +1,159 @@
+/*
+ * Tabs: switch between panels of content that share one place.
+ *
+ * <div class="b-tabs" role="tablist" aria-label="Project">
+ *   <button class="b-tab" type="button" role="tab" id="t-files" aria-controls="p-files" aria-selected="true">Files</button>
+ *   <button class="b-tab" type="button" role="tab" id="t-activity" aria-controls="p-activity" aria-selected="false" tabindex="-1">Activity</button>
+ *   <span class="b-tabs__mark" aria-hidden="true"></span>
+ * </div>
+ * <div role="tabpanel" id="p-files" aria-labelledby="t-files" tabindex="0">…</div>
+ * <div role="tabpanel" id="p-activity" aria-labelledby="t-activity" tabindex="0" hidden></div>
+ *
+ * WAI-ARIA APG, tabs pattern. The keys (arrows, Home, End, one tab stop) come from
+ * @beastui/preact; this file only draws.
+ * One hairline under the list; the selected tab has ink text and a bold mark in the signal
+ * colour (ink, amber in tool) on that line.
+ * Playful: floating pills instead (owner review), the block at the end of this file. Still not
+ * the segmented control: no frame, and the selected tab is a solid ink pill, not an outline.
+ * The mark slides between tabs: @beastui/preact sets --b-tabs-x, --b-tabs-w and data-mark on the
+ * list, and data-jump when the value changed without the user. Without JS the selected tab draws
+ * its own mark.
+ *
+ * Foundations (04-foundations.md): the list is the large size (control + one step: 40 / 36 / 48),
+ * tabs are the control height inside it. The --b-tabs-air around them holds the focus ring, which
+ * a scrolling list would otherwise clip; the list gives it back with a negative margin, so the
+ * first tab's text lines up with the content under it.
+ */
+@import '../layers.css';
+
+@layer beast.components {
+  .b-tabs {
+    /* The focus ring's width plus its offset. */
+    --b-tabs-air: calc(var(--b-line-bold) + var(--b-space-0-5));
+
+    position: relative;
+    display: flex;
+    gap: var(--b-space-6);
+    height: calc(var(--b-size-control) + var(--b-size-step));
+    padding: var(--b-tabs-air);
+    margin-inline: calc(-1 * var(--b-tabs-air));
+    /* Too many tabs for the width: the list scrolls sideways, and the selected tab is brought
+       into view by the script. No scrollbar: it would sit on the line. */
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    /* The hairline, inset by the air so it ends where the content does. A background, not a
+       border, so it stays put while the tabs scroll over it. */
+    background: linear-gradient(var(--b-color-border-subtle) 0 0) center bottom /
+      calc(100% - 2 * var(--b-tabs-air)) var(--b-line-hair) no-repeat;
+  }
+
+  .b-tab {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--b-space-2);
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--b-color-text-muted);
+    font: var(--b-font-weight-medium) var(--b-font-size-2) / 1 var(--b-font-family-ui);
+    text-transform: var(--b-case);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--b-duration-1) var(--b-easing-move);
+
+    &:hover:not(:disabled),
+    &[aria-selected='true'] {
+      color: var(--b-color-text);
+    }
+
+    &:disabled {
+      opacity: var(--b-opacity-disabled);
+      cursor: not-allowed;
+    }
+
+    /* Without the script: the selected tab's own mark, on the list's line. A border, not a
+       fill, so forced colours keep it. */
+    .b-tabs:not([data-mark]) > &[aria-selected='true']::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      bottom: calc(-1 * var(--b-tabs-air));
+      border-top: var(--b-line-bold) solid var(--b-color-signal);
+    }
+  }
+
+  .b-tabs__mark {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: var(--b-tabs-w, 0px);
+    border-top: var(--b-line-bold) solid var(--b-color-signal);
+    transform: translateX(var(--b-tabs-x, 0px));
+    pointer-events: none;
+    transition:
+      transform var(--b-duration-3) var(--b-easing-move),
+      width var(--b-duration-3) var(--b-easing-move);
+
+    .b-tabs:not([data-mark]) > & {
+      display: none;
+    }
+    .b-tabs[data-jump] > & {
+      transition: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .b-tabs__mark {
+      transition: none;
+    }
+  }
+
+  /* Playful: floating pills (owner review). No line; the selected tab is a solid ink pill with
+     on-ink text (the primary button's pair, 4.5:1), a hovered one a tinted pill. A block of its
+     own, not tokens: the shape changes, not a value. The `to` limit stops at a nested theme, so
+     a core panel inside a playful page keeps the line. */
+  @scope ([data-theme='playful']) to ([data-theme]) {
+    .b-tabs {
+      gap: var(--b-space-1);
+      isolation: isolate;
+      background: none;
+    }
+
+    .b-tab {
+      z-index: 1;
+      padding-inline: var(--b-inset-control);
+      border-radius: var(--b-radius-tag);
+      /* The text swaps colour at once: faded, it would pass through the pill's own ink and
+         vanish while the pill slides in. */
+      transition: background-color var(--b-duration-1) var(--b-easing-move);
+
+      &:hover:not(:disabled, [aria-selected='true']) {
+        background: var(--b-color-hover);
+      }
+      /* :hover too, to outweigh the base hover rule (more specific), which would turn the text
+         back to ink on the ink pill under the pointer. */
+      &[aria-selected='true'],
+      &[aria-selected='true']:hover {
+        color: var(--b-color-on-ink);
+      }
+    }
+
+    /* The pill, behind the text. A border of its own colour as well as the fill: forced colours
+       drop the fill and keep the border. */
+    .b-tabs:not([data-mark]) > .b-tab[aria-selected='true']::after,
+    .b-tabs__mark {
+      inset-block: var(--b-tabs-air);
+      z-index: -1;
+      border: var(--b-line-bold) solid var(--b-color-text);
+      border-radius: var(--b-radius-tag);
+      background: var(--b-color-text);
+    }
+    .b-tabs:not([data-mark]) > .b-tab[aria-selected='true']::after {
+      inset: 0;
+    }
+  }
+}

@@ -103,12 +103,6 @@
       }
     }
   },
-  "color": {
-    "$type": "color",
-    "signal": {
-      "$value": "{color.play.green}"
-    }
-  },
   "duration": {
     "$type": "duration",
     "2": {

@@ -33,6 +33,8 @@ const PAIRS: Pair[] = [
   { what: 'Field text and placeholder', fg: v('text-muted'), bg: v('surface-card'), min: 4.5 },
   { what: 'Field error', fg: v('danger'), bg: v('surface-card'), min: 4.5 },
   { what: 'Checkbox mark', fg: v('on-ink'), bg: v('text'), min: 3 },
+  { what: 'Selected tab mark (signal)', fg: v('signal'), bg: v('surface'), min: 3 },
+  { what: 'Selected tab mark on a card ground', fg: v('signal'), bg: v('surface-card'), min: 3 },
   // Tags: ink on a tint, over each ground a row can have.
   ...(['surface', 'surface-raised', 'surface-card'] as const).map((ground) => ({
     what: `Tag on ${ground}`,

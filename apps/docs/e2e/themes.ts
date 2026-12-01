@@ -6,6 +6,7 @@ export const PAGES = [
   '/',
   '/components/button/',
   '/components/segmented-control/',
+  '/components/tabs/',
   '/components/field/',
   '/components/checkbox/',
   '/components/radio/',
