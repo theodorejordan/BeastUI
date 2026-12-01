@@ -50,6 +50,7 @@ Fonts are not bundled: load Inter Tight (300, 400, 500), Outfit (300) and IBM Pl
 | Skeleton | `<span class="b-skeleton">sample text</span>` or an empty `<div class="b-skeleton">` (one line); `data-shape="circle"`, `"block"`; `data-delay`. The app sets `aria-busy` on the region, `aria-hidden` on the shapes |
 | Alert | `<div class="b-alert">`; parts `b-alert__icon`, `__content`, `__title`, `__description`, `__actions`, `__close` (on a quiet icon button); `data-tone="danger"`, `"warning"` |
 | Notification | `<section class="b-notifications" popover="manual" data-placement="bottom-end">` > `ol.b-notifications__list` > `li.b-notification` > `.b-alert`; `[data-leaving]` fades out; `.b-notifications__announce` live regions out of sight |
+| Dropzone | `<div class="b-dropzone">`; parts `b-dropzone__media`, `__title`, `__description`, `__actions`, `__status` (`role="status"`), `__input` (hidden, opened by the button; needs a script); `data-dragging`, `data-reject`, `data-invalid`, `data-disabled`. `class="b-dropzone-target"` on any region: the same drag states inside its edge |
 | Tooltip | `<div class="b-tooltip" role="tooltip" popover="manual">`; the script sets `top`/`left` |
 | Menu | `<div class="b-menu" role="menu" popover="auto">`; parts `b-menu-item` (`role="menuitem"`, `data-tone="danger"`), `-group`, `-label`, `-separator` |
 | Popover | `<div class="b-popover" role="dialog" popover="auto">` |

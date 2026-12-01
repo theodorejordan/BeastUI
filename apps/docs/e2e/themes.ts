@@ -11,6 +11,7 @@ export const PAGES = [
   '/components/radio/',
   '/components/switch/',
   '/components/textarea/',
+  '/components/dropzone/',
   '/components/select/',
   '/components/multi-select/',
   '/components/tag/',

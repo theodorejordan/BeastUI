@@ -1,0 +1,215 @@
+---
+layout: ../../layouts/Docs.astro
+group: Forms
+title: Dropzone
+description: "A place to drop files, with a button that opens the file picker."
+---
+import Demo from '../../components/Demo.astro';
+import DropzoneDemo from '../../components/DropzoneDemo';
+import DropzoneTargetDemo from '../../components/DropzoneTargetDemo';
+import Pre from '../../components/Pre.astro';
+
+export const components = { pre: Pre };
+
+# Dropzone
+
+<p class="docs-lead">A place to drop files, with a button that opens the file picker. Also called a file upload or a file drop.</p>
+
+<figure class="docs-demo">
+  <div class="docs-demo__stage"><DropzoneDemo client:visible /></div>
+</figure>
+
+## When to use it
+
+When the user brings files from their computer: a document to attach, a recording to transcribe, a better copy of a file to replace.
+
+- To drop files anywhere on a list or a panel, not in a box: put [`useFileDrop`](#a-whole-region) on the region.
+- To send the files, show their progress or list them with a Remove button: that is the app's work, after `onFiles`. BeastUI takes and sorts the files, nothing more.
+- A folder with nothing in it yet: an [empty state](../empty/) with `data-frame="dashed"`, whose action can open the picker.
+
+## Examples
+
+### Files held over it
+
+`data-dragging`: the border turns bold and ink, like a field's focus, and the box takes the hover tint. The script sets it while files are held over the box, and only files: a dragged text or link does nothing.
+
+<Demo html={`
+<div class="b-dropzone" data-dragging>
+  <div class="b-dropzone__media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></div>
+  <p class="b-dropzone__title">Drop a file here</p>
+  <p class="b-dropzone__description">PDF or image, up to 20 MB.</p>
+  <div class="b-dropzone__actions"><button class="b-btn" data-variant="secondary" type="button">Choose file</button></div>
+</div>
+`} />
+
+### Files that will be refused
+
+`data-reject`: the same, in red, before the drop. The browser shows only the files' count and MIME types while they are held, never their names or sizes. So the box can tell in advance when there are too many, or when `accept` lists MIME types only (`application/pdf,image/*`). With an extension in `accept` (`.flac`), it waits for the drop.
+
+<Demo html={`
+<div class="b-dropzone" data-dragging data-reject>
+  <div class="b-dropzone__media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></div>
+  <p class="b-dropzone__title">Drop a file here</p>
+  <p class="b-dropzone__description">PDF or image, up to 20 MB.</p>
+  <div class="b-dropzone__actions"><button class="b-btn" data-variant="secondary" type="button">Choose file</button></div>
+</div>
+`} />
+
+### Refused
+
+`data-invalid`: the last files were refused. The border and the status line turn red, and the line says which file and why.
+
+<Demo html={`
+<div class="b-dropzone" data-invalid>
+  <div class="b-dropzone__media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></div>
+  <p class="b-dropzone__title">Drop a file here</p>
+  <p class="b-dropzone__description">PDF or image, up to 20 MB.</p>
+  <div class="b-dropzone__actions"><button class="b-btn" data-variant="secondary" type="button">Choose file</button></div>
+  <p class="b-dropzone__status" role="status">Budget 2027.xlsx isn’t a PDF or an image.</p>
+</div>
+`} />
+
+### Checking
+
+While the app reads the file, the status line says so, and `data-disabled` stops a second drop. The tile and the button fade; the text stays readable, since it says why.
+
+<Demo html={`
+<div class="b-dropzone" data-disabled>
+  <div class="b-dropzone__media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></div>
+  <p class="b-dropzone__title">Drop a file here</p>
+  <p class="b-dropzone__description">PDF or image, up to 20 MB.</p>
+  <div class="b-dropzone__actions"><button class="b-btn" data-variant="secondary" type="button" disabled>Choose file</button></div>
+  <p class="b-dropzone__status" role="status">Checking Contract.pdf…</p>
+</div>
+`} />
+
+### Title and button only
+
+In a narrow panel, the title and the button are enough: leave out the icon and the description.
+
+<Demo html={`
+<div class="b-dropzone">
+  <p class="b-dropzone__title">Drop the new version here</p>
+  <div class="b-dropzone__actions"><button class="b-btn" data-variant="secondary" type="button">Choose file</button></div>
+</div>
+`} />
+
+### A whole region
+
+`useFileDrop` turns any element into a drop target: a list, a panel, the main area. With `class="b-dropzone-target"`, nothing shows until files are held over it; then a dashed ink outline appears inside its edge, with a tint over its content. Drop files on the list below.
+
+<figure class="docs-demo">
+  <div class="docs-demo__stage"><DropzoneTargetDemo client:visible /></div>
+</figure>
+
+A region has no button of its own: the same action must be somewhere in the app, such as an Upload button in the toolbar.
+
+## How it behaves
+
+- **Two ways in:** drop files on the box, or click it. A click anywhere in the box opens the file picker, like the button.
+- **Sorted before the app sees them:** every drop and every pick calls `onFiles` once, with the files taken and the ones refused, each with its reason. The checks run in this order:
+  - `count`: more files than allowed. All of them are refused, so the app never gets a half of what the user meant. Without `multiple`, two files are too many.
+  - `type`: not in `accept`. The browser applies `accept` in the picker only, so the drop is checked again.
+  - `size`: over `maxSize`.
+  - then the app's `validate(file)`, which returns its own reason, such as `exists`.
+- **Next to the box:** a file dropped beside the box would make the browser open it in place of the app. While a dropzone is on the page, the window refuses those drops. Native file inputs keep theirs.
+- **With a native form:** give it a `name` and the input keeps the files taken, so the form posts them. Without a name, the input is emptied after each pick, so choosing the same file again still calls `onFiles`.
+- **Not built:** sending the files, a list of them, folders, pasting from the clipboard, the camera.
+
+## Writing it
+
+- The title says where: “Drop a file here”, “Drop the recording here”.
+- The description says what is taken: the types and the largest size, “PDF or image, up to 20 MB.”
+- The button is short, a verb and what it picks: “Choose file”, “Choose files”.
+- A refusal names the file and the rule it broke: “Budget 2027.xlsx isn’t a PDF or an image.”, “Scan.png is over 20 MB.”, “Choose one file at a time.” Not “Upload failed”.
+- Once a file is taken, the status says so: “Contract.pdf added.”
+
+## Accessibility
+
+- **The button is the way in.** Dragging needs a pointer held down, and WCAG wants it offered another way ([WCAG 2.5.7, Dragging Movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html)). The box holds a real button, reached with <kbd>Tab</kbd> and named by voice control. GOV.UK found that voice users cannot name a hidden native input ([GOV.UK, File upload](https://design-system.service.gov.uk/components/file-upload/)).
+- **What the button says:** the title, the description and the status are tied to it with `aria-describedby`, so a screen reader reads “Choose file, button, Drop a file here, PDF or image, up to 20 MB.”
+- **Announced:** the status line is a `role="status"` live region, in the page from the start, so a screen reader reads what the app writes into it later ([MDN, ARIA live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions)).
+- The native input is hidden and out of the tab order (`tabindex="-1"`, `aria-hidden="true"`): the button stands for it.
+- A refusal is red **and** written out, never colour alone.
+
+## In HTML
+
+| Markup | Effect |
+|---|---|
+| `<div class="b-dropzone">` | The box: dashed outline, radius 3, centred column. |
+| `.b-dropzone__media` | The 40px tile, for one `.b-icon`. |
+| `.b-dropzone__title` | Step 2, medium. |
+| `.b-dropzone__description` | Step 1, muted, 40 characters wide at most. |
+| `.b-dropzone__actions` | The button, 16px under the text. |
+| `.b-dropzone__status` | Step 1, ink; red with `data-invalid`. Takes no room while empty. |
+| `.b-dropzone__input` | The native input, hidden; the button opens it. |
+| `data-dragging` | Files are held over the box. |
+| `data-reject` | What is held will be refused. |
+| `data-invalid` | The last files were refused. |
+| `data-disabled` | Nothing can be dropped or chosen. The tile and the button fade, the text stays. |
+| `class="b-dropzone-target"` | Any region; with `data-dragging` and `data-reject`, the same states drawn inside its edge. |
+
+The Dropzone needs a script: the browser fires the drag events and the button's click, and something has to sort the files and set the attributes. Use the Preact component, or write your own with the same classes.
+
+## In Preact
+
+```tsx
+import { Dropzone } from '@beastui/preact';
+
+<Dropzone
+  accept="application/pdf,image/*"
+  maxSize={20 * 1024 * 1024}
+  description="PDF or image, up to 20 MB."
+  status={status}
+  invalid={invalid}
+  onFiles={(accepted, rejected) => {
+    setInvalid(rejected.length > 0);
+    setStatus(rejected.length ? why(rejected[0]) : `${accepted[0].name} added.`);
+  }}
+/>
+```
+
+| Prop | Type | Default | |
+|---|---|---|---|
+| `onFiles` | `(accepted: File[], rejected: FileRejection[]) => void` | | Every drop or pick, once. Each refusal is `{ file, reason }`. |
+| `accept` | `string` | | The types to take, like the input's: `"audio/*,.flac,application/pdf"`. |
+| `multiple` | `boolean` | `false` | Take several files at once. |
+| `maxFiles` | `number` | | With `multiple`: the most files in one drop. |
+| `maxSize` | `number` | | The largest file, in bytes. |
+| `validate` | `(file: File) => string \| null` | | The app's own rule: return a reason to refuse the file. |
+| `title` | `ComponentChildren` | `'Drop a file here'` | `'Drop files here'` with `multiple`. |
+| `description` | `ComponentChildren` | | The types and the largest size. |
+| `icon` | `ComponentChildren \| false` | the upload icon | Replaces the icon; `false` leaves it out. |
+| `buttonLabel` | `ComponentChildren` | `'Choose file'` | `'Choose files'` with `multiple`. |
+| `status` | `ComponentChildren` | | The line under the button, announced when it changes. |
+| `invalid` | `boolean` | `false` | The last files were refused. |
+| `disabled` | `boolean` | `false` | Nothing can be dropped or chosen. |
+| `name` | `string` | | Posts the files taken with a native form. |
+
+Other attributes, such as `id`, go to the box.
+
+### useFileDrop
+
+The same drag handling and sorting, on any element. Spread `props` on it: the handlers and the data attributes that `b-dropzone-target` styles.
+
+```tsx
+import { useFileDrop } from '@beastui/preact';
+
+const drop = useFileDrop({
+  multiple: true,
+  accept: 'audio/*',
+  disabled: !folder,
+  onFiles: (accepted, rejected) => add(accepted),
+});
+
+<main class="b-dropzone-target" {...drop.props}>…</main>
+```
+
+| Returns | Type | |
+|---|---|---|
+| `props` | `FileDropTargetProps` | Spread on the target. |
+| `dragging` | `boolean` | Files are held over it. |
+| `reject` | `boolean` | What is held will be refused, when the browser can tell. |
+| `take` | `(files) => [accepted, rejected]` | Sorts files from elsewhere (a paste, your own picker) the same way, and calls `onFiles`. |
+
+It takes the same options as the Dropzone, from `accept` to `onFiles`.

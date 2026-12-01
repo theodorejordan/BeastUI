@@ -1,0 +1,181 @@
+/*
+ * Dropzone: a place to drop files, with a button that opens the file picker.
+ *
+ * <div class="b-dropzone">
+ *   <div class="b-dropzone__media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true">…</svg></div>
+ *   <p class="b-dropzone__title" id="drop-title">Drop a file here</p>
+ *   <p class="b-dropzone__description" id="drop-desc">PDF or image, up to 20 MB.</p>
+ *   <div class="b-dropzone__actions">
+ *     <button class="b-btn" type="button" aria-describedby="drop-title drop-desc">Choose file</button>
+ *   </div>
+ *   <p class="b-dropzone__status" role="status"></p>
+ *   <input class="b-dropzone__input" type="file" tabindex="-1" aria-hidden="true" />
+ * </div>
+ *
+ * The button is the way in for the keyboard and for voice control: a hidden native input
+ * cannot be named by voice (GOV.UK's research), and a drop is a drag, which WCAG 2.5.7 wants
+ * offered another way. A click anywhere in the box opens the picker too.
+ *
+ * States, set by the script that handles the drag (@beastui/preact's Dropzone and useFileDrop):
+ * - data-dragging: files are held over the box. The border turns bold and ink, like a
+ *   field's focus, and the box takes the hover tint.
+ * - data-reject: what is held over it will be refused (wrong type, too many). The same, in red.
+ * - data-invalid: the last files were refused. The border and the status line turn red.
+ * - data-disabled: nothing can be dropped or chosen. The tile and the button fade, the text
+ *   does not.
+ *
+ * .b-dropzone-target turns any region (a list, a whole panel) into a drop target that shows
+ * only while files are held over it: a dashed ink outline inside its edge and a tint over its
+ * content, on a layer of their own, so the region keeps its border and background.
+ *
+ * Foundations: the box is the empty state's "place to fill" (empty.css, data-frame=dashed):
+ * dashed hair border, radius 3, the 40px tile, title step 2, description step 1 muted. The
+ * padding gives back the border's extra width when it turns bold, so nothing moves.
+ */
+@import '../layers.css';
+
+@layer beast.components {
+  .b-dropzone {
+    /* The border width; a drag raises it to --b-line-bold. */
+    --b-dropzone-line: var(--b-line-hair);
+    --b-dropzone-ground: transparent;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    inline-size: 100%;
+    padding: calc(var(--b-space-8) - var(--b-dropzone-line)) calc(var(--b-space-6) - var(--b-dropzone-line));
+    border: var(--b-dropzone-line) dashed var(--b-color-border-strong);
+    border-radius: var(--b-radius-3);
+    background: var(--b-dropzone-ground);
+    color: var(--b-color-text);
+    text-align: center;
+    cursor: pointer;
+    transition:
+      border-color var(--b-duration-1) var(--b-easing-move),
+      background-color var(--b-duration-1) var(--b-easing-move);
+
+    &:hover:not([data-disabled]) {
+      --b-dropzone-ground: var(--b-color-hover);
+    }
+
+    &[data-dragging] {
+      --b-dropzone-line: var(--b-line-bold);
+      --b-dropzone-ground: var(--b-color-hover);
+      border-color: var(--b-color-text);
+    }
+
+    &[data-reject] {
+      --b-dropzone-ground: color-mix(in srgb, var(--b-color-danger) 8%, transparent);
+      border-color: var(--b-color-danger);
+    }
+
+    &[data-invalid]:not([data-dragging]) {
+      border-color: var(--b-color-danger);
+    }
+
+    /* Only the tile fades (the button fades on its own): the text stays readable, because
+       a disabled box often says why, such as "Checking Contract.pdf…". */
+    &[data-disabled] {
+      cursor: not-allowed;
+
+      & > .b-dropzone__media {
+        opacity: var(--b-opacity-disabled);
+      }
+    }
+  }
+
+  .b-dropzone__media {
+    display: grid;
+    place-items: center;
+    inline-size: calc(var(--b-size-glyph) + 2 * var(--b-space-3));
+    block-size: calc(var(--b-size-glyph) + 2 * var(--b-space-3));
+    margin-block-end: var(--b-space-4);
+    border-radius: var(--b-radius-2);
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+
+  .b-dropzone__title,
+  .b-dropzone__description,
+  .b-dropzone__status {
+    margin: 0;
+    max-inline-size: 40ch;
+    text-wrap: balance;
+  }
+
+  .b-dropzone__title {
+    font: var(--b-font-weight-medium) var(--b-font-size-2) / var(--b-font-line-height-2) var(--b-font-family-ui);
+  }
+
+  .b-dropzone__description,
+  .b-dropzone__status {
+    font: var(--b-font-weight-regular) var(--b-font-size-1) / var(--b-font-line-height-1) var(--b-font-family-ui);
+    text-wrap: pretty;
+  }
+
+  .b-dropzone__description {
+    margin-block-start: var(--b-space-1);
+    color: var(--b-color-text-muted);
+  }
+
+  .b-dropzone__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--b-space-2);
+    margin-block-start: var(--b-space-4);
+  }
+
+  /* Always in the page, so a screen reader hears what is written into it later. Empty, it
+     takes no room. File names are the user's: never lowercased by the voice. */
+  .b-dropzone__status {
+    text-transform: none;
+
+    &:not(:empty) {
+      margin-block-start: var(--b-space-2);
+    }
+
+    .b-dropzone[data-invalid] > & {
+      color: var(--b-color-danger);
+    }
+  }
+
+  /* Out of sight and out of reach: the button opens it. */
+  .b-dropzone__input {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* The marks sit on a layer over the region's content, so an opaque part (a sticky table
+     header, a card) cannot hide them. position: relative makes the region hold that layer; an
+     app's own position wins (BeastUI is in a layer), and fixed, absolute or sticky hold it as
+     well. isolation keeps the layer inside the region, under the rest of the page. */
+  .b-dropzone-target {
+    position: relative;
+    isolation: isolate;
+
+    &[data-dragging]::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: inherit;
+      outline: var(--b-line-bold) dashed var(--b-color-text);
+      outline-offset: calc(-1 * var(--b-space-2));
+      background: var(--b-color-hover);
+      pointer-events: none;
+    }
+
+    &[data-reject]::after {
+      outline-color: var(--b-color-danger);
+      background: color-mix(in srgb, var(--b-color-danger) 8%, transparent);
+    }
+  }
+}

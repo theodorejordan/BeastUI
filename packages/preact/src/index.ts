@@ -34,3 +34,5 @@ export { Alert } from './alert';
 export type { AlertProps, AlertTone } from './alert';
 export { Notifications, dismiss, notify } from './notification';
 export type { NotificationsProps, NotifyOptions } from './notification';
+export { Dropzone, useFileDrop } from './dropzone';
+export type { DropzoneProps, FileDrop, FileDropOptions, FileDropTargetProps, FileRejection, FileRejectionReason } from './dropzone';

@@ -44,6 +44,7 @@ import { Button } from '@beastui/preact';
 | `Veil` | `busy` → `inert` + `aria-busy` on the region's content, a live title, focus caught and given back |
 | `Alert` | The tone's icon, a named Dismiss button from `onDismiss`; `title`, `actions`, `role` passed through |
 | `Notifications`, `notify()`, `dismiss()` | One region per app: live-region announcement (`status`, `alert` for danger), 5 s clock (any tone, `duration` to change) paused on hover, focus and hidden tab; moves into an open modal; F8 |
+| `Dropzone`, `useFileDrop` | Drag state without flicker, files only; `accept` checked on drop; refusals with a reason (`count`, `type`, `size`, or `validate`'s); window guard against a drop beside the target; a real button opens the picker; `status` live line; `name` posts with a native form |
 | `Tooltip` | hover delay, keyboard focus, Escape (not the modal around it), hoverable, placed and flipped in the top layer; `mode` = description or label |
 | `Menu`, `MenuItem`, `MenuGroup`, `MenuSeparator` | the APG menu button keys (arrows, Home/End, letters), one highlight for pointer and keys, focus back to the button, placed and flipped in the top layer |
 | `Popover` | any content in a non-modal box, placed and flipped; `open`/`onOpenChange` to close it from inside |
