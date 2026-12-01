@@ -234,8 +234,9 @@
     .b-select optgroup > option:first-of-type {
       margin-block-start: var(--b-space-1);
     }
-    /* The rows' gap, as in the menu and the tree (--b-gap-row: 1px, 4px in playful). */
-    .b-select :is(option, optgroup) + :is(option, optgroup) {
+    /* The rows' gap, as in the menu and the tree (--b-gap-row: 1px, 4px in playful). Not after
+       the hidden placeholder: the first option would sit a gap lower than the last one's end. */
+    .b-select :is(option:not([hidden]), optgroup) + :is(option, optgroup) {
       margin-block-start: var(--b-gap-row);
     }
     .b-select optgroup option {
