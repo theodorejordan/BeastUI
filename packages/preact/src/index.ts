@@ -32,3 +32,5 @@ export { Popover } from './popover';
 export type { PopoverProps } from './popover';
 export { Alert } from './alert';
 export type { AlertProps, AlertTone } from './alert';
+export { Notifications, dismiss, notify } from './notification';
+export type { NotificationsProps, NotifyOptions } from './notification';

@@ -395,6 +395,11 @@
     max-inline-size: 400px;
     margin-block: 0;
   }
+  /* A notification shown in the page, as it would be in its corner: the region's width. */
+  .docs-demo__stage > .b-notifications__list {
+    inline-size: 100%;
+    max-inline-size: var(--b-width-toast);
+  }
   .docs-demo__stage .b-table {
     --b-table-ground: var(--b-color-surface-raised);
   }

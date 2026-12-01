@@ -23,6 +23,7 @@ export const PAGES = [
   '/components/veil/',
   '/components/skeleton/',
   '/components/alert/',
+  '/components/notification/',
   '/components/tooltip/',
   '/components/menu/',
   '/components/popover/',

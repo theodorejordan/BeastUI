@@ -1,0 +1,206 @@
+---
+layout: ../../layouts/Docs.astro
+group: Feedback
+title: Notification
+description: "News about something that just happened, in a corner of the screen. It leaves on its own, and a screen reader announces it."
+---
+import NotificationDemo from '../../components/NotificationDemo';
+import Demo from '../../components/Demo.astro';
+import Pre from '../../components/Pre.astro';
+
+export const components = { pre: Pre };
+
+# Notification
+
+<p class="docs-lead">News about something that just happened, in a corner of the screen. It leaves on its own, and a screen reader announces it. Also called a toast.</p>
+
+<figure class="docs-demo">
+  <div class="docs-demo__stage"><NotificationDemo client:visible /></div>
+</figure>
+
+## When to use it
+
+To confirm or report the result of something the user did, when that result is not visible where they are: a link copied, a file deleted, an upload that failed in the background.
+
+- A message about this page that stays true as long as its cause: use an [alert](../alert/). It is the same box, in the page.
+- A wrong value in a form: the field's error, next to the input. A notification is read once and is gone.
+- A question the app needs answered before going on: a [modal](../modal/).
+
+## Examples
+
+### Information
+
+No tone: the ink tint over the raised ground, so the box stays opaque over the page. It leaves after 5 seconds.
+
+<Demo html={`
+<ol class="b-notifications__list">
+  <li class="b-notification">
+    <div class="b-alert">
+      <span class="b-alert__icon"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
+      <div class="b-alert__content">
+        <div class="b-alert__description">Link copied</div>
+      </div>
+      <button class="b-btn b-alert__close" data-variant="quiet" data-icon aria-label="Dismiss" type="button"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </li>
+</ol>
+`} />
+
+### With an action
+
+One action, to undo or to see the result. It leaves after 5 seconds like the others, so what the action does must also be possible elsewhere in the app.
+
+<Demo html={`
+<ol class="b-notifications__list">
+  <li class="b-notification">
+    <div class="b-alert">
+      <span class="b-alert__icon"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
+      <div class="b-alert__content">
+        <div class="b-alert__description">Contract.pdf moved to the bin</div>
+        <div class="b-alert__actions"><button class="b-btn" data-variant="secondary" type="button">Undo</button></div>
+      </div>
+      <button class="b-btn b-alert__close" data-variant="quiet" data-icon aria-label="Dismiss" type="button"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </li>
+</ol>
+`} />
+
+### Error
+
+`tone: 'danger'`: the alert's red. A screen reader hears it at once.
+
+<Demo html={`
+<ol class="b-notifications__list">
+  <li class="b-notification">
+    <div class="b-alert" data-tone="danger">
+      <span class="b-alert__icon"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></span>
+      <div class="b-alert__content">
+        <p class="b-alert__title">Couldn’t upload Logo.svg</p>
+        <div class="b-alert__description">The file is over the 2 GB limit.</div>
+      </div>
+      <button class="b-btn b-alert__close" data-variant="quiet" data-icon aria-label="Dismiss" type="button"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </li>
+</ol>
+`} />
+
+### Warning
+
+`tone: 'warning'`: the alert's yellow.
+
+<Demo html={`
+<ol class="b-notifications__list">
+  <li class="b-notification">
+    <div class="b-alert" data-tone="warning">
+      <span class="b-alert__icon"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 4.2 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/></svg></span>
+      <div class="b-alert__content">
+        <p class="b-alert__title">Storage almost full</p>
+        <div class="b-alert__description">95 GB of 100 GB used.</div>
+      </div>
+      <button class="b-btn b-alert__close" data-variant="quiet" data-icon aria-label="Dismiss" type="button"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </li>
+</ol>
+`} />
+
+## How it behaves
+
+- **One region per app**, mounted once at the root. Every notification goes there: one place to look.
+- It sits in a corner, bottom end by default, 16px from the edges. The newest is nearest the edge.
+- **How long it stays:** every notification leaves after 5 seconds, errors and actions included. The app can set another duration, or `null` to keep it until it is closed.
+- The clock stops while the pointer or the focus is on the notifications, and while the tab is hidden.
+- It sits above everything, in the browser's top layer. While a [modal](../modal/) is open, the region moves inside it, so it can still be clicked (a modal makes the rest of the page inert).
+- The empty corner lets clicks through to the page.
+
+## Writing it
+
+- Say what happened, in a few words, past tense: “Link copied”, “Contract.pdf moved to the bin”.
+- An error says what failed, then why: “Couldn’t upload Logo.svg” / “The file is over the 2 GB limit.”
+- One action at most, a verb: “Undo”, “View”. The action must also exist elsewhere in the app: the notification may be gone when the user wants it.
+
+## Accessibility
+
+- **Announced:** a screen reader only reads what changes inside a live region that was already in the page ([MDN, ARIA live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions)). The region is mounted first, empty; each notification's text is then copied into it. Information and warning go to a `role="status"` region, read when the user pauses; an error goes to `role="alert"`, read at once.
+- **Time:** every clock stops on hover and focus, so an action can be reached before it goes. Still, a notification that leaves is a time limit ([WCAG 2.2.1, Timing Adjustable](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html)): what its action does must be possible elsewhere, or set `duration: null`.
+- **Keyboard:** <kbd>F8</kbd> moves the focus to the notifications, then <kbd>Tab</kbd> goes through their buttons. When one is closed, the focus goes to the next one, or back to where it was before F8.
+- The region is a `<section>` named “Notifications”: a screen reader can find it in its list of landmarks.
+- The colour is never the only sign: the icon and the words say the tone too.
+
+## In HTML
+
+```html
+<section class="b-notifications" popover="manual" data-placement="bottom-end" aria-label="Notifications">
+  <ol class="b-notifications__list" tabindex="-1">
+    <li class="b-notification">
+      <div class="b-alert">…the alert's parts, with its close button…</div>
+    </li>
+  </ol>
+  <div class="b-notifications__announce" role="status"></div>
+  <div class="b-notifications__announce" role="alert"></div>
+</section>
+```
+
+| Markup | Effect |
+|---|---|
+| `.b-notifications` | The region: fixed in a corner, 360px wide, 16px from the edges. It lets the pointer through. |
+| `data-placement` | `top-start`, `top-center`, `top-end`, `bottom-start`, `bottom-center` or `bottom-end`. |
+| `.b-notifications__list` | A column, 8px apart, the newest nearest the edge. |
+| `.b-notification` | One notification: takes the pointer, comes in from its edge. |
+| `.b-notification > .b-alert` | The alert's box, opaque, with the hair line of floating boxes. |
+| `[data-leaving]` | On a `.b-notification`: fades out. Remove the element once its motion has ended. |
+| `.b-notifications__announce` | Out of sight, still read: the live regions. |
+
+The CSS draws the region and the motion. Showing it (`showPopover()`), copying each text into a live region, the timers and moving the region into an open modal are yours to write; the Preact component does all of it.
+
+## In Preact
+
+Mount the region once, at the root of the app. Then call `notify()` from anywhere: a click handler, a fetch's error, outside any component.
+
+```tsx
+import { Button, Notifications, notify, dismiss } from '@beastui/preact';
+
+// Once, in the app's root.
+<Notifications />
+
+notify({ message: 'Link copied' });
+
+notify({
+  tone: 'danger',
+  title: 'Couldn’t upload Logo.svg',
+  message: 'The file is over the 2 GB limit.',
+});
+
+notify({
+  message: 'Contract.pdf moved to the bin',
+  actions: (close) => <Button onClick={() => { restore(); close(); }}>Undo</Button>,
+});
+
+// The same id replaces it: from “Exporting…” to “Exported”.
+notify({ id: 'export', message: 'Exporting…', duration: null });
+notify({ id: 'export', message: 'Exported' });
+
+dismiss('export'); // one; dismiss() closes them all
+```
+
+`<Notifications>`
+
+| Prop | Type | Default | |
+|---|---|---|---|
+| `placement` | `'top-start' \| 'top-center' \| 'top-end' \| 'bottom-start' \| 'bottom-center' \| 'bottom-end'` | `'bottom-end'` | The corner. |
+| `label` | `string` | `'Notifications'` | The region's name, for a screen reader. |
+| `hotkey` | `string \| false` | `'F8'` | The key (a `KeyboardEvent.key`) that moves the focus to the notifications. |
+| `dismissLabel` | `string` | `'Dismiss'` | The close button's name. |
+
+`notify(options)` returns the notification's id.
+
+| Option | Type | Default | |
+|---|---|---|---|
+| `tone` | `'neutral' \| 'danger' \| 'warning'` | `'neutral'` | As the alert's. |
+| `title` | `ComponentChildren` | | One short line above the text. |
+| `message` | `ComponentChildren` | | The text. |
+| `icon` | `ComponentChildren \| false` | the tone's icon | Replaces the icon; `false` leaves it out. |
+| `actions` | `ComponentChildren \| (close) => ComponentChildren` | | One button. What it does must also be possible elsewhere. |
+| `duration` | `number \| null` | `5000` | Milliseconds on screen; `null` until closed. |
+| `id` | `string` | generated | A second `notify()` with the same id replaces the first. |
+
+A `notify()` called before `<Notifications>` is mounted shows when it mounts, but is not announced: mount the region first.

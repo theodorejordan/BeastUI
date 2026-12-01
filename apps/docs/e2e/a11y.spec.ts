@@ -2,7 +2,7 @@
 // axe finds part of WCAG only; keyboard.spec.ts and manual checks cover more.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { MODES, PAGES, THEMES, open } from './themes';
+import { MODES, PAGES, THEMES, hydrated, open } from './themes';
 
 for (const path of PAGES) {
   for (const theme of THEMES) {
@@ -156,6 +156,33 @@ for (const theme of THEMES) {
       expect(summary).toEqual([]);
       await page.keyboard.press('Escape');
       await expect(box).toBeHidden();
+    });
+  }
+}
+
+// Notifications open, one of each kind, in their corner of the top layer.
+for (const theme of THEMES) {
+  for (const mode of MODES) {
+    test(`axe: /components/notification/ open, in ${theme}, ${mode}`, async ({ page }) => {
+      await open(page, '/components/notification/', theme, mode);
+      await hydrated(page, 'button:text("Copy link")');
+      for (const name of ['Copy link', 'Delete file', 'Fill storage', 'Upload a large file']) {
+        await page.getByRole('button', { name }).click();
+      }
+      const region = page.locator('.b-notifications');
+      await expect(region.locator('.b-notification')).toHaveCount(4);
+      await expect(region.locator('.b-notification').last()).toHaveCSS('opacity', '1');
+      // The theme picked for the demos reaches the region too.
+      if (theme !== 'core') await expect(region).toHaveAttribute('data-theme', theme);
+      const { violations } = await new AxeBuilder({ page })
+        .include('.b-notifications')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze();
+      const summary = violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
+      expect(summary).toEqual([]);
+      // F8 reaches them; Tab goes through their buttons.
+      await page.keyboard.press('F8');
+      await expect(region.locator('.b-notifications__list')).toBeFocused();
     });
   }
 }
