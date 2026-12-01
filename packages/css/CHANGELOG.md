@@ -1,5 +1,13 @@
 # @beastui/css
 
+## 0.1.1
+
+### Patch Changes
+
+- 01d5772: Dropzone: a place to drop files, with a button that opens the file picker. CSS `.b-dropzone` and its parts (`__media`, `__title`, `__description`, `__actions`, `__status`, `__input`), states `data-dragging`, `data-reject`, `data-invalid`, `data-disabled`; `.b-dropzone-target` turns any region into a drop target. Preact `<Dropzone>` and `useFileDrop()`: files only, no flicker over children, `accept` checked on drop, `multiple` / `maxFiles` / `maxSize` / `validate`, every refusal with its reason, the window refuses drops beside the target, `name` posts with a native form.
+- 90f3991: Notification: news about something that just happened, in a corner of the screen, on the alert's box. CSS `.b-notifications` region (`popover="manual"`, `data-placement`), `.b-notifications__list`, `.b-notification` (comes in from its edge, `[data-leaving]` fades out), `.b-notifications__announce`. Preact `<Notifications>` mounted once + `notify()` / `dismiss()`: announced through live regions, leaves after 5 s (any tone; `duration` to change), clock paused on hover, focus and hidden tab, moves into an open modal, F8 to reach it.
+- abe047c: Select: no row gap above the first option when a hidden placeholder comes before it.
+
 ## 0.1.0
 
 ### Minor Changes
