@@ -1,5 +1,11 @@
 # @beastui/css
 
+## 0.1.3
+
+### Patch Changes
+
+- ba7544d: The number input and the slider. CSS: `b-number` on the field's box with `b-number__step` buttons, `b-slider` on a native range, and `b-field__head` / `b-field__value` for a label row with a value. Preact: `NumberInput` (a text box with a numeric keypad, − and + held to repeat, clamped on blur) and `Slider` (a native range with its written value).
+
 ## 0.1.2
 
 ### Patch Changes
