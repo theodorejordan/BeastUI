@@ -39,6 +39,8 @@ Fonts are not bundled: load Inter Tight (300, 400, 500), Outfit (300) and IBM Pl
 | Button | `b-btn`, with `data-variant` (`primary`, `secondary`, `quiet`, `danger`) and `data-icon` for an icon-only square |
 | Checkbox | `b-checkbox` on the input, `b-check` on its label |
 | Field, textarea | `b-field`, `b-input` (on an `<input>` or a `<textarea>`) |
+| Number input | `b-input b-number` around the input, `b-number__steps` holding two `b-number__step` (`data-step="down"`/`"up"`) |
+| Slider | `b-slider` on an `<input type="range">` (`--b-slider-value`, 0 to 1), `b-field__head` + `b-field__value` for the label row |
 | Radio group | `<fieldset class="b-radio-group">` (`data-orientation="horizontal"`), `b-radio` on each input, `b-check` on its label |
 | Switch | `b-switch` on an `<input type="checkbox" role="switch">`, `b-check` on its label |
 | Select | `<span class="b-select">` around a native `<select>`; the open list is drawn like the menu where `appearance: base-select` exists |

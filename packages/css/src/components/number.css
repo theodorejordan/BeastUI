@@ -1,0 +1,124 @@
+/*
+ * Number input: a number to type, with a − and a + to step it (file size limit, copies, retries).
+ *
+ * <span class="b-input b-number">
+ *   <input id="copies" type="text" inputmode="numeric" autocomplete="off" value="2" />
+ *   <span class="b-input__unit">copies</span>
+ *   <span class="b-number__steps">
+ *     <button class="b-number__step" data-step="down" type="button" tabindex="-1" aria-label="Decrease" aria-controls="copies"></button>
+ *     <button class="b-number__step" data-step="up" type="button" tabindex="-1" aria-label="Increase" aria-controls="copies"></button>
+ *   </span>
+ * </span>
+ *
+ * The field's box (field.css) with the steppers inside it. The input is a text input with a
+ * numeric keypad (inputmode), not <input type="number">: GOV.UK dropped type="number" after
+ * testing (the wheel changes it by accident, Chrome drops letters without a word, Dragon can't
+ * dictate into it), and React Aria, Mantine and Ark don't use it either. So the stepping, the
+ * bounds and the keys are a script's (@beastui/preact's NumberInput); without one it is a plain
+ * box that takes a number.
+ * The buttons are for the pointer: they are left out of the tab order (tabindex="-1"), as in
+ * Carbon, React Aria and Mantine, since the arrow keys step from the input; a screen reader
+ * still finds them, named.
+ *
+ * Foundations (04-foundations.md): the box is the control height, like a button. A step button
+ * is a square that fills the box but a 2px band (the segmented control's band: an outline inside
+ * an outline), so its corners are concentric with the box's: a circle in playful, almost square in
+ * tool. Its glyph is the 16px icon slot, drawn in currentColor. Hover = the button hover fill.
+ *
+ * Needs field.css (the box) when imported alone.
+ */
+@import '../layers.css';
+
+@layer beast.components {
+  .b-number {
+    /* The band between the box's inner edge and a step button. */
+    --b-number-band: var(--b-space-0-5);
+    --b-number-button: calc(var(--b-size-control) - 2 * var(--b-line-stroke) - 2 * var(--b-number-band));
+    --b-number-radius: max(var(--b-radius-control) - var(--b-line-stroke) - var(--b-number-band), 0px);
+    --b-number-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8h9' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    --b-number-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8h9M8 3.5v9' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    --b-number-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 10l3.5-3.5 3.5 3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --b-number-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 6l3.5 3.5 3.5-3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    /* Room for "1024 MB" and the two buttons. */
+    --b-number-width: calc(var(--b-size-control) * 4 + 2 * var(--b-number-button));
+
+    /* The buttons sit the band from the inner edge; the padding gives back a bolder border on
+       focus, so nothing moves. */
+    padding-inline-end: calc(var(--b-number-band) + var(--b-line-stroke) - var(--b-input-line));
+
+    /* Outweighs field.css's width for a number. */
+    &:has(> input) {
+      --b-input-width: var(--b-number-width);
+    }
+    & > input {
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .b-number__steps {
+    display: inline-flex;
+    flex: none;
+    align-self: stretch;
+    align-items: center;
+    gap: var(--b-gap-row);
+  }
+
+  .b-number__step {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--b-number-button);
+    height: var(--b-number-button);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--b-number-radius);
+    background: transparent;
+    color: var(--b-color-text-muted);
+    cursor: pointer;
+    transition:
+      background-color var(--b-duration-1) var(--b-easing-move),
+      color var(--b-duration-1) var(--b-easing-move),
+      transform var(--b-duration-2) var(--b-easing-press);
+
+    &::before {
+      content: '';
+      width: var(--b-size-glyph);
+      height: var(--b-size-glyph);
+      background: currentColor;
+      mask: var(--b-number-plus) center / 100% no-repeat;
+    }
+    &[data-step='down']::before {
+      mask-image: var(--b-number-minus);
+    }
+
+    &:hover:not(:disabled) {
+      background: var(--b-color-hover);
+      color: var(--b-color-text);
+    }
+    &:active:not(:disabled) {
+      transform: scale(var(--b-scale-press));
+    }
+    /* At a bound: that way is closed. */
+    &:disabled {
+      opacity: var(--b-opacity-disabled);
+      cursor: default;
+    }
+    /* Reached by a screen reader's cursor, never by Tab: still a visible focus if it lands. */
+    &:focus-visible {
+      outline: var(--b-line-bold) solid var(--b-color-focus);
+      outline-offset: calc(-1 * var(--b-line-bold));
+    }
+  }
+
+  /* The whole box is out: its buttons fade with it (field.css), not twice. */
+  .b-number:has(> input:disabled) .b-number__step:disabled {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .b-number__step {
+      transition: none;
+    }
+  }
+}

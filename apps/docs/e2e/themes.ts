@@ -8,6 +8,8 @@ export const PAGES = [
   '/components/segmented-control/',
   '/components/tabs/',
   '/components/field/',
+  '/components/number-input/',
+  '/components/slider/',
   '/components/checkbox/',
   '/components/radio/',
   '/components/switch/',

@@ -10,6 +10,8 @@
 @import './components/segmented.css';
 @import './components/tabs.css';
 @import './components/field.css';
+@import './components/number.css';
+@import './components/slider.css';
 @import './components/checkbox.css';
 @import './components/radio.css';
 @import './components/switch.css';

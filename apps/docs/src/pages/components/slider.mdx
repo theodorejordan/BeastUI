@@ -1,0 +1,104 @@
+---
+layout: ../../layouts/Docs.astro
+group: Forms
+title: Slider
+description: "A value picked along a range, by feel."
+---
+import Demo from '../../components/Demo.astro';
+import SliderDemo from '../../components/SliderDemo';
+import Pre from '../../components/Pre.astro';
+
+export const components = { pre: Pre };
+
+# Slider
+
+<p class="docs-lead">A value picked along a range, by feel.</p>
+
+<figure class="docs-demo">
+  <div class="docs-demo__stage"><SliderDemo client:visible /></div>
+</figure>
+
+## When to use it
+
+For a value where seeing it change matters more than its exact figure: a quality, a volume, an opacity, a threshold.
+
+- An exact figure: a [number input](../number-input/), or both side by side (below).
+- A range of thousands (1 to 1000) or of three: a number input or a [segmented control](../segmented-control/) ([Carbon](https://carbondesignsystem.com/components/slider/usage/)).
+
+## Examples
+
+### With a number input
+
+For a value that is both felt and exact. Both change the same value.
+
+<figure class="docs-demo">
+  <div class="docs-demo__stage"><SliderDemo client:visible variant="paired" /></div>
+</figure>
+
+### Disabled
+
+<figure class="docs-demo">
+  <div class="docs-demo__stage"><SliderDemo client:visible variant="disabled" /></div>
+</figure>
+
+## How it behaves
+
+- A click anywhere on the track moves the thumb there.
+- The arrow keys step by `step`; Shift with an arrow, and Page Up and Page Down, by ten steps; Home and End go to the ends.
+- The value at the end of the label row follows the thumb while it moves.
+- In `tool` the line is thinner and the thumb smaller; in `playful` both are fuller.
+
+## Writing it
+
+- `format` writes the value as a reader thinks of it: "80%", "2.5×", "Low".
+- Say what the ends mean in the hint when it isn't obvious ("Left keeps the file smaller.").
+
+## Accessibility
+
+- A native `<input type="range">`: the keys, the form value and the "slider" role are the browser's ([APG, slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/)).
+- `format` is said too (`aria-valuetext`): "80 percent" rather than "80".
+- A click on the track sets the value without dragging ([WCAG 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html)), and the whole control height is the target.
+- The focus ring goes around the thumb.
+
+## In HTML
+
+The fill reads `--b-slider-value`, the value as a share of the range (0 to 1): CSS can't read a range's value in Chrome and Safari, so one line of script sets it when the value changes (`oninput` below, or your framework's handler). Firefox draws the fill without it.
+
+<Demo html={`
+<div class="b-field" style="width: 280px">
+  <div class="b-field__head">
+    <label class="b-field__label" for="quality">Image quality</label>
+    <output class="b-field__value" for="quality" aria-hidden="true">80%</output>
+  </div>
+  <input class="b-slider" id="quality" type="range" min="0" max="100" value="80" aria-valuetext="80%" style="--b-slider-value: 0.8"
+    oninput="this.style.setProperty('--b-slider-value', (this.value - this.min) / (this.max - this.min))" />
+</div>
+`} />
+
+| Markup | Effect |
+|---|---|
+| `<input class="b-slider" type="range">` | The track, its fill and the thumb, the control height. |
+| `style="--b-slider-value: 0.8"` | Where the fill ends (Chrome, Safari), kept up to date by the `oninput`. |
+| `class="b-field__head"` around the label | The label row, the value at its end. |
+| `<output class="b-field__value">` | The value, in tabular figures. |
+| `disabled` | The slider fades. |
+
+## In Preact
+
+```tsx
+import { Slider } from '@beastui/preact';
+
+<Slider label="Image quality" value={quality} onChange={setQuality} format={(v) => `${v}%`} />
+```
+
+| Prop | Type | Default | |
+|---|---|---|---|
+| `value` | `number` | required | The component is controlled. |
+| `onChange` | `(value: number) => void` | required | Called while the thumb moves. |
+| `min`, `max`, `step` | `number` | `0`, `100`, `1` | |
+| `label` | `ComponentChildren` | | Without it, `aria-label` is required. |
+| `format` | `(value: number) => string` | `String` | The written value, said by a screen reader too. |
+| `showValue` | `boolean` | `true` | The value at the end of the label row. |
+| `hint` | `ComponentChildren` | | Help under the slider. |
+| `class` | `string` | | Extra classes, on the field (or the slider alone). |
+| …the native `<input>` props | | | `name`, `disabled`, `aria-label`… |

@@ -1,0 +1,181 @@
+/*
+ * Slider: a value picked along a range, where the feel matters more than the exact figure
+ * (volume, opacity, zoom, a threshold).
+ *
+ * <div class="b-field">
+ *   <div class="b-field__head">
+ *     <label class="b-field__label" for="quality">Image quality</label>
+ *     <output class="b-field__value" for="quality">80%</output>
+ *   </div>
+ *   <input class="b-slider" id="quality" type="range" min="0" max="100" step="5" value="80"
+ *          style="--b-slider-value: 0.8" />
+ * </div>
+ *
+ * A native <input type="range">: the arrow keys, Page Up/Down, Home/End, the form value, the
+ * "slider" role and the value a screen reader says are the browser's (APG, slider pattern).
+ * The fill reads --b-slider-value, the value as a share of the range (0 to 1): CSS can't read
+ * the input's value. @beastui/preact's Slider sets it; by hand, set it on input. Firefox draws
+ * the fill itself (::-moz-range-progress), so it needs nothing.
+ *
+ * Foundations (04-foundations.md): the input is the control height, so a slider lines up with
+ * the other controls of a row and the whole height is the target. The track is the progress
+ * bar's 8% ink tint with an ink fill; the thumb is a circle (its shape says "drag me", like the
+ * switch's thumb). Hover = a halo in the button hover tint. Focus = the ring, on the thumb.
+ * Each engine has its own pseudo-elements and a selector list with an unknown one is dropped
+ * whole, so every rule below exists once per engine, fed by the same custom properties.
+ */
+@import '../layers.css';
+
+@layer beast.components {
+  .b-field__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--b-gap-inline);
+    align-self: stretch;
+    margin-block-end: var(--b-gap-field);
+
+    & > .b-field__label {
+      margin-block-end: 0;
+    }
+  }
+
+  /* The value, written: tabular figures, so it doesn't jitter while the thumb moves. */
+  .b-field__value {
+    color: var(--b-color-text);
+    font: var(--b-font-weight-regular) var(--b-font-size-1) / var(--b-font-line-height-1) var(--b-font-family-num);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .b-slider {
+    /* The value as a share of the range, 0 to 1. */
+    --b-slider-value: 0;
+    /* A theme sizes the line and the thumb through these two. */
+    --b-slider-track: var(--b-slider-line, 4px);
+    --b-slider-track-radius: min(var(--b-radius-1) / 2, var(--b-slider-track) / 2);
+    --b-slider-tint: color-mix(in srgb, var(--b-color-text) 8%, transparent);
+    --b-slider-thumb-w: var(--b-slider-knob, var(--b-size-glyph));
+    --b-slider-thumb-h: var(--b-slider-knob, var(--b-size-glyph));
+    --b-slider-thumb-radius: 50%;
+    --b-slider-thumb-bg: var(--b-color-surface-card);
+    --b-slider-thumb-line: var(--b-line-bold) solid var(--b-color-text);
+    /* Where the fill ends: under the thumb's centre, which travels the width minus itself. */
+    --b-slider-at: calc(var(--b-slider-thumb-w) / 2 + var(--b-slider-value) * (100% - var(--b-slider-thumb-w)));
+    --b-slider-paint: linear-gradient(
+      var(--b-slider-dir, to right),
+      var(--b-color-text) var(--b-slider-at),
+      var(--b-slider-tint) var(--b-slider-at)
+    );
+
+    display: block;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: var(--b-size-control);
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+
+    &:dir(rtl) {
+      --b-slider-dir: to left;
+    }
+    &:focus-visible {
+      outline: none;
+    }
+    &:disabled {
+      opacity: var(--b-opacity-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  /* Chrome, Edge, Safari. */
+  .b-slider::-webkit-slider-runnable-track {
+    block-size: var(--b-slider-track);
+    border-radius: var(--b-slider-track-radius);
+    background: var(--b-slider-paint);
+  }
+  .b-slider::-webkit-slider-thumb {
+    box-sizing: border-box;
+    inline-size: var(--b-slider-thumb-w);
+    block-size: var(--b-slider-thumb-h);
+    /* The thumb hangs from the track's top: centre it. */
+    margin-block-start: calc((var(--b-slider-track) - var(--b-slider-thumb-h)) / 2);
+    border: var(--b-slider-thumb-line);
+    border-radius: var(--b-slider-thumb-radius);
+    background: var(--b-slider-thumb-bg);
+    box-shadow: var(--b-slider-halo, 0 0 #0000);
+    appearance: none;
+    transition:
+      box-shadow var(--b-duration-1) var(--b-easing-move),
+      transform var(--b-duration-2) var(--b-easing-press);
+  }
+  .b-slider:hover:not(:disabled)::-webkit-slider-thumb {
+    --b-slider-halo: 0 0 0 var(--b-space-1) var(--b-color-hover);
+  }
+  .b-slider:active:not(:disabled)::-webkit-slider-thumb {
+    transform: scale(var(--b-scale-press));
+  }
+  .b-slider:focus-visible::-webkit-slider-thumb {
+    outline: var(--b-line-bold) solid var(--b-color-focus);
+    outline-offset: var(--b-space-0-5);
+  }
+
+  /* Firefox: the same, and its own fill. */
+  .b-slider::-moz-range-track {
+    block-size: var(--b-slider-track);
+    border-radius: var(--b-slider-track-radius);
+    background: var(--b-slider-tint);
+  }
+  .b-slider::-moz-range-progress {
+    block-size: var(--b-slider-track);
+    border-radius: var(--b-slider-track-radius);
+    background: var(--b-color-text);
+  }
+  .b-slider::-moz-range-thumb {
+    box-sizing: border-box;
+    inline-size: var(--b-slider-thumb-w);
+    block-size: var(--b-slider-thumb-h);
+    border: var(--b-slider-thumb-line);
+    border-radius: var(--b-slider-thumb-radius);
+    background: var(--b-slider-thumb-bg);
+    box-shadow: var(--b-slider-halo, 0 0 #0000);
+    transition:
+      box-shadow var(--b-duration-1) var(--b-easing-move),
+      transform var(--b-duration-2) var(--b-easing-press);
+  }
+  .b-slider:hover:not(:disabled)::-moz-range-thumb {
+    --b-slider-halo: 0 0 0 var(--b-space-1) var(--b-color-hover);
+  }
+  .b-slider:active:not(:disabled)::-moz-range-thumb {
+    transform: scale(var(--b-scale-press));
+  }
+  .b-slider:focus-visible::-moz-range-thumb {
+    outline: var(--b-line-bold) solid var(--b-color-focus);
+    outline-offset: var(--b-space-0-5);
+  }
+
+  /* Playful: a fuller line and a bigger thumb, the size of its badge. */
+  @scope ([data-theme='playful']) to ([data-theme]) {
+    .b-slider {
+      --b-slider-line: var(--b-space-1-5);
+      --b-slider-knob: var(--b-size-badge);
+    }
+  }
+  /* Tool: a hairline-thin rail and a small thumb, for dense panels. */
+  @scope ([data-theme='tool']) to ([data-theme]) {
+    .b-slider {
+      --b-slider-line: var(--b-line-bold);
+      --b-slider-knob: calc(var(--b-size-glyph) - var(--b-space-1));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .b-slider::-webkit-slider-thumb {
+      transition: none;
+    }
+    .b-slider::-moz-range-thumb {
+      transition: none;
+    }
+  }
+}

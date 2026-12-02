@@ -1,0 +1,110 @@
+---
+layout: ../../layouts/Docs.astro
+group: Forms
+title: Number input
+description: "A number to type, with − and + to step it."
+---
+import Demo from '../../components/Demo.astro';
+import NumberInputDemo from '../../components/NumberInputDemo';
+import Pre from '../../components/Pre.astro';
+
+export const components = { pre: Pre };
+
+# Number input
+
+<p class="docs-lead">A number to type, with − and + to step it.</p>
+
+<figure class="docs-demo">
+  <div class="docs-demo__stage"><NumberInputDemo client:visible /></div>
+</figure>
+
+## When to use it
+
+For a number that is usually near where it is, and often nudged: copies, retries, a size limit, a spacing.
+
+- A number that is typed and never stepped (an amount, a year, a code): a [field](../field/) with `inputmode="numeric"`.
+- A value where the feel counts more than the figure, or a large range: a [slider](../slider/), or both side by side.
+- A choice between a few named values: a [segmented control](../segmented-control/).
+
+## Examples
+
+### Decimals
+
+The step's decimals are the value's: a step of `0.1` writes `1.5`, and the reader's decimal mark (`1,5` in French) is written and read. The comma and the point are both taken.
+
+<figure class="docs-demo">
+  <div class="docs-demo__stage"><NumberInputDemo client:visible variant="decimal" /></div>
+</figure>
+
+### Disabled
+
+<figure class="docs-demo">
+  <div class="docs-demo__stage"><NumberInputDemo client:visible variant="disabled" /></div>
+</figure>
+
+## How it behaves
+
+- Up and Down step by `step`; Shift with an arrow, and Page Up and Page Down, step by ten. Home and End go to `min` and `max` when there is one.
+- − and + step once on a press, and repeat while held. At a bound, its button fades.
+- While typing, any number goes through. On blur, the number is put back inside the range; a text that is not a number goes back to the last value.
+- An empty box is `null`. Its first step lands on `min` (or 0).
+- The wheel does nothing: scrolling the page never changes a value.
+
+## Writing it
+
+- Write the range in the hint ("From 1 to 20."): it is the only place a reader learns it before trying.
+- Put the unit in the box (`unit`), not in the label.
+
+## Accessibility
+
+- A text box, not `<input type="number">`: GOV.UK dropped `type="number"` after testing ([why](https://technology.blog.gov.uk/2020/02/24/why-the-gov-uk-design-system-team-changed-the-input-type-for-numbers/)): the wheel changes it by accident, letters vanish without a word, and some voice and screen reader software can't use it. React Aria, Mantine and Ark make the same choice.
+- One tab stop: − and + are out of the tab order, as in [Carbon](https://carbondesignsystem.com/components/number-input/accessibility/) and the [APG spinbutton pattern](https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/), since the arrow keys step from the box. A screen reader still finds them, named "Decrease" and "Increase".
+- A phone shows the digit pad, the decimal pad for decimals, and the full keyboard when the range goes below 0 (the number pads have no minus key).
+
+## In HTML
+
+The box takes a number without a script; − and + need one (`NumberInput`, or your own handler).
+
+```html
+<div class="b-field">
+  <label class="b-field__label" for="copies">Copies</label>
+  <span class="b-input b-number">
+    <input id="copies" type="text" inputmode="numeric" autocomplete="off" value="2" aria-describedby="copies-hint" />
+    <span class="b-number__steps">
+      <button class="b-number__step" data-step="down" type="button" tabindex="-1" aria-label="Decrease" aria-controls="copies"></button>
+      <button class="b-number__step" data-step="up" type="button" tabindex="-1" aria-label="Increase" aria-controls="copies"></button>
+    </span>
+  </span>
+  <p class="b-field__hint" id="copies-hint">From 1 to 20.</p>
+</div>
+```
+
+| Markup | Effect |
+|---|---|
+| `class="b-input b-number"` on a `<span>` around the input | The field's box, room for the buttons. |
+| `class="b-input__unit"` after the input | A unit, inside the box. |
+| `class="b-number__steps"` | The two buttons, side by side at the end. |
+| `class="b-number__step"` + `data-step="down"` / `"up"` | A − or a +, drawn by the CSS. |
+| `disabled` on a step | That way is closed (a bound). |
+
+## In Preact
+
+```tsx
+import { Field, NumberInput } from '@beastui/preact';
+
+<Field label="Copies" hint="From 1 to 20.">
+  <NumberInput value={copies} onChange={setCopies} min={1} max={20} />
+</Field>
+```
+
+| Prop | Type | Default | |
+|---|---|---|---|
+| `value` | `number \| null` | required | `null` is an empty box. The component is controlled. |
+| `onChange` | `(value: number \| null) => void` | required | Out of range while typing, never after blur. |
+| `min`, `max` | `number` | | The range. |
+| `step` | `number` | `1` | One press, one arrow key. Its decimals are the value's. |
+| `unit` | `string` | | Shown inside the box, read after the label. |
+| `incrementLabel`, `decrementLabel` | `string` | `'Increase'`, `'Decrease'` | The buttons' names. |
+| `name` | `string` | | Posts the number (not the text) with a form. |
+| `class` | `string` | | Extra classes, on the box. |
+| …the native `<input>` props | | | `disabled`, `readOnly`, `aria-label`… |
