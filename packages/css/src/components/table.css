@@ -15,8 +15,7 @@
  *   </tbody>
  * </table>
  *
- * A detail row opens under its row (the disclosure pattern). No arrow column (owner review,
- * like Mantine DataTable): a click on the row opens it, and the name is the button that does
+ * A detail row opens under its row (the disclosure pattern). No arrow column (like Mantine DataTable): a click on the row opens it, and the name is the button that does
  * it for the keyboard and names the state.
  *
  *     <tr data-open>
@@ -56,7 +55,7 @@
 
     & :is(th, td) {
       height: var(--b-size-row);
-      /* Half the column gap on each side: one even gap between all columns (owner review). */
+      /* Half the column gap on each side: one even gap between all columns. */
       padding: 0 calc(var(--b-table-gap) / 2);
       border-bottom: var(--b-line-hair) solid var(--b-color-border-subtle);
       text-align: start;
@@ -97,7 +96,7 @@
     & [data-align='end'] {
       text-align: end;
     }
-    /* Short values of one width (a duration, a date): centred under their header (owner review).
+    /* Short values of one width (a duration, a date): centred under their header.
        Long or mixed numbers stay right-aligned, where digits line up by place. */
     & [data-align='center'] {
       text-align: center;
@@ -153,7 +152,7 @@
 
     /* Buttons in a row are the small control (the control height less one --b-size-step: 24px,
        20 in tool), so the row keeps air above and below them and a hover fill doesn't touch
-       the row lines (owner review). Smaller text, and the smaller radius (radius grows with
+       the row lines. Smaller text, and the smaller radius (radius grows with
        size). */
     & td .b-btn {
       --b-btn-size: var(--b-font-size-1);
@@ -189,7 +188,7 @@
         white-space: normal;
       }
     }
-    /* A selected row's edge runs down its detail: one block, one edge (owner review). On the
+    /* A selected row's edge runs down its detail: one block, one edge. On the
        open row it is a background, not a shadow: a shadow stops above the (clear) bottom
        border and leaves a notch. */
     & tbody tr[data-selected][data-open] > :first-child {
@@ -199,7 +198,7 @@
     & tbody tr[data-selected] + tr[data-detail] > td {
       box-shadow: inset var(--b-line-bold) 0 0 var(--b-color-text);
     }
-    /* With a checkbox column, it starts under the name, as a tree's child does (owner review). */
+    /* With a checkbox column, it starts under the name, as a tree's child does. */
     &:has(th[data-select]) tbody tr[data-detail] > td {
       padding-inline-start: calc(var(--b-inset-control) + var(--b-size-glyph) + var(--b-table-gap));
     }

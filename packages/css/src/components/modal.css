@@ -37,7 +37,7 @@
     background: var(--b-color-surface-raised);
     color: var(--b-color-text);
     /* A wheel or a swipe at the end of the content stops here, not on the page behind. No
-       overflow: hidden on <html>: it makes the page jump (research §5, Chrome's guide). */
+       overflow: hidden on <html>: it makes the page jump (Chrome's guide). */
     overscroll-behavior: contain;
 
     /* Always a column, closing included: [open] goes at once, but the dialog stays drawn while

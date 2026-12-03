@@ -18,7 +18,7 @@
  *
  * Foundations (04-foundations.md): the box is the control height, radius and inset, like a
  * button, so mixed controls line up in a row. The label sits --b-gap-field above it, the hint
- * --b-gap-hint below. Focus has no ring (owner, §9): the border itself turns 2px and full ink,
+ * --b-gap-hint below. Focus has no ring: the border itself turns 2px and full ink,
  * and the padding gives back the extra width so the text doesn't move.
  */
 @import '../layers.css';
@@ -76,7 +76,7 @@
       border-color: var(--b-color-text);
     }
 
-    /* A field has no ring (owner): its border is the focus mark. */
+    /* A field has no ring: its border is the focus mark. */
     &:is(:focus-visible, :focus-within) {
       --b-input-line: var(--b-line-bold);
       border-color: var(--b-color-text);

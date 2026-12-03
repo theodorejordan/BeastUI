@@ -23,7 +23,7 @@
  * silence the live region inside it.
  *
  * The status line is a live region, so it must be in the page before its text changes
- * (research §7): it is always there, out of sight, and says the title only. Never the percent:
+ *: it is always there, out of sight, and says the title only. Never the percent:
  * a screen reader would read it every second.
  *
  * Foundations (04-foundations.md): the card is the modal's box (radius 3, raised ground, strong

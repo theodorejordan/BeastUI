@@ -1,4 +1,4 @@
-# The quality gates of decision 0009, lean version for the thin slice (Phase 5, step 6):
+# The quality gates of decision 0009, lean version:
 # build, types, unit tests, contrast, package checks, then axe and keyboard on the built docs.
 # Visual regression (screenshots in Docker), size budgets and lint come once there are more
 # components. Actions are pinned by commit SHA; the comment names the release.

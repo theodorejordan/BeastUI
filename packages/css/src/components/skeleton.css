@@ -21,7 +21,7 @@
  * hears that the region is loading, not a list of fake words (MDN, aria-busy).
  *
  * Foundations: the same 8% ink tint as a tag (filled = nothing to press); radius 1 for lines,
- * radius 2 for blocks, a circle for avatars. The tint pulses between 4% and 12% (owner: more
+ * radius 2 for blocks, a circle for avatars. The tint pulses between 4% and 12% (more
  * lively), each way in two steps of the slowest duration, so a theme's tempo carries into it.
  */
 @import '../layers.css';

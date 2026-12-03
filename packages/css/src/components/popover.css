@@ -10,7 +10,7 @@
  * after the button in the page, so Tab from the button goes into it. @beastui/preact places it.
  *
  * Foundations (04-foundations.md): the modal's ground and line (no shadow), but the button's
- * radius, like the tooltip and the menu (owner: one curve for every small floating thing).
+ * radius, like the tooltip and the menu (one curve for every small floating thing).
  * Padding = the control inset (12, playful 16): a panel's 16 was too much in core and tool.
  * At most a dialog's width.
  */

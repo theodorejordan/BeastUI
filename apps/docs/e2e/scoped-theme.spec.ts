@@ -1,4 +1,4 @@
-// The theme goes on the demos only; the docs' frame stays in core (owner, 2026-11-26).
+// The theme goes on the demos only; the docs' frame stays in core.
 import { expect, test, type Locator } from '@playwright/test';
 import { open } from './themes';
 

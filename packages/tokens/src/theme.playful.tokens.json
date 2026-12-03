@@ -63,7 +63,7 @@
   "line": {
     "$type": "dimension",
     "current": {
-      "$description": "No edge: on a pill it bends into a bracket (owner review). The name's weight marks the chosen row.",
+      "$description": "No edge: on a pill it bends into a bracket. The name's weight marks the chosen row.",
       "$value": {
         "value": 0,
         "unit": "px"

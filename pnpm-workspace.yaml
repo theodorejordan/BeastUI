@@ -1,5 +1,5 @@
 # The BeastUI workspace (decision 0001). Packages are published to npm under @beastui;
-# apps are not. The Phase 3 preview/ stays outside the workspace, with its own npm lockfile.
+# apps are not.
 packages:
   - packages/*
   - apps/*
@@ -9,5 +9,6 @@ packages:
 minimumReleaseAge: 2880
 
 # Releases (decision 0007): trusted publishing from GitHub Actions turns provenance on by
-# default, and npm refuses provenance from a private repo. Remove this line when the repo goes public.
+# default, and npm refuses provenance from a private repo. The repo is public now: this line can go
+# (see the release workflow before removing it).
 provenance: false

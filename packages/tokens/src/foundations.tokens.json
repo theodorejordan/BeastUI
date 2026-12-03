@@ -1,5 +1,5 @@
 {
-  "$description": "BeastUI foundations (docs/ui-system/04-foundations.md). Core values; layers override some of them.",
+  "$description": "BeastUI foundations (docs/genesis.md). Core values; layers override some of them.",
   "space": {
     "$type": "dimension",
     "$description": "One 4px grid (§2). The name is the multiple of 4: space.3 = 12px. Half steps only inside small controls and for the icon gap.",
@@ -218,7 +218,7 @@
   },
   "blur": {
     "$type": "dimension",
-    "$description": "The blur behind a modal or a drawer: just enough to set the page back, the page still recognisable (owner, 2026-11-25).",
+    "$description": "The blur behind a modal or a drawer: just enough to set the page back, the page still recognisable.",
     "backdrop": {
       "$value": {
         "value": 2,
@@ -437,7 +437,7 @@
   },
   "opacity": {
     "$type": "number",
-    "$description": "A whole control that is not available: faded, its variant still recognisable (owner, Phase 5). Shared by every control that can be disabled.",
+    "$description": "A whole control that is not available: faded, its variant still recognisable. Shared by every control that can be disabled.",
     "disabled": {
       "$value": 0.4
     }

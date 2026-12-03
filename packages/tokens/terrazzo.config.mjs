@@ -3,8 +3,7 @@
 // Output: dist/tokens.css (CSS variables) and dist/tokens.js + .d.ts (TS constants).
 //
 // Two things Terrazzo does not do out of the box, done here with its own permutation API:
-//  1. light-dark(). The owner chose colour modes through `color-scheme` + light-dark() (research
-//     §4, option A; decision 0005). Terrazzo writes one block per mode. So the dark permutation
+//  1. light-dark(). Colour modes go through `color-scheme` + light-dark() (decision 0005). Terrazzo writes one block per mode. So the dark permutation
 //     runs first, emits nothing, and records each colour; the light one then writes the pair.
 //  2. Themes as small overrides. A theme block lists only the tokens its file changes, not the
 //     whole set again. data-theme works on any element, not only <html>: a part of the page can
@@ -50,7 +49,7 @@ export default defineConfig({
     css({
       filename: 'tokens.css',
       variableName,
-      legacyHex: true, // #rrggbb(aa): the values people already know from the preview
+      legacyHex: true, // #rrggbb(aa): the values people already know
       permutations: [
         {
           // 1. Dark: recorded, not printed.

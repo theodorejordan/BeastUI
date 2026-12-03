@@ -11,7 +11,7 @@
  * - announcement: a screen reader only reads what changes inside a live region that was
  *   already there (MDN, ARIA live regions). The region is mounted first, empty; each
  *   notification's text is then copied into it, role="alert" for an error, role="status" else;
- * - timing: every notification leaves after 5 s, unless the app sets its duration (owner: errors
+ * - timing: every notification leaves after 5 s, unless the app sets its duration (errors
  *   and actions too). The clock stops while the pointer or the focus is in the region, and while
  *   the tab is hidden, so the user can reach an action before it goes;
  * - modals: a modal <dialog> makes the page inert, top layer included. While one is open the

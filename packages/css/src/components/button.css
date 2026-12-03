@@ -14,8 +14,7 @@
 
 @layer beast.components {
   .b-btn {
-    /* The button's own type. No theme changes it, so these are not tokens (decision in Phase 5,
-       step 3); an app can still override them on .b-btn. */
+    /* The button's own type. No theme changes it, so these are not tokens; an app can still override them on .b-btn. */
     --b-btn-font: var(--b-font-family-ui);
     --b-btn-weight: var(--b-font-weight-medium);
     --b-btn-size: var(--b-font-size-2);
@@ -84,7 +83,7 @@
       padding: 0;
     }
 
-    /* Unavailable: the whole button fades, its variant still recognisable (owner, Phase 5).
+    /* Unavailable: the whole button fades, its variant still recognisable.
        No hover and no press either (the :not() above). */
     &:is(:disabled, [aria-disabled='true']):not([data-pending]) {
       opacity: var(--b-opacity-disabled);
@@ -120,7 +119,7 @@
     }
   }
 
-  /* Reduce, don't remove (research §6): no press movement; the spinner slows down but keeps
+  /* Reduce, don't remove: no press movement; the spinner slows down but keeps
      turning, because a still spinner would no longer say "running". */
   @media (prefers-reduced-motion: reduce) {
     .b-btn:active:not(:disabled, [aria-disabled='true']) {

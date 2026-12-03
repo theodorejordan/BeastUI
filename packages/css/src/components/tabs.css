@@ -13,7 +13,7 @@
  * @beastui/preact; this file only draws.
  * One hairline under the list; the selected tab has ink text and a bold mark in the signal
  * colour (ink, amber in tool) on that line.
- * Playful: floating pills instead (owner review), the block at the end of this file. Still not
+ * Playful: floating pills instead, the block at the end of this file. Still not
  * the segmented control: no frame, and the selected tab is a solid ink pill, not an outline.
  * The mark slides between tabs: @beastui/preact sets --b-tabs-x, --b-tabs-w and data-mark on the
  * list, and data-jump when the value changed without the user. Without JS the selected tab draws
@@ -112,7 +112,7 @@
     }
   }
 
-  /* Playful: floating pills (owner review). No line; the selected tab is a solid ink pill with
+  /* Playful: floating pills. No line; the selected tab is a solid ink pill with
      on-ink text (the primary button's pair, 4.5:1), a hovered one a tinted pill. A block of its
      own, not tokens: the shape changes, not a value. The `to` limit stops at a nested theme, so
      a core panel inside a playful page keeps the line. */

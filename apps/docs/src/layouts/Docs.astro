@@ -78,7 +78,7 @@ const menu = [
         <DocsMenu groups={menu} here={here} />
       </nav>
       <script is:inline>
-        // The menu opens on the current page: its link in the middle of the column (owner).
+        // The menu opens on the current page: its link in the middle of the column.
         // Inline, so it runs before the first paint and the column doesn't jump. The column's
         // own scroll only: scrollIntoView would scroll the page too.
         window.docsCenter = (scroller) => {

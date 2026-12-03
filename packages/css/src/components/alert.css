@@ -24,7 +24,7 @@
  * - neutral: the 8% ink tint of a tag, ink text. Information.
  * - danger: the same tint in red; the icon and the title are red, the text stays ink (as in
  *   the empty state's error).
- * - warning: a yellow tint over the whole box (owner: the box says it, like the danger one),
+ * - warning: a yellow tint over the whole box (the box says it, like the danger one),
  *   the icon and the title in --b-color-warning-text, as the danger one's are red. The fill
  *   yellow is too light for text, so that token is a darker (light mode) or lighter (dark
  *   mode) yellow that keeps 4.5:1 on the tint; not amber, which is orange. The yellow is
@@ -35,7 +35,7 @@
  * first line, whatever the number of lines. The close button is a quiet control aligned by its
  * glyph, as in the modal: its X sits on the padding edge and on the first line's centre.
  *
- * Actions sit under the text, flush to the end (owner): read the message, then the eye lands
+ * Actions sit under the text, flush to the end: read the message, then the eye lands
  * on what to do, where a dialog's buttons are.
  */
 @import '../layers.css';

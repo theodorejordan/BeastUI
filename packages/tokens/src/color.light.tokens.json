@@ -1,7 +1,7 @@
 {
   "color": {
     "$type": "color",
-    "$description": "Colour roles, light mode. A warm dark, not a grey one (research §3).",
+    "$description": "Colour roles, light mode. A warm dark, not a grey one.",
     "surface": {
       "$value": {
         "colorSpace": "srgb",
@@ -123,7 +123,7 @@
       "$value": "{color.text}"
     },
     "danger": {
-      "$description": "Danger text and outlines. Its OKLCH lightness is set so it keeps 4.5:1 on every ground, on a hovered row, and under its own 8% hover tint (owner, 2026-11-23).",
+      "$description": "Danger text and outlines. Its OKLCH lightness is set so it keeps 4.5:1 on every ground, on a hovered row, and under its own 8% hover tint.",
       "$value": {
         "colorSpace": "srgb",
         "components": [

@@ -13,8 +13,7 @@
  * Foundations (04-foundations.md): two heights, 4px (a task the user waits for) and 2px, --b-line-bold
  * (beside other content: under a list row, along the edge of a bar). The track is the 8% ink tint of
  * the tags, so it shows on any surface. No outline: in BeastUI an outline means "you can act
- * on this". Corners follow the theme: half of radius 1, at most half the height (owner,
- * 2026-11-24).
+ * on this". Corners follow the theme: half of radius 1, at most half the height.
  */
 @import '../layers.css';
 
@@ -45,7 +44,7 @@
     }
 
     /* Unknown length: a segment goes back and forth. The curve is symmetric (ease-in-out, not
-       a token): fastest in the middle, slowing the same way at both ends (owner review). */
+       a token): fastest in the middle, slowing the same way at both ends. */
     &:not([aria-valuenow])::before {
       inline-size: 30%;
       transition: none;

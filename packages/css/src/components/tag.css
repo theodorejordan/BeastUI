@@ -7,7 +7,7 @@
  *
  * Filled, never outlined: across BeastUI an outline means "you can act on this" (buttons,
  * inputs, the segmented control). Clickable tags (a filter, a popover) would be the outlined
- * <button> version, not built yet (owner, 2026-11-23).
+ * <button> version, not built yet.
  *
  * Foundations (04-foundations.md): the badge height (20px), so a tag fits a 32px control or a
  * 36px row; the full radius, reserved for tags. Figures are tabular, so counts line up.
@@ -22,7 +22,7 @@
     padding: 0 var(--b-space-2);
     border-radius: var(--b-radius-tag);
     /* A tint of the ink over whatever is under it, so the tag shows on the page, a hovered row
-       and a card alike. A raised fill vanished on a hovered row (owner review). */
+       and a card alike. A raised fill vanished on a hovered row. */
     background: color-mix(in srgb, var(--b-color-text) 8%, transparent);
     /* Full ink: muted text on the tint falls to 4.4:1 in light mode. */
     color: var(--b-color-text);

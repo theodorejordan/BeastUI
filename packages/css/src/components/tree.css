@@ -73,8 +73,7 @@
     height: var(--b-size-row);
     border-radius: var(--b-radius-row);
     /* The arrow's box starts after the selected edge's width and the name right after it: the
-       arrow, centred in its box, sits as far from the edge's inner side as from the text (owner
-       review). Every row keeps that width, so choosing a row never moves it. One step per level
+       arrow, centred in its box, sits as far from the edge's inner side as from the text. Every row keeps that width, so choosing a row never moves it. One step per level
        is half the box, so a child's arrow sits under its parent's first letter. */
     padding-inline: calc(var(--b-line-bold) + var(--b-tree-level) * var(--b-tree-toggle) / 2)
       var(--b-inset-control);
@@ -82,7 +81,7 @@
     user-select: none;
 
     /* See-through, like the table. A parent of the chosen item (data-trail) keeps the tint,
-       open or closed, so the way to the choice shows (owner review). */
+       open or closed, so the way to the choice shows. */
     &:hover,
     &[data-trail] {
       background: var(--b-color-hover);
@@ -111,7 +110,7 @@
     color: var(--b-color-text-muted);
     cursor: pointer;
 
-    /* Ink only: a grey square around a small arrow looked heavy (owner review). The row's
+    /* Ink only: a grey square around a small arrow looked heavy. The row's
        tint already says the pointer is on it. */
     &:hover {
       color: var(--b-color-text);

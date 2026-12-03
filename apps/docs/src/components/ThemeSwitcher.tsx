@@ -1,6 +1,6 @@
 /**
  * The theme goes on the demos only (data-theme on each .docs-demo__stage): the docs' frame stays
- * in core, so the reading doesn't move and only what is compared changes (owner, 2026-11-26).
+ * in core, so the reading doesn't move and only what is compared changes.
  * The mode is the page's: data-mode on <html>, as an app would set it.
  * The choice is remembered in localStorage; inline scripts in the layout apply it before the
  * first paint, so the page never flashes the default theme.
@@ -15,7 +15,7 @@ type Theme = (typeof themes)[number];
 type Mode = (typeof modes)[number];
 
 const title = (word: string): string => word[0]!.toUpperCase() + word.slice(1);
-// Each theme's name in its own voice: tool writes its interface lowercase (owner review).
+// Each theme's name in its own voice: tool writes its interface lowercase.
 const themeOptions = themes.map((value) => ({ value, label: value === 'tool' ? value : title(value) }));
 const modeOptions = modes.map((value) => ({ value, label: title(value) }));
 
@@ -63,7 +63,7 @@ export default function ThemeSwitcher({ themes: showThemes = true }: { themes?: 
     const m = next.mode ?? mode;
     setTheme(t);
     setMode(m);
-    // A crossfade instead of a jump: the demos' sizes change with the theme (owner). The
+    // A crossfade instead of a jump: the demos' sizes change with the theme. The
     // browser shoots the old page, applies the new theme, and fades one into the other (MDN,
     // View Transition API). No fade without the API, or when the visitor asks for less motion.
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -20,7 +20,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'preact/hook
 import { place, type Side } from './position';
 
 /**
- * Hover delay before opening (owner's choice: 10 ms, near instant; Radix waits 700, MUI 100, Mantine 0),
+ * Hover delay before opening (10 ms, near instant; Radix waits 700, MUI 100, Mantine 0),
  * and the window after a close during which the next one opens at once.
  */
 const OPEN_DELAY = 10;

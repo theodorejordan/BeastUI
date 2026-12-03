@@ -1,7 +1,7 @@
 /*
  * Every colour pair BeastUI relies on must meet its WCAG ratio, in every theme and mode
  * (decision 0009). Text needs 4.5:1; borders, focus rings and other UI shapes need 3:1
- * (WCAG 2.2, SC 1.4.3 and 1.4.11). Ported from the Phase 3 preview's live contrast panel.
+ * (WCAG 2.2, SC 1.4.3 and 1.4.11). Computed from the live tokens.
  *
  * Disabled controls are not listed: WCAG exempts inactive components from contrast.
  */

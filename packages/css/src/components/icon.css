@@ -1,5 +1,5 @@
 /*
- * Icon: an inline SVG drawn with the UI stroke, in screen pixels (research §6, Raycast).
+ * Icon: an inline SVG drawn with the UI stroke, in screen pixels (Raycast).
  * 16px next to 14px text (Carbon, Atlassian): the same slot as a checkbox or a status glyph.
  *
  * <svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true">…</svg>

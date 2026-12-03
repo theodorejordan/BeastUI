@@ -24,7 +24,7 @@
   .b-seg {
     /* The band between the frame and an option. 2px, not the 4px nested inset of a menu: here an
        outline sits inside an outline, and at 4px the two read as a loose double border, with
-       inner corners almost square (owner review, 2026-11-23). No theme changes it: not a token. */
+       inner corners almost square. No theme changes it: not a token. */
     --b-seg-gap: var(--b-space-0-5);
     /* The options' corners: concentric with the frame's inner edge. */
     --b-seg-radius: max(var(--b-radius-control) - var(--b-line-hair) - var(--b-seg-gap), 0px);
@@ -67,13 +67,12 @@
       cursor: inherit;
     }
 
-    /* Same fill as a Button hover, on every option, picked one included (owner review,
-       2026-11-23). */
+    /* Same fill as a Button hover, on every option, picked one included. */
     & > label:hover:not(:has(:disabled)) {
       color: var(--b-color-text);
       background: var(--b-color-hover);
     }
-    /* Picked: full-ink text and an outline at 3:1, not only a tint (research §3). No fill. */
+    /* Picked: full-ink text and an outline at 3:1, not only a tint. No fill. */
     & > label:has(:checked) {
       color: var(--b-color-text);
     }
