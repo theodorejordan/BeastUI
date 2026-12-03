@@ -4,6 +4,10 @@ export const THEMES = ['core', 'tool', 'playful'] as const;
 export const MODES = ['light', 'dark'] as const;
 export const PAGES = [
   '/',
+  '/start/installation/',
+  '/start/theming/',
+  '/start/tokens/',
+  '/start/accessibility/',
   '/components/button/',
   '/components/segmented-control/',
   '/components/tabs/',

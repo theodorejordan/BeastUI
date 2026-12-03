@@ -1,0 +1,41 @@
+---
+layout: ../../layouts/Docs.astro
+title: Accessibility
+description: "What BeastUI guarantees, how it is checked, and what stays with you."
+---
+import Pre from '../../components/Pre.astro';
+
+export const components = { pre: Pre };
+
+# Accessibility
+
+<p class="docs-lead">Every component follows the same bar. This page says what that bar is and where it stops.</p>
+
+## What BeastUI does
+
+- **Contrast**: text and controls meet WCAG AA in every theme, in light and in dark.
+- **Focus**: a visible focus ring on everything you can act on.
+- **Keyboard**: every component works without a mouse, with the keys users expect from that kind of control.
+- **Motion**: animation is explanatory, and it is reduced when the system asks for less motion.
+- **Semantics**: native elements first (`button`, `dialog`, `select`). ARIA only where HTML has no equivalent.
+
+## How it is checked
+
+Every docs page is tested with [axe](https://github.com/dequelabs/axe-core) against the WCAG 2.1 A and AA rules, in each of the 3 themes and 2 modes, including overlays once opened. Keyboard behaviour has its own tests. Each component page ends with an *Accessibility* chapter that lists its keys and its ARIA.
+
+Automated tools find only part of the problems. They do not replace trying a screen reader and the keyboard yourself.
+
+## What stays with you
+
+BeastUI cannot know what your content means. You provide:
+
+- **Names**: a label for every field, an `aria-label` on every icon-only button. The Preact `Button` makes TypeScript require it.
+- **Messages**: error text that says what went wrong and how to fix it.
+- **Loading states**: `aria-busy` on a region that is loading, as the Veil and Skeleton pages show.
+- **Order and headings**: a logical page structure around the components.
+- **Your own colours**: contrast is guaranteed for BeastUI's tokens, not for values you override.
+
+## Where to read more
+
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/), the standard
+- [ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/), the keyboard patterns the components follow

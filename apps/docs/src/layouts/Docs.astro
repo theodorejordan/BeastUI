@@ -44,7 +44,16 @@ const families = FAMILIES.map((title) => ({
 }));
 const here = Astro.url.pathname.replace(/\/?$/, '/');
 const menu = [
-  { title: 'Start', links: [{ title: 'Introduction', url: home }] },
+  {
+    title: 'Start',
+    links: [
+      { title: 'Introduction', url: home },
+      { title: 'Installation', url: `${home}start/installation/` },
+      { title: 'Theming', url: `${home}start/theming/` },
+      { title: 'Tokens', url: `${home}start/tokens/` },
+      { title: 'Accessibility', url: `${home}start/accessibility/` },
+    ],
+  },
   { title: 'Components', links: [], families },
 ];
 ---

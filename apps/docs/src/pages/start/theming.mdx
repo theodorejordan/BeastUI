@@ -1,0 +1,82 @@
+---
+layout: ../../layouts/Docs.astro
+title: Theming
+description: "Three themes, light and dark modes, set with two attributes."
+---
+import Demo from '../../components/Demo.astro';
+import Pre from '../../components/Pre.astro';
+
+export const components = { pre: Pre };
+
+# Theming
+
+<p class="docs-lead">A theme changes the character of the whole system: size, radius, type and colour. Two attributes on the page choose it.</p>
+
+## The three themes
+
+| Theme | Character |
+|---|---|
+| `core` | The default. Calm, outlined, comfortable sizes. |
+| `tool` | Denser, for work screens with many controls and tables. |
+| `playful` | More colour, rounder shapes, larger type. Still the same family. |
+
+The same markup, in each theme:
+
+<Demo html={`
+<div data-theme="core" style="display:flex;gap:var(--b-gap-inline);align-items:center">
+  <button class="b-btn" data-variant="primary" type="button">Core</button>
+  <span class="b-tag">Tag</span>
+</div>
+<div data-theme="tool" style="display:flex;gap:var(--b-gap-inline);align-items:center">
+  <button class="b-btn" data-variant="primary" type="button">Tool</button>
+  <span class="b-tag">Tag</span>
+</div>
+<div data-theme="playful" style="display:flex;gap:var(--b-gap-inline);align-items:center">
+  <button class="b-btn" data-variant="primary" type="button">Playful</button>
+  <span class="b-tag">Tag</span>
+</div>
+`} />
+
+The theme control at the top of every docs page does the same to every demo.
+
+## Choose a theme and a mode
+
+```html
+<html data-theme="tool" data-mode="dark">
+```
+
+- `data-theme`: `core`, `tool` or `playful`. `core` when absent.
+- `data-mode`: `light` or `dark`. When absent, BeastUI follows the system setting.
+
+## Theme one part of the page
+
+`data-theme` works on any element. The elements inside take that theme:
+
+```html
+<section data-theme="playful">
+  <button class="b-btn" data-variant="primary">Start</button>
+</section>
+```
+
+The mode stays the page's: set `data-mode` on `<html>`, not on a section.
+
+## Remember the visitor's choice
+
+BeastUI sets nothing for you. Read your own storage before the first paint, so the page does not flash in the wrong mode:
+
+```html
+<script>
+  const saved = localStorage.getItem('mode');
+  if (saved) document.documentElement.dataset.mode = saved;
+</script>
+```
+
+## Adjust a theme
+
+A theme is a set of [tokens](../tokens/). To change one value, override its variable in your own CSS: it beats the layers.
+
+```css
+:root {
+  --b-radius-control: 4px;
+}
+```

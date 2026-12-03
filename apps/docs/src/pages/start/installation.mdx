@@ -1,0 +1,89 @@
+---
+layout: ../../layouts/Docs.astro
+title: Installation
+description: "Install BeastUI as plain CSS, or with the Preact components."
+---
+import Demo from '../../components/Demo.astro';
+import Pre from '../../components/Pre.astro';
+
+export const components = { pre: Pre };
+
+# Installation
+
+<p class="docs-lead">BeastUI comes in three packages. Take the CSS alone, or add Preact when you want the behaviour done for you.</p>
+
+## Choose your packages
+
+| You want | Install |
+|---|---|
+| The components as plain classes, any framework | `@beastui/css` |
+| The same, plus Preact components for the interactive parts | `@beastui/css` `@beastui/preact` `preact` |
+| Only the design tokens | `@beastui/tokens` |
+
+`@beastui/css` already contains the tokens: you do not install `@beastui/tokens` next to it.
+
+## With CSS only
+
+```sh
+npm install @beastui/css
+```
+
+Import everything once, in your global CSS:
+
+```css
+@import '@beastui/css/beastui.css';
+```
+
+Then write the classes:
+
+<Demo html={`
+<button class="b-btn" data-variant="primary" type="button">Save</button>
+<button class="b-btn" type="button">Cancel</button>
+`} />
+
+To ship fewer bytes, import only what you use:
+
+```css
+@import '@beastui/css/tokens.css';
+@import '@beastui/css/base.css';
+@import '@beastui/css/components/button.css';
+```
+
+## With Preact
+
+```sh
+npm install @beastui/preact @beastui/css preact
+```
+
+Import the CSS once in your app. The Preact components import none, so the styles never ship twice.
+
+```tsx
+import { Button } from '@beastui/preact';
+
+<Button variant="primary">Save</Button>
+```
+
+## Load the fonts
+
+BeastUI does not bundle fonts. Load them the way your app prefers:
+
+- Inter Tight, weights 300, 400 and 500 (the interface);
+- Outfit, weight 300 (display text);
+- IBM Plex Mono, weight 400 (code).
+
+For example with [Fontsource](https://fontsource.org/): `@fontsource/inter-tight/latin-400.css`. Without them the text falls back to the system fonts and keeps working.
+
+## Your CSS always wins
+
+BeastUI's rules live in [cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer), in this order:
+
+```css
+@layer beast.reset, beast.tokens, beast.themes, beast.voice,
+       beast.base, beast.components, beast.utilities;
+```
+
+CSS that you write outside any layer beats every one of them, whatever its specificity. You never need `!important` to adjust a component.
+
+## Next
+
+[Theming](../theming/) explains how to pick a theme and a colour mode.

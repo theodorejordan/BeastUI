@@ -1,0 +1,59 @@
+---
+layout: ../../layouts/Docs.astro
+title: Tokens
+description: "The design values behind every component, as CSS variables."
+---
+import Demo from '../../components/Demo.astro';
+import Pre from '../../components/Pre.astro';
+
+export const components = { pre: Pre };
+
+# Tokens
+
+<p class="docs-lead">Colours, type, spacing, sizes, radii and motion, defined once and read everywhere as `--b-*` variables.</p>
+
+## Why tokens
+
+A component never holds a raw value such as `14px` or `#1a1a1a`. It reads a variable. A theme or a mode changes the variable, so every component follows, and your own CSS can use the same values to stay consistent with BeastUI.
+
+## The families
+
+| Family | Variables | What for |
+|---|---|---|
+| Colour | `--b-color-text`, `--b-color-surface`, `--b-color-border-subtle`, `--b-color-danger`, `--b-color-focus` | Text, backgrounds, lines, states. They change with the mode. |
+| Type | `--b-font-family-ui`, `--b-font-size-0` to `-5`, `--b-font-line-height-0` to `-5`, `--b-font-weight-*` | The type scale, by step. |
+| Space | `--b-space-1`, `--b-space-2` … `--b-space-12` | Raw distances. |
+| Gap | `--b-gap-inline`, `--b-gap-stack`, `--b-gap-field`, `--b-gap-section` | Distances by role: prefer these to raw space. |
+| Size | `--b-size-control`, `--b-size-row`, `--b-size-glyph` | Heights of controls and rows. |
+| Radius | `--b-radius-control`, `--b-radius-tag`, `--b-radius-1` to `-3` | Corner rounding, by role then by step. |
+| Line | `--b-line-hair`, `--b-line-stroke`, `--b-line-bold` | Border and stroke widths. |
+| Motion | `--b-duration-1` to `-4`, `--b-easing-enter`, `--b-easing-move` | Durations and curves. |
+
+Names that say a role (`control`, `field`, `inline`) are more stable than numbered steps: use them first.
+
+## Use them in your CSS
+
+<Demo panel html={`
+<div style="
+  padding: var(--b-space-4);
+  border: var(--b-line-hair) solid var(--b-color-border-subtle);
+  border-radius: var(--b-radius-2);
+  color: var(--b-color-text);
+  font-size: var(--b-font-size-2);">
+  Built only from tokens.
+</div>
+`} />
+
+## In JavaScript
+
+```js
+import { PERMUTATIONS } from '@beastui/tokens';
+```
+
+`PERMUTATIONS` holds every token for each theme and mode pair, as TypeScript constants.
+
+## The source
+
+The tokens are written once, in the [Design Tokens Community Group](https://www.designtokens.org/) format, and built to CSS variables and TypeScript. The source files ship in the `@beastui/tokens` package, under `src/`.
+
+Colours that differ between light and dark are explicit values per mode, never one value derived from the other.
