@@ -46,15 +46,6 @@
     }
   },
   "font": {
-    "size": {
-      "$type": "dimension",
-      "2": {
-        "$value": {
-          "value": 13,
-          "unit": "px"
-        }
-      }
-    },
     "family": {
       "$type": "fontFamily",
       "num": {
