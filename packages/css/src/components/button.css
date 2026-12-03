@@ -1,7 +1,8 @@
 /*
  * Button.
  *
- * <button class="b-btn" data-variant="primary | secondary | quiet | danger" type="button">Save</button>
+ * <button class="b-btn" data-variant="primary | secondary | quiet | danger | link" type="button">Save</button>
+ * Link: a text action with no box, underlined, for a line of text or next to a filter.
  * Icon only: add data-icon and an aria-label; the button becomes a square.
  * Unavailable: the native disabled attribute. aria-disabled="true" looks the same but keeps the focus.
  * Action running: aria-disabled="true" data-pending. A spinner takes the place of the content;
@@ -75,6 +76,25 @@
        (test/contrast.test.ts). */
     &[data-variant='danger']:hover:not(:disabled, [aria-disabled='true']) {
       background: color-mix(in srgb, var(--b-color-danger) 8%, transparent);
+    }
+
+    /* Link: a text action, no box and no fixed height, so it can sit in a line of text or beside
+       a filter. Ink text underlined (the underline is what says "action" without a box), the
+       underline thickens on hover. The press movement is dropped: text doesn't squash. */
+    &[data-variant='link'] {
+      height: auto;
+      padding: 0;
+      border-radius: var(--b-radius-1);
+      text-decoration: underline;
+      text-decoration-thickness: var(--b-line-hair);
+      /* 3px: off the 4px grid on purpose, it clears the descenders without detaching the line. */
+      text-underline-offset: 3px;
+    }
+    &[data-variant='link']:hover:not(:disabled, [aria-disabled='true']) {
+      text-decoration-thickness: var(--b-line-stroke);
+    }
+    &[data-variant='link']:active:not(:disabled, [aria-disabled='true']) {
+      transform: none;
     }
 
     /* Icon only: a square of the control height (Radix, Atlassian). */

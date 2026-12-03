@@ -112,6 +112,20 @@ describe('SegmentedControl', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
+  it('small is one size step under the default, and says so in data-size', () => {
+    const control = (size?: 'small') => (
+      <SegmentedControl label="Order" size={size} options={OPTIONS} value="name" onChange={() => {}} />
+    );
+    render(control(), root);
+    const group = root.querySelector<HTMLElement>('.b-seg')!;
+    expect(group.hasAttribute('data-size')).toBe(false);
+    const normal = group.getBoundingClientRect().height;
+    render(control('small'), root);
+    expect(root.querySelector('.b-seg')!.getAttribute('data-size')).toBe('small');
+    const step = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--b-size-step'));
+    expect(root.querySelector('.b-seg')!.getBoundingClientRect().height).toBe(normal - step);
+  });
+
   it('uses the name it is given', () => {
     render(<SegmentedControl label="Mode" name="mode" options={OPTIONS} value="name" onChange={() => {}} />, root);
     expect(root.querySelector('input')!.name).toBe('mode');

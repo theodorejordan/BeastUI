@@ -2,7 +2,7 @@
 layout: ../../layouts/Docs.astro
 group: Actions
 title: Button
-description: An action the user takes. Four variants, an icon-only square, and two ways to be unavailable.
+description: An action the user takes. Five variants, an icon-only square, and two ways to be unavailable.
 ---
 import Demo from '../../components/Demo.astro';
 import PendingDemo from '../../components/PendingDemo';
@@ -12,7 +12,7 @@ export const components = { pre: Pre };
 
 # Button
 
-<p class="docs-lead">An action the user takes. Four variants, an icon-only square, and two ways to be unavailable.</p>
+<p class="docs-lead">An action the user takes. Five variants, an icon-only square, and two ways to be unavailable.</p>
 
 <Demo html={`
 <button class="b-btn" data-variant="primary" type="button">Upload 3 files</button>
@@ -38,6 +38,14 @@ For an action on this page: save, upload, delete, open a modal.
 <button class="b-btn" data-variant="secondary" type="button">Export all</button>
 <button class="b-btn" data-variant="quiet" type="button">Clear</button>
 <button class="b-btn" data-variant="danger" type="button">Delete</button>
+`} />
+
+### Link
+
+A text action with no box: underlined ink text, as tall as the line it sits in. For small actions in a line of text or next to a filter ("Select all", "Clear"). It is still a `<button>`: for going to another page, use a real link.
+
+<Demo html={`
+<p style="margin:0">3 files selected. <button class="b-btn" data-variant="link" type="button">Select all</button> · <button class="b-btn" data-variant="link" type="button">Clear</button></p>
 `} />
 
 ### With an icon
@@ -88,7 +96,7 @@ For apps without Preact. Nothing else is needed than `@beastui/css`.
 | Markup | Effect |
 |---|---|
 | `class="b-btn"` | The button. |
-| `data-variant="primary \| secondary \| quiet \| danger"` | The variant. |
+| `data-variant="primary \| secondary \| quiet \| danger \| link"` | The variant. `link` has no box and no fixed height: underlined text. |
 | `data-icon` | Icon only: a square. |
 | `disabled` | Unavailable: the button fades. |
 | `aria-disabled="true"` | The same look, but still focusable. |
@@ -107,7 +115,7 @@ import { Button } from '@beastui/preact';
 
 | Prop | Type | Default | |
 |---|---|---|---|
-| `variant` | `'primary' \| 'secondary' \| 'quiet' \| 'danger'` | `'secondary'` | How loud the button is. |
+| `variant` | `'primary' \| 'secondary' \| 'quiet' \| 'danger' \| 'link'` | `'secondary'` | How loud the button is. |
 | `iconOnly` | `boolean` | `false` | A square with no label. TypeScript then requires `aria-label`. |
 | `pending` | `boolean` | `false` | An action is running: a spinner replaces the content; refuses clicks, keeps the focus. |
 | `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | The native default is `submit`, which sends a form by surprise. |
