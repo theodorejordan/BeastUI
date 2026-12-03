@@ -8,7 +8,7 @@
  */
 import type { ButtonHTMLAttributes, JSX } from 'preact';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'quiet' | 'danger';
+export type ButtonVariant = 'primary' | 'secondary' | 'quiet' | 'danger' | 'link';
 
 type NativeProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'class' | 'className' | 'aria-disabled'>;
 

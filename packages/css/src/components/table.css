@@ -153,8 +153,9 @@
     /* Buttons in a row are the small control (the control height less one --b-size-step: 24px,
        20 in tool), so the row keeps air above and below them and a hover fill doesn't touch
        the row lines. Smaller text, and the smaller radius (radius grows with
-       size). */
-    & td .b-btn {
+       size). A detail row is a free panel, not a row: its buttons keep the normal control size,
+       so they line up with a segmented control or an input beside them. */
+    & tbody tr:not([data-detail]) td .b-btn:not([data-variant='link']) {
       --b-btn-size: var(--b-font-size-1);
       height: calc(var(--b-size-control) - var(--b-size-step));
       padding-inline: calc(var(--b-space-2) - var(--b-line-stroke));

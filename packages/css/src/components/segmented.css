@@ -7,6 +7,10 @@
  *   <span class="b-seg__thumb" aria-hidden="true"></span>
  * </div>
  *
+ * Small: data-size="small" on .b-seg, for a list header or a toolbar line. The height is the
+ * control less one size step (the same as a button in a table row), with smaller text and the
+ * smaller radius.
+ *
  * Native radios, visually hidden but focusable: arrow keys, one tab stop, form values and the
  * "1 of 3" announcement come from the browser (WAI-ARIA APG, radio group).
  * The picked option has no fill: one outline (the thumb) slides between options. Its place comes
@@ -54,6 +58,20 @@
       transition:
         color var(--b-duration-1) var(--b-easing-move),
         background-color var(--b-duration-1) var(--b-easing-move);
+    }
+
+    /* Small: one --b-size-step under the control, like a button in a table row (table.css),
+       with that button's text, inset and radius. The options' radius stays concentric. */
+    &[data-size='small'] {
+      --b-seg-radius: max(var(--b-radius-1) - var(--b-line-hair) - var(--b-seg-gap), 0px);
+
+      height: calc(var(--b-size-control) - var(--b-size-step));
+      border-radius: var(--b-radius-1);
+
+      & > label {
+        padding-inline: calc(var(--b-space-2) - var(--b-seg-gap) - var(--b-line-hair) - var(--b-line-stroke));
+        font-size: var(--b-font-size-0);
+      }
     }
 
     /* The radio covers its label: clicks land on it, and it stays focusable (display: none or

@@ -24,6 +24,16 @@ describe('Button', () => {
     expect(button.hasAttribute('aria-disabled')).toBe(false);
   });
 
+  it('the link variant has no box: no fixed height, no padding, underlined', () => {
+    const button = mount(<Button variant="link">Select all</Button>);
+    expect(button.dataset.variant).toBe('link');
+    const style = getComputedStyle(button);
+    expect(style.textDecorationLine).toBe('underline');
+    expect(parseFloat(style.paddingLeft)).toBe(0);
+    const control = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--b-size-control'));
+    expect(button.getBoundingClientRect().height).toBeLessThan(control);
+  });
+
   it('keeps extra classes after b-btn, in both spellings', () => {
     const button = mount(
       <Button class="one" className="two">

@@ -40,6 +40,17 @@ The CSS alone gives a working control: the picked option draws its own outline. 
 </div>
 `} />
 
+### Small
+
+`data-size="small"` is one size step under a button, the height of a button in a table row. It fits a list header or a toolbar line, where the normal height is too tall.
+
+<Demo html={`
+<div class="b-seg" data-size="small" role="radiogroup" aria-label="Order">
+  <label><input type="radio" name="order" value="alpha" checked /><span>A–Z</span></label>
+  <label><input type="radio" name="order" value="recent" /><span>Recent</span></label>
+</div>
+`} />
+
 ### Disabled option
 
 An option that can't be picked right now fades and is skipped by the arrow keys.
@@ -64,6 +75,7 @@ An option that can't be picked right now fades and is skipped by the arrow keys.
 |---|---|
 | `class="b-seg" role="radiogroup" aria-label="…"` | The frame and its name. |
 | `<label><input type="radio" name="…" /><span>…</span></label>` | One option. The radio is invisible and covers its label. |
+| `data-size="small"` on the frame | One size step shorter, with smaller text. |
 | `checked` | The picked option: ink text and an outline. |
 | `disabled` on the radio | The option fades. |
 | `<span class="b-seg__thumb" aria-hidden="true">` + `data-thumb` + `--b-seg-x`, `--b-seg-w` on the frame | The sliding outline, placed by script. Without `data-thumb`, it stays hidden. |
@@ -92,5 +104,6 @@ const [sort, setSort] = useState<'name' | 'date'>('name');
 | `options` | `{ value, label, disabled? }[]` | required | 2 to 5 options. `value` is a string; TypeScript checks `value` and `onChange` against it. |
 | `value` | `string` | required | The picked option. The component is controlled. |
 | `onChange` | `(value) => void` | required | Called on click and on arrow keys. |
+| `size` | `'default' \| 'small'` | `'default'` | `small` fits a list header or a toolbar line. |
 | `name` | `string` | generated | The radios' form name. |
 | `class` | `string` | | Extra classes, after `b-seg`. |

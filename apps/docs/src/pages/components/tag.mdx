@@ -24,9 +24,9 @@ Neutral by default; `data-variant="warn"` for a state that needs care.
 
 ## When to use it
 
-To show what something is or what it has, in a row or a card. A tag is read only: nothing happens on click.
+To show what something is or what it has, in a row or a card. A `<span>` tag is read only: nothing happens on click.
 
-A tag is filled, never outlined: in BeastUI an outline means "you can act on this".
+A tag is filled, never outlined: in BeastUI an outline means "you can act on this". A tag that opens something (the other names behind a "+3", a short list) is a `<button>` and is outlined.
 
 - An action: use a button.
 - A filter the user turns on and off: use a checkbox or a segmented control.
@@ -46,9 +46,19 @@ The tint is of the ink over whatever is under it: a tag stays visible on a hover
 </div>
 `} />
 
+### Clickable
+
+A `<button class="b-tag">` has the same size, radius and figures, outlined instead of filled. Pair it with a [popover](../popover/) to list what the count hides. It is neutral only: there is no clickable `warn`.
+
+<Demo html={`
+<button class="b-tag" type="button" aria-haspopup="dialog">+3</button>
+<button class="b-tag" type="button" aria-haspopup="dialog">2 crates</button>
+`} />
+
 ## Accessibility
 
-- A count tag ("+3") hides names: give it a `title`, or list them somewhere a keyboard can reach.
+- A count tag ("+3") hides names: give it a `title`, or list them somewhere a keyboard can reach. A clickable tag does that by opening them.
+- A clickable tag is a native `<button>`: Enter and Space work, it is in the tab order, and it has the same focus ring as every control. Its name must say what it opens ("3 more tags"), so add an `aria-label` when the text alone is only a number.
 - Warn is written out, never colour alone. Every tag passes 4.5:1 on every ground, theme and mode (`packages/css/test/contrast.test.ts`).
 
 ## In HTML
@@ -59,3 +69,4 @@ No Preact component: a tag has no behaviour.
 |---|---|
 | `<span class="b-tag">` | An ink tint, ink text, 20px high. |
 | `data-variant="warn"` | A solid yellow (`--b-color-warning`), dark text (`--b-color-on-warning`). |
+| `<button class="b-tag" type="button">` | Clickable: outlined, with the hover of a small control. Neutral only. |

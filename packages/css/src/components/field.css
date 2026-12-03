@@ -44,6 +44,8 @@
   }
   .b-field__hint {
     color: var(--b-color-text-muted);
+    /* A long explanation stays readable: about 60 characters a line (WCAG 1.4.8 says 80 at most). */
+    max-inline-size: 60ch;
   }
   .b-field__error {
     color: var(--b-color-danger);

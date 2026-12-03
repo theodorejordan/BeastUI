@@ -22,6 +22,8 @@ export type SegmentedControlProps<T extends string> = {
    *  arrow keys through `onChange`. */
   value: T;
   onChange: (value: T) => void;
+  /** `small` fits a list header or a toolbar line: one size step under a button. */
+  size?: 'default' | 'small';
   /** The radios' form name. A unique one is generated when left out. */
   name?: string;
   /** Extra classes, after `b-seg`. */
@@ -35,6 +37,7 @@ export function SegmentedControl<T extends string>({
   value,
   onChange,
   name,
+  size = 'default',
   class: extraClass,
   className,
 }: SegmentedControlProps<T>): JSX.Element {
@@ -76,7 +79,7 @@ export function SegmentedControl<T extends string>({
   }, [value, options]);
 
   return (
-    <div ref={root} class={['b-seg', extraClass, className].filter(Boolean).join(' ')} role="radiogroup" aria-label={label}>
+    <div ref={root} class={['b-seg', extraClass, className].filter(Boolean).join(' ')} role="radiogroup" aria-label={label} data-size={size === 'small' ? 'small' : undefined}>
       {options.map((option) => (
         <label key={option.value}>
           <input

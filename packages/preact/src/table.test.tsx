@@ -313,6 +313,31 @@ describe('Table foundations', () => {
     expect(button.height).toBe(px('--b-size-control') - px('--b-size-step'));
   });
 
+  it('a button in a detail row keeps the control size, so it lines up with a segmented control', () => {
+    render(
+      <table class="b-table">
+        <tbody>
+          <tr data-detail>
+            <td colSpan={2}>
+              <Button>Play excerpt</Button>
+              <div class="b-seg" role="radiogroup" aria-label="Speed">
+                <label>
+                  <input type="radio" name="speed" checked readOnly />
+                  <span>1x</span>
+                </label>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>,
+      root,
+    );
+    const button = root.querySelector('.b-btn')!.getBoundingClientRect();
+    const seg = root.querySelector('.b-seg')!.getBoundingClientRect();
+    expect(button.height).toBe(px('--b-size-control'));
+    expect(button.height).toBe(seg.height);
+  });
+
   it('fits a narrow box: the grow column truncates, rows keep their height', () => {
     root.style.width = '200px';
     render(<Files />, root);
