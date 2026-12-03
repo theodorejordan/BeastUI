@@ -26,7 +26,7 @@
  *     <svg class="b-icon" …/><span>Shared</span>
  *   </button>
  *
- * Foundations (04-foundations.md): rows are --b-size-row, like the table; the toggle is the
+ * Foundations (docs/genesis.md): rows are --b-size-row, like the table; the toggle is the
  * small control (24px, 20 in tool), flush with the row's edge; one half-toggle indent per level
  * (12px, 10 in tool); the control inset on the right; tabular counts; the selected row edge
  * is the bold line. Rows take --b-radius-row and --b-gap-row: square and 1px apart in core

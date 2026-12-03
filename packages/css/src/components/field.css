@@ -16,7 +16,7 @@
  * The hint and the error are tied to the input with aria-describedby, so a screen reader reads
  * them after the label (@beastui/preact's Field does the wiring).
  *
- * Foundations (04-foundations.md): the box is the control height, radius and inset, like a
+ * Foundations (docs/genesis.md): the box is the control height, radius and inset, like a
  * button, so mixed controls line up in a row. The label sits --b-gap-field above it, the hint
  * --b-gap-hint below. Focus has no ring: the border itself turns 2px and full ink,
  * and the padding gives back the extra width so the text doesn't move.

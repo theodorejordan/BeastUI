@@ -2,6 +2,14 @@
   "name": "@beastui/tokens",
   "version": "0.1.4",
   "description": "BeastUI design tokens: one DTCG source, built to CSS variables, JSON and TypeScript constants.",
+  "homepage": "https://theodorejordan.github.io/BeastUI/",
+  "keywords": [
+    "design-tokens",
+    "dtcg",
+    "css-variables",
+    "design-system",
+    "theming"
+  ],
   "type": "module",
   "license": "MIT",
   "repository": {

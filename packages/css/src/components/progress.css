@@ -10,7 +10,7 @@
  * is a custom property, from 0 to 100: CSS can't yet read a number from an attribute in every
  * browser (attr() with a type).
  *
- * Foundations (04-foundations.md): two heights, 4px (a task the user waits for) and 2px, --b-line-bold
+ * Foundations (docs/genesis.md): two heights, 4px (a task the user waits for) and 2px, --b-line-bold
  * (beside other content: under a list row, along the edge of a bar). The track is the 8% ink tint of
  * the tags, so it shows on any surface. No outline: in BeastUI an outline means "you can act
  * on this". Corners follow the theme: half of radius 1, at most half the height.

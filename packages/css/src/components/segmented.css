@@ -14,7 +14,7 @@
  * value changed without the user (no slide then). Without JS the picked
  * option draws its own outline, so the control still works server-rendered.
  *
- * Foundations (04-foundations.md): the height is the control size; options sit --b-seg-gap from
+ * Foundations (docs/genesis.md): the height is the control size; options sit --b-seg-gap from
  * the border's inner edge; their radius is concentric with it; the text sits the control inset
  * from the outer edge.
  */

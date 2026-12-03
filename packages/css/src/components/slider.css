@@ -17,7 +17,7 @@
  * the input's value. @beastui/preact's Slider sets it; by hand, set it on input. Firefox draws
  * the fill itself (::-moz-range-progress), so it needs nothing.
  *
- * Foundations (04-foundations.md): the input is the control height, so a slider lines up with
+ * Foundations (docs/genesis.md): the input is the control height, so a slider lines up with
  * the other controls of a row and the whole height is the target. The track is the progress
  * bar's 8% ink tint with an ink fill; the thumb is a circle (its shape says "drag me", like the
  * switch's thumb). Hover = a halo in the button hover tint. Focus = the ring, on the thumb.

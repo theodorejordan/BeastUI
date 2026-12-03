@@ -16,7 +16,7 @@
  * draws it. popover="auto" gives the top layer, the click outside and Escape (MDN, Popover API);
  * @beastui/preact's MultiSelect adds the keys of the APG Listbox pattern and places it.
  *
- * Foundations (04-foundations.md): the same list as the menu and the select's open list:
+ * Foundations (docs/genesis.md): the same list as the menu and the select's open list:
  * raised ground, strong hair line, no shadow, the button's radius, nested inset 4, rows one
  * control high and --b-gap-row apart, one highlight (hover and keyboard focus are the same
  * tint), group names light and in capitals, 4px left of the rows' text. The check box is the

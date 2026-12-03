@@ -20,7 +20,7 @@
  * Carbon, React Aria and Mantine, since the arrow keys step from the input; a screen reader
  * still finds them, named.
  *
- * Foundations (04-foundations.md): the box is the control height, like a button. A step button
+ * Foundations (docs/genesis.md): the box is the control height, like a button. A step button
  * is a square that fills the box but a 2px band (the segmented control's band: an outline inside
  * an outline), so its corners are concentric with the box's: a circle in playful, almost square in
  * tool. Its glyph is the 16px icon slot, drawn in currentColor. Hover = the button hover fill.

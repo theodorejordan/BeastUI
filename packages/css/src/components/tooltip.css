@@ -9,7 +9,7 @@
  * cell, a scrolling panel) and no z-index is needed. @beastui/preact opens it, places it
  * (decision 0005: no anchor positioning before Safari 26) and closes it on Escape.
  *
- * Foundations (04-foundations.md §4): 28 high = a 20 px kbd + 4 above and below; radius = the
+ * Foundations (docs/genesis.md): 28 high = a 20 px kbd + 4 above and below; radius = the
  * button's (--b-radius-control: core 8, tool 4, playful 20): every small floating thing
  * (tooltip, menu, popover) has the button's curve, so they read as one family.
  * The ground is inverted (ink, with on-ink text): the only ink surface in BeastUI, so it never

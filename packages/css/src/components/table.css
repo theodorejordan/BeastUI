@@ -29,7 +29,7 @@
  * an ellipsis; every other cell keeps its content on one line. So rows keep their height and
  * the last column (actions) stays in view.
  *
- * Foundations (04-foundations.md): rows are --b-size-row (the control height plus 4px), the
+ * Foundations (docs/genesis.md): rows are --b-size-row (the control height plus 4px), the
  * header is the control height; one 16px gap between all columns (--b-table-gap), the
  * control inset at the two edges; tabular figures; hairline dividers; the selected row edge is the bold line.
  */

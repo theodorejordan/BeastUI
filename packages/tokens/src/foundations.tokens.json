@@ -2,7 +2,7 @@
   "$description": "BeastUI foundations (docs/genesis.md). Core values; layers override some of them.",
   "space": {
     "$type": "dimension",
-    "$description": "One 4px grid (§2). The name is the multiple of 4: space.3 = 12px. Half steps only inside small controls and for the icon gap.",
+    "$description": "One 4px grid. The name is the multiple of 4: space.3 = 12px. Half steps only inside small controls and for the icon gap.",
     "0-5": {
       "$value": {
         "value": 2,
@@ -60,7 +60,7 @@
   },
   "gap": {
     "$type": "dimension",
-    "$description": "Proximity ladder (§3): the space inside a group is always smaller than the space around it.",
+    "$description": "Proximity ladder: the space inside a group is always smaller than the space around it.",
     "row": {
       "$description": "Between the rows of a list (tree, menu, select list): 1px, so two tinted rows (the chosen one and its parent, or a hovered one) stay two. A theme with round rows opens it more.",
       "$value": {
@@ -95,7 +95,7 @@
   },
   "size": {
     "$type": "dimension",
-    "$description": "Sizes (§1): one control height per density, small and large one step away.",
+    "$description": "Sizes: one control height per density, small and large one step away.",
     "control": {
       "$value": {
         "value": 32,
@@ -135,7 +135,7 @@
   },
   "inset": {
     "$type": "dimension",
-    "$description": "Insets (§8). Text is measured from the outer edge, empty bands from the border's inner edge.",
+    "$description": "Insets. Text is measured from the outer edge, empty bands from the border's inner edge.",
     "control": {
       "$value": "{space.3}"
     },
@@ -151,7 +151,7 @@
   },
   "radius": {
     "$type": "dimension",
-    "$description": "Radius by size (§4); nested corners are computed in the component CSS, never picked.",
+    "$description": "Radius by size; nested corners are computed in the component CSS, never picked.",
     "1": {
       "$value": {
         "value": 4,
@@ -192,7 +192,7 @@
   },
   "line": {
     "$type": "dimension",
-    "$description": "Three widths and no others (§7).",
+    "$description": "Three widths and no others.",
     "hair": {
       "$value": {
         "value": 1,
@@ -228,7 +228,7 @@
   },
   "width": {
     "$type": "dimension",
-    "$description": "Widths of floating things, on the grid (§11).",
+    "$description": "Widths of floating things, on the grid.",
     "menu": {
       "$value": {
         "value": 224,
@@ -284,7 +284,7 @@
     },
     "size": {
       "$type": "dimension",
-      "$description": "Each size comes with its line height (§5).",
+      "$description": "Each size comes with its line height.",
       "0": {
         "$value": {
           "value": 12,

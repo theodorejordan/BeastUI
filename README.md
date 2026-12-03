@@ -1,5 +1,9 @@
 # BeastUI
 
+[![ci](https://github.com/theodorejordan/BeastUI/actions/workflows/ci.yml/badge.svg)](https://github.com/theodorejordan/BeastUI/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@beastui/css?label=%40beastui%2Fcss)](https://www.npmjs.com/package/@beastui/css)
+[![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+
 A calm, outlined UI system: design tokens, plain CSS classes, and thin Preact components.
 
 **Docs and live examples: [theodorejordan.github.io/BeastUI](https://theodorejordan.github.io/BeastUI/)**
@@ -65,6 +69,10 @@ pnpm test:e2e       # the docs in every theme and mode, with axe (run `pnpm --fi
 ```
 
 Changes to a package come with a changeset (`pnpm changeset`). Decisions are written down in [`docs/decisions`](docs/decisions).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 

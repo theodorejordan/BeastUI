@@ -26,7 +26,7 @@
  *: it is always there, out of sight, and says the title only. Never the percent:
  * a screen reader would read it every second.
  *
- * Foundations (04-foundations.md): the card is the modal's box (radius 3, raised ground, strong
+ * Foundations (docs/genesis.md): the card is the modal's box (radius 3, raised ground, strong
  * hair line, inset-dialog); groups at 16 (title → body), 8 (inside the body), 24 (→ actions).
  * The wash is the region's own ground (--b-color-veil) and the modal's blur: it fades back,
  * it doesn't go dark.

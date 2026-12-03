@@ -9,7 +9,7 @@
  * inputs, the segmented control). Clickable tags (a filter, a popover) would be the outlined
  * <button> version, not built yet.
  *
- * Foundations (04-foundations.md): the badge height (20px), so a tag fits a 32px control or a
+ * Foundations (docs/genesis.md): the badge height (20px), so a tag fits a 32px control or a
  * 36px row; the full radius, reserved for tags. Figures are tabular, so counts line up.
  */
 @import '../layers.css';

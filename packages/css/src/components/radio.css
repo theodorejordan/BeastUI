@@ -17,7 +17,7 @@
  * the arrow keys and says "2 of 3" (MDN, <input type="radio">). The fieldset and its legend
  * name the group; the legend takes the field's label look, so a group lines up with a field.
  *
- * Foundations (04-foundations.md): the checkbox's twin. Same 16px glyph slot, same line, same
+ * Foundations (docs/genesis.md): the checkbox's twin. Same 16px glyph slot, same line, same
  * label row (.b-check, in checkbox.css), same states; only the shape says "one of": a circle in
  * every theme, as a check stays square. On = an ink disc with an on-ink dot, like the checkbox's
  * ink box with its tick: the state reads at a glance, never by colour alone.

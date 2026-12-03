@@ -7,7 +7,7 @@
  * Action running: aria-disabled="true" data-pending. A spinner takes the place of the content;
  * the page must ignore its clicks (@beastui/preact does).
  *
- * Foundations (04-foundations.md): the height is the control size, the text sits the control
+ * Foundations (docs/genesis.md): the height is the control size, the text sits the control
  * inset from the outer edge (the padding gives back the border), corners are the control radius.
  */
 @import '../layers.css';

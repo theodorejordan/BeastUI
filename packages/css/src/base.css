@@ -11,7 +11,7 @@
   }
 }
 
-/* Interface case (02-proposals §11): it follows the app. Core and playful keep an initial
+/* Interface case: it follows the app. Core and playful keep an initial
  * capital; the tool theme renders lowercase. data-case on <html> forces either.
  * Copy is always written with an initial capital: lowercase is only a rendering choice.
  * Never user content, units or proper nouns: those carry .b-keep (below). */

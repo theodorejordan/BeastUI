@@ -2,6 +2,14 @@
   "name": "@beastui/preact",
   "version": "0.1.4",
   "description": "BeastUI for Preact: thin components that add behaviour to @beastui/css. No visual rule lives in JS.",
+  "homepage": "https://theodorejordan.github.io/BeastUI/",
+  "keywords": [
+    "design-system",
+    "preact",
+    "ui-components",
+    "accessible",
+    "a11y"
+  ],
   "type": "module",
   "license": "MIT",
   "repository": {

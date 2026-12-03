@@ -13,7 +13,7 @@
  * Switch or checkbox? The checkbox waits for the form's Save; the switch acts now. A switch
  * never has a "some" state.
  *
- * Foundations (04-foundations.md): the checkbox's family. The track is one glyph high (16) and
+ * Foundations (docs/genesis.md): the checkbox's family. The track is one glyph high (16) and
  * one and three quarter glyphs wide (28): it sits on the 20px line of its label in the same .b-check row,
  * --b-gap-choice from the text. The track is a pill in every theme, like the tag and the radio's
  * circle: its shape says what it is. The thumb sits 2px inside the line. Off = the checkbox's

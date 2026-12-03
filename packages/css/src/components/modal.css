@@ -17,7 +17,7 @@
  * the class b-drawer and keeps every b-modal part, the way MUI's Drawer is built on its Modal.
  * A docked side panel that leaves the page usable is not this: that is the app's layout.
  *
- * Foundations (04-foundations.md): widths 400 / 360 (§11); padding --b-inset-dialog; head and
+ * Foundations (docs/genesis.md): widths 400 / 360; padding --b-inset-dialog; head and
  * foot are the same height, control + 2 × 12 (rule 4); the quiet close button aligns by its
  * glyph, not its box (rule 3). No shadow: a floating thing is the raised ground plus a strong
  * line. The box takes radius 3; the drawer sits flush on its edge, so it has none.

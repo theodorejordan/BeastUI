@@ -18,7 +18,7 @@
  * Escape (only it: a modal around it stays open) and when another menu opens (MDN, Popover
  * API). @beastui/preact adds the keys of the APG Menu Button pattern and places it.
  *
- * Foundations (04-foundations.md): the box is the modal's (raised ground, strong hair line, no
+ * Foundations (docs/genesis.md): the box is the modal's (raised ground, strong hair line, no
  * shadow), --b-width-menu wide, nested inset 4 all round. Items are controls (--b-size-control
  * high, the control's text size). The box has the button's radius, like the tooltip and the
  * popover (one curve for every small floating thing); an item has that minus the inset,

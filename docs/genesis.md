@@ -1,10 +1,10 @@
 # How BeastUI started
 
-BeastUI began as a question: what if the interface of two personal apps, written separately and slowly drifting apart, came from one system instead? The answer became a product of its own, with a public repo, versioned packages on npm and a docs site.
+BeastUI began as a question: what does a calm, outlined UI system look like when it is built on clear foundations from the start? The answer is a library with a public repo, versioned packages on npm and a docs site.
 
 ## The path
 
-1. **Audit.** Inventory of the components, tokens and patterns of the two apps: what was duplicated, what had diverged, what was worth keeping.
+1. **Audit.** An inventory of the components, tokens and patterns that interfaces keep needing, and where they usually drift apart.
 2. **Research.** How the libraries people trust are built (Radix, shadcn/ui, Mantine, Zag, Linear's own interface): theming, tokens, native-first behaviour, accessibility, docs.
 3. **Directions.** Four visual directions, built as a live preview and compared side by side. The winner is a synthesis: one grammar, plus layers that move only a few knobs.
 4. **Architecture.** Three layers (tokens, CSS, Preact), a pnpm workspace, changesets, trusted publishing. Each choice is written down in [`decisions/`](decisions).

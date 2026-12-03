@@ -19,7 +19,7 @@
  * list, and data-jump when the value changed without the user. Without JS the selected tab draws
  * its own mark.
  *
- * Foundations (04-foundations.md): the list is the large size (control + one step: 40 / 36 / 48),
+ * Foundations (docs/genesis.md): the list is the large size (control + one step: 40 / 36 / 48),
  * tabs are the control height inside it. The --b-tabs-air around them holds the focus ring, which
  * a scrolling list would otherwise clip; the list gives it back with a negative margin, so the
  * first tab's text lines up with the content under it.

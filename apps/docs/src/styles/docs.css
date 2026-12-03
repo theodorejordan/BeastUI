@@ -1,7 +1,7 @@
 /*
  * The docs' own chrome. It sits in @layer docs, declared after BeastUI's layers (beastui.css is
  * imported first), which is the rule the install page will give apps.
- * Every length is a token, as in the components (04-foundations.md).
+ * Every length is a token, as in the components (docs/genesis.md).
  */
 @layer docs {
   body {
