@@ -1,5 +1,12 @@
 # @beastui/preact
 
+## 0.1.4
+
+### Patch Changes
+
+- Updated dependencies [0f835d6]
+  - @beastui/css@0.1.4
+
 ## 0.1.3
 
 ### Patch Changes
