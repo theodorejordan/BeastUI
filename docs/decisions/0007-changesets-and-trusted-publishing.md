@@ -5,7 +5,7 @@
 
 ## Context
 
-- The brief asks for semver and a changelog entry per release.
+- Releases need semver and a changelog entry.
 - Changesets is the most common release tool in the survey (Radix, shadcn, Ark, Zag, Chakra). Chakra versions all its packages together (a `fixed` group).
 - **npm trusted publishing** has been generally available since 2025-07-31 ([changelog](https://github.blog/changelog/2025-07-31-npm-trusted-publishing-with-oidc-is-generally-available/)). GitHub Actions proves its identity with short-lived OIDC credentials, so no npm token is stored. Radix, shadcn, Mantine and Headless UI publish this way.
 - Provenance (a signed link from the package to the commit) only works from public repos.
@@ -16,7 +16,7 @@
 - Each change to a package comes with a changeset. `changesets/action` opens a release PR, and merging it publishes.
 - **All `@beastui/*` packages share one version** (a `fixed` group).
 - Publishing uses **npm trusted publishing** from GitHub Actions, with no npm token. Provenance turns on when the repo goes public.
-- The owner creates the `@beastui` npm org early, to secure the name. Each package's first publish is a manual placeholder, then the trusted publisher is attached.
+- The `@beastui` npm org is created early, to secure the name. Each package's first publish is a manual placeholder, then the trusted publisher is attached.
 - Before 1.0, a minor bump may break, and a patch never does.
 
 ## Consequences

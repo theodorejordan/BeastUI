@@ -5,7 +5,7 @@
 
 ## Context
 
-The owner accepted `light-dark()` and therefore Safari 17.5+ in Phase 2 (research §10, answer 2). Support checked on 2026-11-19 with `web-features` 3.46.0, the data behind MDN's Baseline badges:
+`light-dark()` is accepted, and therefore Safari 17.5+. Support checked on 2026-11-19 with `web-features` 3.46.0, the data behind MDN's Baseline badges:
 
 | Feature | Baseline | Safari |
 |---|---|---|
@@ -26,10 +26,10 @@ BeastUI supports **Safari 17.5+ (iOS 17.5+)** and the evergreen Chrome, Edge and
 ## Consequences
 
 - One CSS block per theme instead of one per theme × mode.
-- iPhones stuck below iOS 17.5 get a broken theme rather than an old one. The owner accepted that for AD's audience.
+- iPhones stuck below iOS 17.5 get a broken theme rather than an old one. That is accepted for an audience on phones.
 - Anchor positioning can replace the JS positioning later, when the floor moves.
 
 ## Alternatives
 
-- **Duplicate blocks per mode, no `light-dark()`** (research §4 option B): works everywhere, at about twice the CSS and more selectors to test.
+- **Duplicate blocks per mode, no `light-dark()`**: works everywhere, at about twice the CSS and more selectors to test.
 - **Anchor positioning now:** less JS, but it would raise the floor to Safari 26.

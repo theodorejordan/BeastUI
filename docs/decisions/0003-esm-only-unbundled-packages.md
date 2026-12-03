@@ -21,7 +21,7 @@
 ## Consequences
 
 - Half the build matrix of dual ESM/CJS packages.
-- AD can import only the CSS of the components it uses, which matters on phones.
+- An app can import only the CSS of the components it uses, which matters on phones.
 - tsdown is 0.x: upgrades are deliberate and checked by the package tests in 0009.
 - Old CommonJS-only tools can't `require()` BeastUI. None of the consumers is one.
 

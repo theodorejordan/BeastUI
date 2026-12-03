@@ -5,14 +5,14 @@
 
 ## Context
 
-The brief requires tests, accessibility checks (axe), visual regression and a bundle-size budget in CI. In the survey:
+The project requires tests, accessibility checks (axe), visual regression and a bundle-size budget in CI. In the survey:
 - most libraries run unit tests and some use axe;
 - only Radix runs visual regression: Chromatic, or free Playwright screenshots on a pinned OS;
 - **none checks bundle size**.
 
 Playwright warns that screenshots differ across operating systems. Its fix is a pinned Docker image. Argos and Chromatic are free up to 5,000 screenshots a month.
 
-The Phase 3 preview already computes contrast ratios from live tokens.
+The early visual preview already computed contrast ratios from live tokens.
 
 ## Decision
 
@@ -25,7 +25,7 @@ Every push runs:
 
 ## Consequences
 
-- A theme that breaks 3:1, or a change that bloats AD's bundle, fails before release.
+- A theme that breaks 3:1, or a change that bloats a bundle, fails before release.
 - Screenshots stay free, with no monthly cap; baselines are updated in the Docker image, not on a laptop.
 - About 180 screenshots per run at 30 components: CI time grows with the system and must be watched.
 - axe catches only part of WCAG; keyboard e2e and manual checks remain necessary.
@@ -33,12 +33,11 @@ Every push runs:
 ## Alternatives
 
 - **Argos or Chromatic:** a review UI and no flakiness to manage, but a 5,000-screenshot monthly cap on free plans (about 25 runs).
-- **No visual regression** (most surveyed libraries): cheaper, but the brief requires it, and themes make silent regressions likely.
+- **No visual regression** (most surveyed libraries): cheaper, but the project requires it, and themes make silent regressions likely.
 
 ## Amendment (2026-11-20): a lean first version
 
-The owner wants to reach the apps' design soon, and the thin slice has one component. Phase 5,
-step 6 therefore ships a subset, in one workflow (`.github/workflows/ci.yml`), one job:
+The first version has one component, so it ships a subset, in one workflow (`.github/workflows/ci.yml`), one job:
 
 - **Now:** build, typecheck, Vitest unit tests in a real Chromium (browser mode), the contrast
   test (`packages/css/test/contrast.test.ts`), the package checks (`scripts/check-packages.mjs`:

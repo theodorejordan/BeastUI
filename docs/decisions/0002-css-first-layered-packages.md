@@ -5,7 +5,7 @@
 
 ## Context
 
-The brief asks for three layers: tokens usable by any stack, components as plain CSS classes with zero JS, and thin Preact wrappers for behaviour. Future apps may not use Preact. The Phase 3 preview tested the idea: one markup and one component stylesheet rendered every direction, and the chosen synthesis needed **no** rules beyond token values ([02-proposals.md §9](../ui-system/02-proposals.md)).
+The goal is three layers: tokens usable by any stack, components as plain CSS classes with zero JS, and thin Preact wrappers for behaviour. Future apps may not use Preact. An early visual preview tested the idea: one markup and one component stylesheet rendered every direction, and the chosen synthesis needed **no** rules beyond token values (see [how it started](../genesis.md)).
 
 ## Decision
 
@@ -23,5 +23,5 @@ The brief asks for three layers: tokens usable by any stack, components as plain
 
 ## Alternatives
 
-- **A component library with styles in JS** (Chakra's CSS-in-JS runtime): rejected by the brief, and it ties the look to one framework.
+- **A component library with styles in JS** (Chakra's CSS-in-JS runtime): rejected by the goals above, and it ties the look to one framework.
 - **Tailwind-based classes** (shadcn, daisyUI): it would make Tailwind a requirement for every consumer, Python-served pages included.

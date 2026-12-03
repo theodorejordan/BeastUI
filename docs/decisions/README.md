@@ -1,6 +1,6 @@
 # Decision records
 
-One page per significant decision, so each one can be explained and defended later (brief, "Quality bar"). The format is [Michael Nygard's](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions):
+One page per significant decision, so each one can be explained and defended later. The format is [Michael Nygard's](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions):
 
 - **Status:** Proposed, Accepted, or Superseded by another record.
 - **Context:** the forces at play, facts included.
@@ -8,7 +8,7 @@ One page per significant decision, so each one can be explained and defended lat
 - **Consequences:** what becomes easier, what becomes harder.
 - **Alternatives:** what was set aside, and why.
 
-A record is never edited after acceptance except for its status. A changed mind gets a new record that supersedes the old one.
+A record is never edited after acceptance except for its status, and for copy edits (links, wording) that leave the decision untouched. A changed mind gets a new record that supersedes the old one.
 
 | # | Decision | Status |
 |---|---|---|
@@ -22,4 +22,4 @@ A record is never edited after acceptance except for its status. A changed mind 
 | [0008](0008-docs-on-astro-and-github-pages.md) | Docs on Astro, hosted on GitHub Pages | Accepted |
 | [0009](0009-ci-quality-gates.md) | CI quality gates | Accepted |
 
-The full reasoning, with sources, is in [03-architecture.md](../ui-system/03-architecture.md).
+How the project started, and the foundations every component follows, are in [genesis.md](../genesis.md).
