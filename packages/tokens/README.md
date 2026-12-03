@@ -2,7 +2,7 @@
 
 BeastUI's design tokens: colours, type, spacing, sizes, radii, motion. One [DTCG](https://www.designtokens.org/) source, built to CSS variables and TypeScript constants.
 
-> Early days (0.0.x): anything may change between versions.
+> Pre-1.0: the API can still change between minor versions.
 
 ```sh
 npm install @beastui/tokens

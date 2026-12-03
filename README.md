@@ -4,7 +4,7 @@ A calm, outlined UI system: design tokens, plain CSS classes, and thin Preact co
 
 **Docs and live examples: [theodorejordan.github.io/BeastUI](https://theodorejordan.github.io/BeastUI/)**
 
-> Early days (0.0.x): the API can still change between versions.
+> Pre-1.0: the API can still change between minor versions.
 
 ## Three layers
 

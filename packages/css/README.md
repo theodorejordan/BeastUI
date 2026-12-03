@@ -2,7 +2,7 @@
 
 BeastUI's components as plain CSS classes. Zero JS, any framework, inside cascade layers so your own CSS always wins.
 
-> Early days (0.0.x): anything may change between versions.
+> Pre-1.0: the API can still change between minor versions.
 
 ```sh
 npm install @beastui/css

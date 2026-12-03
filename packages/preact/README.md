@@ -2,7 +2,7 @@
 
 BeastUI for Preact: thin components that add behaviour to [`@beastui/css`](https://www.npmjs.com/package/@beastui/css). No visual rule lives in JS.
 
-> Early days (0.0.x): anything may change between versions.
+> Pre-1.0: the API can still change between minor versions.
 
 ```sh
 npm install @beastui/preact @beastui/css preact
