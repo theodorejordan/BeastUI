@@ -1,5 +1,11 @@
 # @beastui/tokens
 
+## 0.1.5
+
+### Patch Changes
+
+- 547373a: Add a homepage and keywords to the npm listing.
+
 ## 0.1.4
 
 ### Patch Changes

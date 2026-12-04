@@ -1,5 +1,15 @@
 # @beastui/preact
 
+## 0.1.5
+
+### Patch Changes
+
+- 9a416b3: Button: a `link` variant, a text action with no box (underlined, as tall as its line). Segmented control: a small size (`data-size="small"`, `size="small"` in Preact), one size step under a button. Tag: a clickable version, `<button class="b-tag">`, outlined. Field: a hint wraps at 60 characters. Table: buttons in a detail row keep the normal control size, so they line up with a segmented control beside them.
+- 547373a: Add a homepage and keywords to the npm listing.
+- Updated dependencies [9a416b3]
+- Updated dependencies [547373a]
+  - @beastui/css@0.1.5
+
 ## 0.1.4
 
 ### Patch Changes
