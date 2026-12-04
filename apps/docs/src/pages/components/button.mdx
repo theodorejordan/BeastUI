@@ -7,8 +7,11 @@ description: An action the user takes. Five variants, an icon-only square, and t
 import Demo from '../../components/Demo.astro';
 import PendingDemo from '../../components/PendingDemo';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # Button
 

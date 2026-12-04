@@ -7,8 +7,11 @@ description: "Turn one option on or off, or pick several items from a list."
 import Demo from '../../components/Demo.astro';
 import CheckboxDemo from '../../components/CheckboxDemo';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # Checkbox
 

@@ -7,8 +7,11 @@ description: Pick one of 2–5 options, shown side by side. The outline slides t
 import Demo from '../../components/Demo.astro';
 import SegmentedDemo from '../../components/SegmentedDemo';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # Segmented control
 

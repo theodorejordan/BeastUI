@@ -7,8 +7,11 @@ description: "A number to type, with − and + to step it."
 import Demo from '../../components/Demo.astro';
 import NumberInputDemo from '../../components/NumberInputDemo';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # Number input
 

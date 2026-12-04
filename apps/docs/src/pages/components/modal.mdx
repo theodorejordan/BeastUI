@@ -6,8 +6,11 @@ description: "A box in front of the page, for a short task or a question. The pa
 ---
 import ModalDemo from '../../components/ModalDemo';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # Modal
 

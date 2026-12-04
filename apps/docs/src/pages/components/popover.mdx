@@ -6,8 +6,11 @@ description: "A floating box with any content, opened by a button."
 ---
 import PopoverDemo from '../../components/PopoverDemo';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # Popover
 

@@ -6,8 +6,11 @@ description: Switch between panels of content that share one place. A mark slide
 ---
 import TabsDemo from '../../components/TabsDemo';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # Tabs
 

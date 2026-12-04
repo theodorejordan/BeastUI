@@ -7,8 +7,11 @@ description: "One choice out of a few, all visible, in a form."
 import Demo from '../../components/Demo.astro';
 import RadioDemo from '../../components/RadioDemo';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # Radio group
 

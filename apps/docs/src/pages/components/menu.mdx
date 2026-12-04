@@ -6,8 +6,11 @@ description: "A list of actions opened by a button. Also called a dropdown menu.
 ---
 import MenuDemo from '../../components/MenuDemo';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # Menu
 

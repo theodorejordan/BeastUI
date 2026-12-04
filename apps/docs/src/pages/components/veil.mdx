@@ -6,8 +6,11 @@ description: "One region of the page is busy. Its content fades back behind a ca
 ---
 import VeilDemo from '../../components/VeilDemo';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # Veil
 

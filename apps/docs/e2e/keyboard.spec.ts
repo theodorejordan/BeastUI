@@ -34,7 +34,7 @@ test('pending: Enter starts the save, further presses are refused, focus stays',
 test('the theme switcher works from the keyboard and is remembered', async ({ page }) => {
   await open(page, '/components/button/', 'core', 'light');
   const theme = page.getByRole('radiogroup', { name: 'Theme' });
-  await hydrated(page, '.docs-switch');
+  await hydrated(page, '.docs-switch--theme');
   await theme.getByRole('radio', { name: 'Core' }).focus();
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('.docs-demo__stage').first()).toHaveAttribute('data-theme', 'tool');
@@ -42,16 +42,27 @@ test('the theme switcher works from the keyboard and is remembered', async ({ pa
   await page.reload();
   await expect(page.locator('.docs-demo__stage').first()).toHaveAttribute('data-theme', 'tool');
   // After the reload the switcher starts on the saved choice: no slide from the default.
-  await hydrated(page, '.docs-switch');
+  await hydrated(page, '.docs-switch--theme');
   await expect(theme.getByRole('radio', { name: 'tool', exact: true })).toBeChecked();
   const thumb = await theme.evaluate((group) => getComputedStyle(group.querySelector('.b-seg__thumb')!).transform);
   const tool = await theme.getByText('tool', { exact: true }).evaluate((span) => (span.parentElement as HTMLElement).offsetLeft);
   expect(thumb).toBe(`matrix(1, 0, 0, 1, ${tool}, 0)`);
 });
 
-test('the intro shows the mode switch but not the theme switch', async ({ page }) => {
+test('the mode switch is on every page, the theme switch only on component pages', async ({ page }) => {
   await open(page, '/', 'core', 'light');
   await hydrated(page, '.docs-switch');
   await expect(page.getByRole('radiogroup', { name: 'Mode' })).toBeVisible();
   await expect(page.getByRole('radiogroup', { name: 'Theme' })).toHaveCount(0);
+  await open(page, '/start/installation/', 'core', 'light');
+  await expect(page.getByRole('radiogroup', { name: 'Theme' })).toHaveCount(0);
+  await expect(page.getByRole('radiogroup', { name: 'Mode' })).toBeVisible();
+});
+
+test('the saved theme is already selected when another component page opens', async ({ page }) => {
+  await open(page, '/components/button/', 'tool', 'light');
+  await hydrated(page, '.docs-switch--theme');
+  await page.goto('/components/switch/');
+  await hydrated(page, '.docs-switch--theme');
+  await expect(page.getByRole('radiogroup', { name: 'Theme' }).getByRole('radio', { name: 'tool', exact: true })).toBeChecked();
 });

@@ -7,8 +7,11 @@ description: "Turn a setting on or off, applied at once."
 import Demo from '../../components/Demo.astro';
 import SwitchDemo from '../../components/SwitchDemo';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # Switch
 

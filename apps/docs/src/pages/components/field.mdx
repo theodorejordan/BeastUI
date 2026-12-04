@@ -7,8 +7,11 @@ description: "A label, a box to type into, and an optional unit, hint and error.
 import Demo from '../../components/Demo.astro';
 import FieldDemo from '../../components/FieldDemo';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # Field
 

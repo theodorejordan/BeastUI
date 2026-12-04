@@ -45,6 +45,13 @@
     flex-wrap: wrap;
     gap: var(--b-gap-group);
   }
+  /* On the title's line, right-aligned: the theme applies to every demo of the page. The
+     control is drawn in the browser, so its height is reserved and the title doesn't jump. */
+  .docs-switch--theme {
+    float: inline-end;
+    min-block-size: var(--b-size-control);
+    margin-block-start: var(--b-space-4);
+  }
 
   /* ---------- Page ---------- */
   /* The page: a 720px column for demos, code and tables, centred on the screen, the menu in the

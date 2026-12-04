@@ -8,8 +8,11 @@ import Demo from '../../components/Demo.astro';
 import TreeDemo from '../../components/TreeDemo';
 import TreeGroupDemo from '../../components/TreeGroupDemo';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # Tree
 

@@ -7,8 +7,11 @@ description: "News about something that just happened, in a corner of the screen
 import NotificationDemo from '../../components/NotificationDemo';
 import Demo from '../../components/Demo.astro';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # Notification
 

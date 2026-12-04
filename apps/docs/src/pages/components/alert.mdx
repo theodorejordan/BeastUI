@@ -6,8 +6,11 @@ description: "A message that stays in the page until its cause goes away."
 ---
 import Demo from '../../components/Demo.astro';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # Alert
 

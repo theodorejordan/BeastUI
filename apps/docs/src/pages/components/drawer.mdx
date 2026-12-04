@@ -6,8 +6,11 @@ description: "A modal on an edge of the screen, for longer content beside the pa
 ---
 import DrawerDemo from '../../components/DrawerDemo';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # Drawer
 

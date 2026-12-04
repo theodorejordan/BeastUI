@@ -3,11 +3,12 @@
  * in core, so the reading doesn't move and only what is compared changes.
  * The mode is the page's: data-mode on <html>, as an app would set it.
  * The choice is remembered in localStorage; inline scripts in the layout apply it before the
- * first paint, so the page never flashes the default theme.
+ * first paint, so the page never flashes the default theme. The controls are rendered in the
+ * browser only, so they open on the saved choice too.
  */
 import { SegmentedControl } from '@beastui/preact';
 import type { JSX } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 
 const themes = ['core', 'tool', 'playful'] as const;
 const modes = ['system', 'light', 'dark'] as const;
@@ -47,22 +48,21 @@ function apply(theme: Theme, mode: Mode): void {
   }
 }
 
-export default function ThemeSwitcher({ themes: showThemes = true }: { themes?: boolean }): JSX.Element {
-  const [theme, setTheme] = useState<Theme>('core');
-  const [mode, setMode] = useState<Mode>('system');
-
-  // The server renders the defaults; the real choice is in storage (a page may have no demo).
-  useEffect(() => {
-    const choice = saved();
-    setTheme(choice.theme && themes.includes(choice.theme) ? choice.theme : 'core');
-    setMode(choice.mode && modes.includes(choice.mode) ? choice.mode : 'system');
-  }, []);
+function useChoice(): [Theme, Mode, (next: { theme?: Theme; mode?: Mode }) => void] {
+  // Rendered in the browser only (client:only): the first render already has the saved choice,
+  // so the control never starts on the default and slides to the real one.
+  const [choice, setChoice] = useState(() => {
+    const s = saved();
+    return {
+      theme: s.theme && themes.includes(s.theme) ? s.theme : ('core' as Theme),
+      mode: s.mode && modes.includes(s.mode) ? s.mode : ('system' as Mode),
+    };
+  });
 
   const pick = (next: { theme?: Theme; mode?: Mode }): void => {
-    const t = next.theme ?? theme;
-    const m = next.mode ?? mode;
-    setTheme(t);
-    setMode(m);
+    const t = next.theme ?? choice.theme;
+    const m = next.mode ?? choice.mode;
+    setChoice({ theme: t, mode: m });
     // A crossfade instead of a jump: the demos' sizes change with the theme. The
     // browser shoots the old page, applies the new theme, and fades one into the other (MDN,
     // View Transition API). No fade without the API, or when the visitor asks for less motion.
@@ -70,11 +70,25 @@ export default function ThemeSwitcher({ themes: showThemes = true }: { themes?: 
     if (document.startViewTransition && !still) document.startViewTransition(() => apply(t, m));
     else apply(t, m);
   };
+  return [choice.theme, choice.mode, pick];
+}
 
+/** In the bar, on every page: the mode is the page's. */
+export function ModeSwitcher(): JSX.Element {
+  const [, mode, pick] = useChoice();
   return (
     <div class="docs-switch">
-      {showThemes && <SegmentedControl label="Theme" options={themeOptions} value={theme} onChange={(t) => pick({ theme: t })} />}
       <SegmentedControl label="Mode" options={modeOptions} value={mode} onChange={(m) => pick({ mode: m })} />
+    </div>
+  );
+}
+
+/** Above the hero demo of a component page: the theme only changes the demos. */
+export function ThemePicker(): JSX.Element {
+  const [theme, , pick] = useChoice();
+  return (
+    <div class="docs-switch docs-switch--theme">
+      <SegmentedControl label="Theme" options={themeOptions} value={theme} onChange={(t) => pick({ theme: t })} />
     </div>
   );
 }

@@ -6,8 +6,11 @@ description: "How far a job has gone, or that one is running when its length is 
 ---
 import Demo from '../../components/Demo.astro';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # Progress
 

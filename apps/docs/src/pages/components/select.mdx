@@ -7,8 +7,11 @@ description: "Pick one value from a list, in a form."
 import Demo from '../../components/Demo.astro';
 import SelectDemo from '../../components/SelectDemo';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # Select
 

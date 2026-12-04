@@ -6,8 +6,11 @@ description: "A short line that names or describes a control, on hover and on ke
 ---
 import TooltipDemo from '../../components/TooltipDemo';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # Tooltip
 

@@ -7,8 +7,11 @@ description: "Pick several values from a list, in a form."
 import Demo from '../../components/Demo.astro';
 import MultiSelectDemo, { MultiSelectErrorDemo } from '../../components/MultiSelectDemo';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # MultiSelect
 

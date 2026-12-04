@@ -8,8 +8,11 @@ import Demo from '../../components/Demo.astro';
 import DropzoneDemo from '../../components/DropzoneDemo';
 import DropzoneTargetDemo from '../../components/DropzoneTargetDemo';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # Dropzone
 

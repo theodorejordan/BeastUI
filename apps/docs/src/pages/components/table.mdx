@@ -8,8 +8,11 @@ import Demo from '../../components/Demo.astro';
 import TableDemo from '../../components/TableDemo';
 import TableDetailDemo from '../../components/TableDetailDemo';
 import Pre from '../../components/Pre.astro';
+import ThemePicker from '../../components/ThemePicker';
 
 export const components = { pre: Pre };
+
+<ThemePicker client:only="preact" />
 
 # Table
 
