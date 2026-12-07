@@ -37,6 +37,9 @@
     font-family: var(--b-font-family-ui);
     font-size: var(--b-font-size-1);
     line-height: var(--b-font-line-height-1);
+    /* It is drawn right after its trigger, so it inherits the trigger's white-space: a table cell
+       sets nowrap, and the text then ran out of the box. */
+    white-space: normal;
     overflow-wrap: break-word;
     /* It takes the pointer on purpose: WCAG 1.4.13 wants it hoverable, so someone who zooms in
        can move onto it and read it. The script keeps it open while the pointer is on it. */

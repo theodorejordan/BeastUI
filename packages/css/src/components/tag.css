@@ -5,6 +5,7 @@
  * <span class="b-tag" data-variant="warn">Expired</span>
  * <span class="b-tag" title="Design, Finance, Legal">+3</span>
  * <button class="b-tag" type="button" aria-haspopup="dialog">+3</button>      clickable
+ * <button class="b-tag" data-variant="quiet" type="button">2 crates</button>      clickable, lighter
  *
  * A <span> tag is filled, a <button> tag is outlined: across BeastUI an outline means "you can
  * act on this" (buttons, inputs, the segmented control). The clickable one is neutral only:
@@ -53,6 +54,12 @@
     }
     &:is(button, a):hover {
       background: var(--b-color-hover);
+    }
+    /* Quiet: a side fact, not a call to act. The subtle border and the muted ink; the hover is
+       the same. */
+    &:is(button, a)[data-variant='quiet'] {
+      border-color: var(--b-color-border-subtle);
+      color: var(--b-color-text-muted);
     }
   }
 }

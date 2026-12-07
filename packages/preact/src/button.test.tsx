@@ -87,6 +87,25 @@ describe('Button', () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
+  describe('unavailable', () => {
+    it('looks disabled, refuses clicks and keeps the focus, so a tooltip can say why', async () => {
+      const onClick = vi.fn();
+      const button = mount(
+        <Button unavailable onClick={onClick}>
+          Undo
+        </Button>,
+      );
+      expect(button.getAttribute('aria-disabled')).toBe('true');
+      expect(button.hasAttribute('data-pending')).toBe(false);
+      expect(button.disabled).toBe(false);
+      button.focus();
+      await userEvent.click(button, { force: true });
+      await userEvent.keyboard('{Enter}');
+      expect(onClick).not.toHaveBeenCalled();
+      expect(document.activeElement).toBe(button);
+    });
+  });
+
   describe('pending', () => {
     it('refuses clicks, Enter and Space, and keeps the focus', async () => {
       const onClick = vi.fn();

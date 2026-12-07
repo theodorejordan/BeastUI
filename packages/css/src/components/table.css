@@ -15,15 +15,22 @@
  *   </tbody>
  * </table>
  *
- * A detail row opens under its row (the disclosure pattern). No arrow column (like Mantine DataTable): a click on the row opens it, and the name is the button that does
- * it for the keyboard and names the state.
+ * A detail row opens under its row (the disclosure pattern). A click on the row opens it, and the
+ * name is the button that does it for the keyboard and names the state. A chevron before the name
+ * shows closed or open (turned down).
  *
  *     <tr data-open>
  *       <td data-grow><button class="b-table-open" type="button" aria-expanded="true"
  *         aria-controls="detail-3">Contract.pdf</button></td>
  *       …
  *     </tr>
- *     <tr data-detail id="detail-3"><td colspan="4">…anything…</td></tr>
+ *     <tr data-detail id="detail-3"><td colspan="4">
+ *       <div class="b-table-reveal"><div>…anything…</div></div>
+ *     </td></tr>
+ *
+ * The detail opens in --b-duration-3 with --b-easing-move, the segmented control's curve: its
+ * height grows from 0. That needs the two wrappers b-table-reveal; without them it appears at
+ * once. It closes at once, so opening another row doesn't make two details fight for room.
  *
  * The table fits its box: one column (data-grow) takes the room left and shrinks first, with
  * an ellipsis; every other cell keeps its content on one line. So rows keep their height and
@@ -199,6 +206,11 @@
     & tbody tr[data-selected] + tr[data-detail] > td {
       box-shadow: inset var(--b-line-bold) 0 0 var(--b-color-text);
     }
+    /* With the reveal wrapper, the panel's inset below moves inside it, so the 0 → full height
+       carries it too. */
+    & tbody tr[data-detail] > td:has(> .b-table-reveal) {
+      padding-block-end: 0;
+    }
     /* With a checkbox column, it starts under the name, as a tree's child does. */
     &:has(th[data-select]) tbody tr[data-detail] > td {
       padding-inline-start: calc(var(--b-inset-control) + var(--b-size-glyph) + var(--b-table-gap));
@@ -298,6 +310,67 @@
 
     &:focus-visible {
       outline: none;
+    }
+
+    /* The chevron: a glyph before the name, in the text's colour. It stays inline so the name
+       can still be cut with an ellipsis. Pointing at the end when closed, down when open. */
+    &::before {
+      content: '';
+      display: inline-block;
+      inline-size: var(--b-size-glyph);
+      block-size: var(--b-size-glyph);
+      margin-inline-end: var(--b-gap-icon);
+      vertical-align: middle;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        center / 100% no-repeat;
+      color: var(--b-color-text-muted);
+      transition: rotate var(--b-duration-2) var(--b-easing-move);
+    }
+    &:dir(rtl)::before {
+      scale: -1 1;
+    }
+    &[aria-expanded='true']::before {
+      rotate: 90deg;
+    }
+  }
+
+  /* The detail's opening: two wrappers in its cell, the outer a grid whose one row grows from
+     0fr to 1fr, the inner clipped while it moves (overflow is animated too, so it is clipped
+     only then and a focus ring inside stays visible at rest). Only opening: closing removes
+     the row at once. Nothing with reduced motion. */
+  .b-table-reveal {
+    display: grid;
+    grid-template-rows: 1fr;
+    animation: b-table-reveal var(--b-duration-3) var(--b-easing-move);
+
+    & > * {
+      min-block-size: 0;
+      /* The panel's inset below, inside, so it grows with the rest. */
+      padding-block-end: var(--b-inset-panel);
+      animation: b-table-reveal-clip var(--b-duration-3) var(--b-easing-move);
+    }
+  }
+
+  @keyframes b-table-reveal {
+    from {
+      grid-template-rows: 0fr;
+    }
+  }
+  @keyframes b-table-reveal-clip {
+    from,
+    to {
+      overflow: hidden;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .b-table-open::before {
+      transition: none;
+    }
+    .b-table-reveal,
+    .b-table-reveal > * {
+      animation: none;
     }
   }
 }

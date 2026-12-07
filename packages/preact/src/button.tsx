@@ -22,6 +22,13 @@ type CommonProps = NativeProps & {
    * Use `disabled` instead when the action is not available at all.
    */
   pending?: boolean;
+  /**
+   * The action is not available, and the button can still say why. It looks disabled and refuses
+   * clicks, but keeps the focus and the hover, so a Tooltip can open from it. A native `disabled`
+   * can't: it is skipped by Tab, and some browsers send no hover from it. Use `disabled` when
+   * there is nothing to explain.
+   */
+  unavailable?: boolean;
   /** Extra classes, after `b-btn`. Both spellings work, as everywhere in Preact. */
   class?: string;
   className?: string;
@@ -33,13 +40,14 @@ type LabelledProps = { iconOnly?: false };
 
 export type ButtonProps = CommonProps & (IconOnlyProps | LabelledProps);
 
-// While pending, a click does nothing. preventDefault also stops a submit button's form.
+// While pending or unavailable, a click does nothing. preventDefault also stops a submit button's form.
 const refuse = (event: Event): void => event.preventDefault();
 
 export function Button({
   variant = 'secondary',
   iconOnly = false,
   pending = false,
+  unavailable = false,
   // The native default is "submit": a button inside a <form> would send it by surprise.
   type = 'button',
   class: extraClass,
@@ -55,8 +63,8 @@ export function Button({
       data-variant={variant}
       data-icon={iconOnly ? '' : undefined}
       data-pending={pending ? '' : undefined}
-      aria-disabled={pending ? 'true' : undefined}
-      onClick={pending ? refuse : onClick}
+      aria-disabled={pending || unavailable ? 'true' : undefined}
+      onClick={pending || unavailable ? refuse : onClick}
     />
   );
 }

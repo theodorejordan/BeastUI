@@ -54,6 +54,8 @@ export default function TableDetailDemo(): JSX.Element {
                 {detail.isOpen(f.id) && (
                   <tr {...detail.detail(f.id)}>
                     <td colSpan={4}>
+                      <div class="b-table-reveal">
+                       <div>
                       <dl style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 'var(--b-space-1) var(--b-space-4)', margin: 0 }}>
                         <dt style={label}>Kind</dt>
                         <dd style={{ margin: 0 }}>{f.kind}</dd>
@@ -62,6 +64,8 @@ export default function TableDetailDemo(): JSX.Element {
                         <dt style={label}>Owner</dt>
                         <dd style={{ margin: 0 }}>{f.owner}</dd>
                       </dl>
+                       </div>
+                      </div>
                     </td>
                   </tr>
                 )}

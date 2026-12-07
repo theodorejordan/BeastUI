@@ -80,12 +80,14 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     padding-inline: var(--b-inset-dialog);
-    padding-block-end: var(--b-inset-dialog);
+    /* The same space above and below, so content sits balanced between the head and the foot:
+       the control inset, which the head and the foot already give on their own side. */
+    padding-block: var(--b-inset-control);
   }
 
-  /* With a foot, the foot's own padding closes the box. */
-  .b-modal-body:has(+ .b-modal-foot) {
-    padding-block-end: 0;
+  /* With no foot, the body closes the box: the dialog inset, as on the sides. */
+  .b-modal-body:not(:has(+ .b-modal-foot)) {
+    padding-block-end: var(--b-inset-dialog);
   }
 
   .b-modal-foot {

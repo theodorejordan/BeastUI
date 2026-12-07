@@ -17,7 +17,7 @@
      is always core (only the demos take the theme), so this never moves. On :root, so the page
      under it can read it too. */
   :root {
-    --docs-bar-h: calc(2 * var(--b-space-3) + var(--b-size-control) + var(--b-line-hair));
+    --docs-bar-h: var(--b-size-bar);
   }
 
   .docs-bar {

@@ -22,6 +22,9 @@
  * The region lets the pointer through; only the notifications take it, so the empty corner
  * never blocks a click on the page.
  *
+ * A bar fixed at the foot of the window: set --b-notifications-inset-block-end on the region to its
+ * height (default 0), and a bottom region stays clear of it.
+ *
  * Foundations: width = --b-width-toast (360px), a 16px gap to the screen edge, 8px between two
  * notifications (the inline gap). The alert's tint is mixed into the raised ground, so the box
  * stays opaque over the page; its edge is the hair line of every floating box (menu, modal).
@@ -47,8 +50,10 @@
     &[data-placement^='top'] {
       inset-block-start: 0;
     }
+    /* An app with a bar fixed at the foot of the window sets this to the bar's height, so the
+       notifications stay clear of it. */
     &[data-placement^='bottom'] {
-      inset-block-end: 0;
+      inset-block-end: var(--b-notifications-inset-block-end, 0);
     }
     &[data-placement$='start'] {
       inset-inline-start: 0;

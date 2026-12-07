@@ -39,7 +39,7 @@ More about one row, without leaving the table: its details, a preview, a short f
   <div class="docs-demo__stage"><TableDetailDemo client:visible /></div>
 </figure>
 
-No arrow column: the row is the target. Its name is a `<button class="b-table-open">`, plain text to the eye, so the keyboard reaches it and a screen reader hears "collapsed" or "expanded". `useDetail` keeps the open rows and wires the rest: `data-open` on the open row, `aria-expanded` and `aria-controls` on its button, `data-detail` and the matching id on the row under it.
+The row is the target. Its name is a `<button class="b-table-open">`, so the keyboard reaches it and a screen reader hears "collapsed" or "expanded". A chevron before the name shows the state: it points at the end when closed and turns down when open. `useDetail` keeps the open rows and wires the rest: `data-open` on the open row, `aria-expanded` and `aria-controls` on its button, `data-detail` and the matching id on the row under it.
 
 ```tsx
 import { useDetail, useSelection } from '@beastui/preact';
@@ -55,9 +55,15 @@ const detail = useDetail();
   …
 </tr>
 {detail.isOpen(f.id) && (
-  <tr {...detail.detail(f.id)}><td colSpan={4}>…</td></tr>
+  <tr {...detail.detail(f.id)}>
+    <td colSpan={4}>
+      <div class="b-table-reveal"><div>…</div></div>
+    </td>
+  </tr>
 )}
 ```
+
+**The opening.** The detail grows from 0 to its height in `--b-duration-3` with `--b-easing-move`, the curve of the segmented control's thumb, and is clipped only while it moves, so a focus ring inside it stays visible at rest. It closes at once, so opening another row doesn't make two details fight for room. Nothing moves with `prefers-reduced-motion`. It needs the two `<div>`s: the outer one animates the height, the inner one holds the content (and the panel's space below). Without them, the detail still works and appears at once.
 
 Without checkboxes, put the click on the `<tr>`: `onClick={() => detail.toggle(f.id)}`.
 
@@ -106,9 +112,9 @@ A native `<table>`: no component needed. One column takes the room left with `da
 | A `.b-btn` in a cell | The small control (24px, 20 in `tool`), so the row keeps air around it. |
 | `data-select` on a cell | The narrow checkbox column. |
 | `data-selected` on a `<tr>` | The hover tint, kept, and a bold edge on the left. |
-| A `<button class="b-table-open">` in a cell | The row's name as the button that opens its detail: plain text, the focus ring goes round the row. |
+| A `<button class="b-table-open">` in a cell | The row's name as the button that opens its detail: a chevron before it, the focus ring goes round the row. |
 | `data-open` on a `<tr>` | The open row: the hover tint, kept, and no line under it. |
-| `data-detail` on a `<tr>`, one cell with `colspan` | The detail row: the same tint, any height, text wraps. With a checkbox column, it starts under the name. Under a selected row, the bold edge runs down it. |
+| `data-detail` on a `<tr>`, one cell with `colspan` | The detail row: the same tint, any height, text wraps. Put `<div class="b-table-reveal"><div>…</div></div>` in the cell for the opening motion. With a checkbox column, it starts under the name. Under a selected row, the bold edge runs down it. |
 | `aria-sort` on a `<th>` with a `<button class="b-table-sort">` | A sortable header and its arrow. |
 | `--b-table-gap` | The gap between two columns, the same everywhere: 16px. |
 | `--b-table-ground` | The header's fill. Set it to `var(--b-color-surface-card)` on a card. |

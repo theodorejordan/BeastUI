@@ -58,6 +58,13 @@ A `<button class="b-tag">` has the same size, radius and figures, outlined inste
 <button class="b-tag" type="button" aria-haspopup="dialog">2 crates</button>
 `} />
 
+**Quiet.** The outlined tag with full ink is a call to look. For a side fact (how many other folders a file is in), `data-variant="quiet"` lowers it: the subtle border and the muted ink. The hover is the same, and it is still a button with the same focus ring.
+
+<Demo html={`
+<button class="b-tag" data-variant="quiet" type="button" aria-haspopup="dialog">+3</button>
+<button class="b-tag" data-variant="quiet" type="button" aria-haspopup="dialog">2 crates</button>
+`} />
+
 ## Accessibility
 
 - A count tag ("+3") hides names: give it a `title`, or list them somewhere a keyboard can reach. A clickable tag does that by opening them.
@@ -73,3 +80,4 @@ No Preact component: a tag has no behaviour.
 | `<span class="b-tag">` | An ink tint, ink text, 20px high. |
 | `data-variant="warn"` | A solid yellow (`--b-color-warning`), dark text (`--b-color-on-warning`). |
 | `<button class="b-tag" type="button">` | Clickable: outlined, with the hover of a small control. Neutral only. |
+| `data-variant="quiet"` on a clickable tag | Lighter: the subtle border and the muted ink. |
