@@ -247,10 +247,6 @@
       text-overflow: ellipsis;
     }
 
-    [data-align='end'] > & {
-      flex-direction: row-reverse;
-    }
-
     &:hover,
     [aria-sort] > & {
       color: var(--b-color-text);

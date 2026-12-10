@@ -74,6 +74,13 @@
       }
     }
 
+    /* The option's content: a flex box, so an icon centres on the box instead of sitting on the
+       text baseline (which kept room for descenders and put an icon-only option ~1px high). */
+    & > label > span {
+      display: inline-flex;
+      align-items: center;
+    }
+
     /* The radio covers its label: clicks land on it, and it stays focusable (display: none or
        visibility: hidden would take it out of the keyboard order). */
     & > label > input {
