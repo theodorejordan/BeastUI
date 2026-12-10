@@ -1,6 +1,6 @@
 {
   "name": "@beastui/tokens",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "BeastUI design tokens: one DTCG source, built to CSS variables, JSON and TypeScript constants.",
   "homepage": "https://theodorejordan.github.io/BeastUI/",
   "keywords": [

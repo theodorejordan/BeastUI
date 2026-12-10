@@ -1,5 +1,12 @@
 # @beastui/css
 
+## 0.1.6
+
+### Patch Changes
+
+- 89d1641: A batch from the first app's feedback. Tooltip: its text wraps inside a table cell. Modal: the body has the same space above and below. Notifications: `--b-notifications-inset-block-end` keeps a bottom region clear of a fixed bar. Tokens: `--b-size-bar`, the height of a top bar. Tag: `data-variant="quiet"` for a lighter clickable tag. Button: `unavailable` (`aria-disabled`) is off but can still say why in a tooltip. Table: a chevron on the open button, and the detail opens with the segmented control's motion.
+- 437052a: SegmentedControl: an icon-only option is centred in the control, not ~1px high. Table: the sort arrow sits on the same side (after the label) in every sortable header, numeric columns included.
+
 ## 0.1.5
 
 ### Patch Changes
