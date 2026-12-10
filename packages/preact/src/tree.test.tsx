@@ -90,7 +90,7 @@ describe('Tree', () => {
     expect(onSelect).not.toHaveBeenCalled();
 
     // Its label lines up with an item's name.
-    expect(group.querySelector('span')!.getBoundingClientRect().x).toBe(name('Finance').getBoundingClientRect().x);
+    expect(group.querySelector('span:not(.b-chevron)')!.getBoundingClientRect().x).toBe(name('Finance').getBoundingClientRect().x);
   });
 
   it('tints every parent of the chosen item, open or closed', async () => {
@@ -141,10 +141,10 @@ describe('Tree', () => {
     const row = root.querySelector('.b-tree-row')!;
     // The inner side of the bold edge: the row's edge plus the edge's width.
     const edge = row.getBoundingClientRect().x + parseFloat(getComputedStyle(row).boxShadow.match(/(\d+(?:\.\d+)?)px/)![1]!);
-    const arrow = centre(toggle('Projects').querySelector('svg')!);
+    const arrow = centre(toggle('Projects').querySelector('.b-chevron')!);
     const text = name('Projects').getBoundingClientRect().x;
     expect(arrow - edge).toBe(text - arrow);
-    expect(centre(toggle('App').querySelector('svg')!)).toBe(text);
+    expect(centre(toggle('App').querySelector('.b-chevron')!)).toBe(text);
   });
 
   it('keeps rows at the row height', () => {

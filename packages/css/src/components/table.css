@@ -308,26 +308,11 @@
       outline: none;
     }
 
-    /* The chevron: a glyph before the name, in the text's colour. It stays inline so the name
-       can still be cut with an ellipsis. Pointing at the end when closed, down when open. */
+    /* The chevron before the name is the shared one (chevron.css). It stays inline so the
+       name can still be cut with an ellipsis. */
     &::before {
-      content: '';
-      display: inline-block;
-      inline-size: var(--b-size-glyph);
-      block-size: var(--b-size-glyph);
       margin-inline-end: var(--b-gap-icon);
       vertical-align: middle;
-      background: currentColor;
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-        center / 100% no-repeat;
-      color: var(--b-color-text-muted);
-      transition: rotate var(--b-duration-2) var(--b-easing-move);
-    }
-    &:dir(rtl)::before {
-      scale: -1 1;
-    }
-    &[aria-expanded='true']::before {
-      rotate: 90deg;
     }
   }
 

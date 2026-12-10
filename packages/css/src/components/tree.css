@@ -8,7 +8,7 @@
  *   <li>
  *     <div class="b-tree-row" style="--b-tree-level: 0">
  *       <button class="b-tree-toggle" type="button" aria-expanded="true" aria-label="Expand Projects">
- *         <svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+ *         <span class="b-chevron" aria-hidden="true"></span>
  *       </button>
  *       <button class="b-tree-name" type="button" aria-current="true">Projects</button>
  *       <span class="b-tree-count">42</span>
@@ -23,7 +23,7 @@
  *
  * A parent that is only a group (never chosen) has one button, the whole row, that folds it:
  *   <button class="b-tree-toggle" type="button" data-group aria-expanded="false">
- *     <svg class="b-icon" …/><span>Shared</span>
+ *     <span class="b-chevron" …/><span>Shared</span>
  *   </button>
  *
  * Foundations (docs/genesis.md): rows are --b-size-row, like the table; the toggle is the
@@ -116,14 +116,6 @@
       color: var(--b-color-text);
     }
 
-    & .b-icon {
-      width: var(--b-font-size-1);
-      height: var(--b-font-size-1);
-      transition: rotate var(--b-duration-2) var(--b-easing-move);
-    }
-    &[aria-expanded='true'] .b-icon {
-      rotate: 90deg;
-    }
   }
 
   /* A group: a parent that only holds (a heading for pages). The whole row is its toggle,
@@ -138,9 +130,8 @@
     border-radius: 0;
     color: var(--b-color-text);
 
-    & .b-icon {
+    & .b-chevron {
       justify-self: center;
-      color: var(--b-color-text-muted);
     }
     & > span {
       max-width: 100%;

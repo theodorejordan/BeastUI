@@ -1,0 +1,36 @@
+/**
+ * Chevron: the one "this opens / closes" mark, shared by the tree, the table's open button and
+ * any fold. It points at the end of the line when closed and turns down when open, the same
+ * size, stroke, colour and motion everywhere. Its shape lives here and nowhere else.
+ *
+ *   <button aria-expanded="false"><span class="b-chevron" aria-hidden="true"></span>Label</button>
+ *
+ * The turn follows the nearest parent's aria-expanded. A component that can't hold an element
+ * (the table's open button) draws it as its ::before and is listed here.
+ */
+@import '../layers.css';
+
+@layer beast.components {
+  .b-chevron,
+  .b-table-open::before {
+    content: '';
+    display: inline-block;
+    flex: none;
+    inline-size: var(--b-size-glyph);
+    block-size: var(--b-size-glyph);
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 100% no-repeat;
+    color: var(--b-color-text-muted);
+    transition: rotate var(--b-duration-2) var(--b-easing-move);
+
+    &:dir(rtl) {
+      scale: -1 1;
+    }
+  }
+
+  [aria-expanded='true'] > .b-chevron,
+  .b-table-open[aria-expanded='true']::before {
+    rotate: 90deg;
+  }
+}

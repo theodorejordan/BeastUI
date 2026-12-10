@@ -33,12 +33,8 @@ export type TreeItem = {
   children?: TreeItem[];
 };
 
-/** A chevron right; the CSS turns it down when open. */
-const chevron = (
-  <svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M9 6l6 6-6 6" />
-  </svg>
-);
+/** The shared chevron (chevron.css): right when closed, turned down when open. */
+const chevron = <span class="b-chevron" aria-hidden="true" />;
 
 export type TreeProps = {
   items: TreeItem[];
