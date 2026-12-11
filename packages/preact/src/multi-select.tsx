@@ -49,9 +49,6 @@ export type MultiSelectProps<T extends string> = {
   onChange: (value: T[]) => void;
   /** Shown in the box while nothing is chosen ("Any format"). */
   placeholder?: string;
-  /** The options as written: the interface case (lowercase in the tool theme) leaves them
-   *  alone. For values that are content (names, codes), not interface words. */
-  keepCase?: boolean;
   /** Lined up with the box's start edge (default), its end edge, or centred on it. */
   align?: Align;
   disabled?: boolean;
@@ -77,7 +74,6 @@ export function MultiSelect<T extends string>({
   value,
   onChange,
   placeholder,
-  keepCase,
   align = 'start',
   disabled,
   id,
@@ -232,7 +228,7 @@ export function MultiSelect<T extends string>({
       <button
         type="button"
         id={triggerId}
-        class={join('b-select', keepCase && 'b-keep', extraClass, className)}
+        class={join('b-select', extraClass, className)}
         disabled={disabled}
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -274,7 +270,7 @@ export function MultiSelect<T extends string>({
       <div
         ref={box}
         id={listId}
-        class={join('b-listbox', keepCase && 'b-keep')}
+        class="b-listbox"
         role="listbox"
         aria-multiselectable="true"
         aria-labelledby={labelId}

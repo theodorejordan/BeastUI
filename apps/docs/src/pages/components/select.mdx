@@ -92,12 +92,11 @@ A native `<select>`. In Chrome and Edge (135 and later) the open list is drawn l
 | Markup | Effect |
 |---|---|
 | `<span class="b-select">` around a `<select>` | The field's box with a chevron at the end. The whole box opens the list. |
-| `<optgroup label="…">` | A group, named like a menu label: light, in capitals (lowercase in tool). |
+| `<optgroup label="…">` | A group, named like a menu label: in capitals (lowercase in tool). |
 | `<option value="" disabled selected hidden>` | A placeholder: in the box, never in the list. |
 | `aria-invalid="true"` on the select | Red border. |
 | `disabled` on the select | The box fades. |
 | `--b-input-width` on the frame | Its width, as for an input. |
-| `b-keep` on the frame | The value and the options as written. In the tool theme they are lowercase otherwise; keep them when they are content (names, codes), not interface words. |
 
 ## In Preact
 
@@ -125,6 +124,5 @@ import { Field, Select } from '@beastui/preact';
 | `value` | `T \| ''` | required | The component is controlled. `''` shows the placeholder. |
 | `onChange` | `(value: T) => void` | required | |
 | `placeholder` | `string` | | Shown in the box while nothing is chosen; never in the open list. |
-| `keepCase` | `boolean` | `false` | The options as written, never lowercased by the tool theme: for values that are content (names, codes). |
 | `class` | `string` | | Extra classes, on the frame (`b-select`). |
 | …the native `<select>` props | | | `name`, `disabled`, `required`… |

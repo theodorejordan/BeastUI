@@ -29,7 +29,7 @@
     gap: var(--b-gap-choice);
     color: var(--b-color-text);
     font: var(--b-font-weight-regular) var(--b-font-size-2) / var(--b-font-line-height-2) var(--b-font-family-ui);
-    text-transform: var(--b-case);
+    /* A choice keeps its case in every theme: options are data, and one rule covers them all. */
     cursor: pointer;
 
     /* Centred on the first line, so a label that wraps keeps its box at the top. */

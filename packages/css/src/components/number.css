@@ -98,10 +98,10 @@
     &:active:not(:disabled) {
       transform: scale(var(--b-scale-press));
     }
-    /* At a bound: that way is closed. */
+    /* At a bound: that way is closed, unavailable like any disabled control. */
     &:disabled {
       opacity: var(--b-opacity-disabled);
-      cursor: default;
+      cursor: not-allowed;
     }
     /* Reached by a screen reader's cursor, never by Tab: still a visible focus if it lands. */
     &:focus-visible {

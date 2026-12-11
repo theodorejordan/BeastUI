@@ -73,7 +73,8 @@
     align-items: center;
     gap: var(--b-gap-icon);
     min-block-size: var(--b-size-control);
-    padding-inline: var(--b-space-2);
+    /* At least the row's own radius: the content clears the curve (playful 16, else 8). */
+    padding-inline: max(var(--b-space-2), var(--b-radius-control) - var(--b-inset-nested));
     border-radius: max(0px, var(--b-radius-control) - var(--b-inset-nested));
     /* Every target in BeastUI shows the hand, menus too. */
     cursor: pointer;
@@ -114,15 +115,16 @@
     }
   }
 
-  /* A group's name: small, light, in capitals (lowercase in tool), not a target. It starts 4px
+  /* A group's name: small, regular, in capitals (lowercase in tool), not a target. It starts 4px
      left of the rows' text: out of their column, it reads as a heading.
      The select's group names (select.css) are the same. */
   .b-menu-label {
     /* Air above: a group's name belongs to the rows under it, not to the ones before. */
-    padding: var(--b-space-3) var(--b-space-2) var(--b-space-1) var(--b-space-1);
+    padding: var(--b-space-3) var(--b-space-2) var(--b-space-1) calc(max(var(--b-space-2), var(--b-radius-control) - var(--b-inset-nested)) - var(--b-space-1));
     color: var(--b-color-text-label);
     font-size: var(--b-font-size-1);
-    font-weight: var(--b-font-weight-light);
+    /* Regular, not light: light read as a disabled item. */
+    font-weight: var(--b-font-weight-regular);
     line-height: var(--b-font-line-height-1);
     letter-spacing: var(--b-tracking-label);
     text-transform: var(--b-case-label);

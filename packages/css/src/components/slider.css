@@ -75,8 +75,17 @@
     padding: 0;
     background: transparent;
     appearance: none;
-    cursor: pointer;
+    /* The thumb is something to drag: an open hand, closed while it moves. */
+    cursor: grab;
 
+    &:active:not(:disabled) {
+      cursor: grabbing;
+    }
+    /* Under a label row, the input rises by its own air above the thumb: the thumb sits the
+       field's gap under the label, like any control, and the whole height stays the target. */
+    .b-field__head + & {
+      margin-block-start: calc((var(--b-slider-thumb-h) - var(--b-size-control)) / 2);
+    }
     &:dir(rtl) {
       --b-slider-dir: to left;
     }

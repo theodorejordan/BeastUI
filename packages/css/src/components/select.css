@@ -39,10 +39,13 @@
     position: relative;
     /* The select fills the frame (the whole box opens it); the frame keeps no inset of its own. */
     padding: 0;
-    /* The chosen value takes the interface case, as the multi-select's does. Values that are
-       content (names, codes) keep theirs: .b-keep on the frame (keepCase in Preact). */
-    text-transform: var(--b-case);
+    /* The chosen value is the user's data: it keeps its case. Only the placeholder (the hidden
+       option, still chosen) is the interface's words and takes the interface case. */
     cursor: pointer;
+
+    &:has(option[hidden]:checked) {
+      text-transform: var(--b-case);
+    }
 
     &::after {
       content: '';
@@ -91,7 +94,6 @@
     padding-inline: calc(var(--b-inset-control) - var(--b-input-line))
       calc(var(--b-inset-control) - var(--b-input-line) + var(--b-size-glyph) + var(--b-gap-icon));
     text-align: start;
-    text-transform: var(--b-case);
     appearance: none;
 
     /* Open, focus is in the list: the box keeps its focus line, as a native select does. */
@@ -123,6 +125,8 @@
     overflow: hidden;
     text-overflow: ellipsis;
     color: var(--b-color-text-muted);
+    /* The interface's words, not the user's: the interface case. */
+    text-transform: var(--b-case);
   }
   /* Hidden copies of the labels, measured to know how many fit. */
   .b-select__measure {
@@ -171,11 +175,11 @@
       gap: var(--b-gap-icon);
       min-block-size: var(--b-size-control);
       padding-block: 0;
-      padding-inline: var(--b-space-2);
+      /* At least the row's own radius: the content clears the curve (playful 16, else 8). */
+      padding-inline: max(var(--b-space-2), var(--b-radius-control) - var(--b-inset-nested));
       border-radius: max(0px, var(--b-radius-control) - var(--b-inset-nested));
       color: var(--b-color-text);
       font: var(--b-font-weight-regular) var(--b-font-size-2) / var(--b-font-line-height-2) var(--b-font-family-ui);
-      text-transform: var(--b-case);
       cursor: pointer;
       outline: none;
 
@@ -223,9 +227,9 @@
     .b-select optgroup {
       --b-select-label-inset: 6px;
       margin-inline-start: calc(-1 * var(--b-select-label-inset));
-      padding: var(--b-space-3) 0 0 var(--b-space-1);
+      padding: var(--b-space-3) 0 0 calc(max(var(--b-space-2), var(--b-radius-control) - var(--b-inset-nested)) - var(--b-space-1));
       color: var(--b-color-text-label);
-      font: var(--b-font-weight-light) var(--b-font-size-1) / var(--b-font-line-height-1) var(--b-font-family-ui);
+      font: var(--b-font-weight-regular) var(--b-font-size-1) / var(--b-font-line-height-1) var(--b-font-family-ui);
       letter-spacing: var(--b-tracking-label);
       text-transform: var(--b-case-label);
     }

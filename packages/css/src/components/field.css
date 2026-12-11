@@ -52,6 +52,16 @@
     color: var(--b-color-danger);
   }
 
+  /* The control is off: its label fades with it, as a disabled radio group's legend does. The
+     control fades on its own. The hint and a slider's value stay readable: they may say why,
+     and they are text of their own, held to 4.5:1 (WCAG 1.4.3 exempts only the control and
+     its label). A field of choices (.b-check) is left alone: one option off is not the whole
+     field off. */
+  .b-field:has(> :disabled, > :not(.b-check) > :disabled)
+    > :is(.b-field__label, .b-field__head > .b-field__label) {
+    opacity: var(--b-opacity-disabled);
+  }
+
   :is(.b-input, .b-select) {
     /* The border width; focus raises it to --b-line-bold. */
     --b-input-line: var(--b-line-stroke);
@@ -93,6 +103,11 @@
     &:is(:disabled, :has(> :disabled)) {
       opacity: var(--b-opacity-disabled);
       cursor: not-allowed;
+
+      /* A disabled input inside the frame (a number) takes the browser's default arrow. */
+      & > :disabled {
+        cursor: inherit;
+      }
     }
 
     &::placeholder,
