@@ -30,17 +30,15 @@ For a job that runs on content the user can already see: a folder being exported
 
 ## How it behaves
 
-- The content is `inert`: no click, no Tab, no screen reader reaches it. The card and its actions stay in reach.
 - The rest of the page is untouched, and the focus stays where it is. If it was inside the region, it lands on the card, then goes back when the job ends.
-- A screen reader hears the title once, when the job starts and when it changes. Never the percent: it would be read every second.
+- A screen reader hears the title, never the percent: it would be read every second.
 - In a long list, the card stays in the middle of what is in view as the page scrolls.
 
 ## Writing it
 
-- The title is the verb of the job: “Exporting”, “Syncing”. Change it when the stage changes: that is what a screen reader hears.
+- The title is the verb of the job: “Exporting”, “Syncing”. Change it when the stage changes.
 - The line under the bar says how far, in things the user knows: “3 of 7 · Contract.pdf”.
 - A job longer than ten seconds gets a Cancel.
-- When it ends, say so where the user looks: the veil leaves, and a line or a toast says the result.
 
 ## Accessibility
 

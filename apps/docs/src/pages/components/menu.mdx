@@ -30,7 +30,6 @@ When a thing has more actions than you want to show as buttons, or the actions a
 
 ## How it behaves
 
-- A click on the button opens it under the button, lined up with its start edge. It goes above when there is no room below.
 - The pointer and the arrow keys move the same highlight: there is never one item under the pointer and another under the keyboard.
 - A click outside, Escape or Tab closes it. Escape closes only the menu: a modal around it stays open.
 - Choosing an item closes the menu, gives focus back to the button, then runs the action. An action that opens a modal gets the focus.
@@ -47,7 +46,7 @@ When a thing has more actions than you want to show as buttons, or the actions a
 - Built as the WAI-ARIA [menu button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/): the button has `aria-haspopup="menu"` and `aria-expanded`, the box `role="menu"` and is named by the button, each item `role="menuitem"`.
 - One Tab stop: the arrow keys move inside, Tab leaves and closes it.
 - A group is named by its label, so a screen reader says "File" before its items.
-- A disabled item carries `aria-disabled="true"`: it is read as unavailable and stays in the list.
+- A disabled item carries `aria-disabled="true"`: it is read as unavailable.
 - A danger item is red **and** says what it does ("Delete"), never colour alone.
 
 ### Keyboard

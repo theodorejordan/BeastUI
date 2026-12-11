@@ -31,18 +31,6 @@ For a short, exclusive choice whose effect shows at once: a sort order, a view, 
 
 ## Examples
 
-### Without JavaScript
-
-The CSS alone gives a working control: the picked option draws its own outline. The Preact component adds the sliding outline (`b-seg__thumb`).
-
-<Demo html={`
-<div class="b-seg" role="radiogroup" aria-label="Show">
-  <label><input type="radio" name="show" value="all" checked /><span>All</span></label>
-  <label><input type="radio" name="show" value="flagged" /><span>Flagged</span></label>
-  <label><input type="radio" name="show" value="done" /><span>Done</span></label>
-</div>
-`} />
-
 ### Small
 
 `data-size="small"` is one size step under a button, the height of a button in a table row. It fits a list header or a toolbar line, where the normal height is too tall.
@@ -73,6 +61,8 @@ An option that can't be picked right now fades and is skipped by the arrow keys.
 - Under "reduce motion", the outline jumps instead of sliding.
 
 ## In HTML
+
+The CSS alone gives a working control: the picked option draws its own outline. The sliding outline needs a script; the Preact component places it.
 
 | Markup | Effect |
 |---|---|

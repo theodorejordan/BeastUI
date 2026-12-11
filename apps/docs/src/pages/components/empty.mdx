@@ -29,7 +29,7 @@ The tile, a title, a line that says what to do, and the action that does it.
 
 ## When to use it
 
-A list, a table or a panel with no content: no items yet, no search results, a request that failed. Say what happened, then offer the next step.
+A list, a table or a panel with no content: no items yet, no search results, a request that failed.
 
 - A wrong value in a form: use the field's error, next to the input.
 - A whole page that cannot load: that is the app's error page, not a region.
@@ -64,8 +64,6 @@ A list, a table or a panel with no content: no items yet, no search results, a r
   <div class="b-empty__actions"><button class="b-btn" data-variant="secondary" type="button">Try again</button></div>
 </div>
 `} />
-
-When the error appears after an action (a click, a retry), add `role="alert"` so a screen reader says it. Not on first load: then it is the page's content, read in order.
 
 ### Title only
 

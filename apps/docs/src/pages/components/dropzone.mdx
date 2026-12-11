@@ -109,7 +109,6 @@ A region has no button of its own: the same action must be somewhere in the app,
 
 ## How it behaves
 
-- **Two ways in:** drop files on the box, or click it. A click anywhere in the box opens the file picker, like the button.
 - **Sorted before the app sees them:** every drop and every pick calls `onFiles` once, with the files taken and the ones refused, each with its reason. The checks run in this order:
   - `count`: more files than allowed. All of them are refused, so the app never gets a half of what the user meant. Without `multiple`, two files are too many.
   - `type`: not in `accept`. The browser applies `accept` in the picker only, so the drop is checked again.
@@ -123,9 +122,7 @@ A region has no button of its own: the same action must be somewhere in the app,
 
 - The title says where: “Drop a file here”, “Drop the recording here”.
 - The description says what is taken: the types and the largest size, “PDF or image, up to 20 MB.”
-- The button is short, a verb and what it picks: “Choose file”, “Choose files”.
 - A refusal names the file and the rule it broke: “Budget 2027.xlsx isn’t a PDF or an image.”, “Scan.png is over 20 MB.”, “Choose one file at a time.” Not “Upload failed”.
-- Once a file is taken, the status says so: “Contract.pdf added.”
 
 ## Accessibility
 

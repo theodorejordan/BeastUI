@@ -33,7 +33,7 @@ To confirm or report the result of something the user did, when that result is n
 
 ### Information
 
-No tone: the ink tint over the raised ground, so the box stays opaque over the page. It leaves after 5 seconds.
+No tone: the ink tint over the raised ground, so the box stays opaque over the page.
 
 <Demo html={`
 <ol class="b-notifications__list">
@@ -51,7 +51,7 @@ No tone: the ink tint over the raised ground, so the box stays opaque over the p
 
 ### With an action
 
-One action, to undo or to see the result. It leaves after 5 seconds like the others, so what the action does must also be possible elsewhere in the app.
+One action, to undo or to see the result. The notification leaves like the others, so what the action does must also be possible elsewhere in the app.
 
 <Demo html={`
 <ol class="b-notifications__list">
@@ -109,17 +109,15 @@ One action, to undo or to see the result. It leaves after 5 seconds like the oth
 ## How it behaves
 
 - **One region per app**, mounted once at the root. Every notification goes there: one place to look.
-- It sits in a corner, bottom end by default, 16px from the edges. The newest is nearest the edge.
 - **How long it stays:** every notification leaves after 5 seconds, errors and actions included. The app can set another duration, or `null` to keep it until it is closed.
 - The clock stops while the pointer or the focus is on the notifications, and while the tab is hidden.
 - It sits above everything, in the browser's top layer. While a [modal](../modal/) is open, the region moves inside it, so it can still be clicked (a modal makes the rest of the page inert).
-- The empty corner lets clicks through to the page.
 
 ## Writing it
 
 - Say what happened, in a few words, past tense: “Link copied”, “Contract.pdf moved to the bin”.
 - An error says what failed, then why: “Couldn’t upload Logo.svg” / “The file is over the 2 GB limit.”
-- One action at most, a verb: “Undo”, “View”. The action must also exist elsewhere in the app: the notification may be gone when the user wants it.
+- One action at most, a verb: “Undo”, “View”.
 
 ## Accessibility
 
