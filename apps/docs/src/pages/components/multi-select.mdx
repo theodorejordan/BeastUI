@@ -91,6 +91,7 @@ A disabled option stays in the list, faded, so the user sees it exists. The keys
 | Markup | Effect |
 |---|---|
 | `<button class="b-select" aria-haspopup="listbox">` | The select's box, with its chevron, hover, focus line and invalid red. |
+| `b-keep` on the box and on the list | The labels as written. In the tool theme they are lowercase otherwise; keep them when they are content (names, codes). |
 | `.b-select__text` > `.b-select__value` + `.b-select__more` | The chosen labels, cut with an ellipsis, then “+2” in muted ink. |
 | `.b-select__placeholder` | The placeholder, in muted ink. |
 | `aria-expanded="true"` on the box | Keeps the focus line while the list is open. |
@@ -148,6 +149,7 @@ import { Field, MultiSelect } from '@beastui/preact';
 | `value` | `T[]` | required | The component is controlled. Empty shows the placeholder. |
 | `onChange` | `(value: T[]) => void` | required | The new values, in the options' order. |
 | `placeholder` | `string` | | Shown in the box while nothing is chosen. |
+| `keepCase` | `boolean` | `false` | The labels as written, in the box and the list, never lowercased by the tool theme: for values that are content (names, codes). |
 | `align` | `'start' \| 'end' \| 'center'` | `'start'` | Which edge of the box the list lines up with. |
 | `disabled` | `boolean` | `false` | The box fades and doesn't open. |
 | `aria-label` | `string` | | The name, when there is no `Field` around it. |

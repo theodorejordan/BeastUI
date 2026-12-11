@@ -53,9 +53,12 @@
 }
 
 /* Protected from the lowercase voice: units, acronyms, proper nouns, user content.
-   In beast.utilities, the last layer, so it beats any component whatever its specificity. */
+   In beast.utilities, the last layer, so it beats any component whatever its specificity.
+   It also resets --b-case for what it holds, so a part that sets its own case (a select's
+   options, a listbox's rows) keeps the text as written too. */
 @layer beast.utilities {
   .b-keep {
+    --b-case: none;
     text-transform: none;
   }
 }

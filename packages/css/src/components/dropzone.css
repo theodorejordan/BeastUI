@@ -50,6 +50,7 @@
     background: var(--b-dropzone-ground);
     color: var(--b-color-text);
     text-align: center;
+    text-transform: var(--b-case);
     cursor: pointer;
     transition:
       border-color var(--b-duration-1) var(--b-easing-move),
@@ -122,7 +123,7 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--b-space-2);
+    gap: var(--b-gap-inline);
     margin-block-start: var(--b-space-4);
   }
 

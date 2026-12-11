@@ -52,6 +52,13 @@
       "$description": "Rows are pills, like the buttons; they fit a radius-2 panel with the nested inset.",
       "$value": "{radius.2}"
     },
+    "control-small": {
+      "$description": "A pill, like every playful control: half the small control's height (32px).",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
     "check": {
       "$description": "Kept square-ish: at radius 1 (8px) a checkbox reads as a radio.",
       "$value": {
@@ -139,7 +146,7 @@
       },
       "3": {
         "$value": {
-          "value": 26,
+          "value": 28,
           "unit": "px"
         }
       },

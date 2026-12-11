@@ -173,6 +173,10 @@
     "control": {
       "$value": "{radius.2}"
     },
+    "control-small": {
+      "$description": "The small control's corners (a button in a table row, a small segmented control): one radius step under the control's.",
+      "$value": "{radius.1}"
+    },
     "check": {
       "$value": "{radius.1}"
     },

@@ -19,8 +19,9 @@
     inline-size: var(--b-size-glyph);
     block-size: var(--b-size-glyph);
     background: currentColor;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-      center / 100% no-repeat;
+    /* Drawn at the UI stroke (--b-line-stroke): 1.5px, 1px in tool (the block at the end). */
+    --b-chevron-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 4l4 4-4 4' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    mask: var(--b-chevron-shape) center / 100% no-repeat;
     color: var(--b-color-text-muted);
     transition: rotate var(--b-duration-2) var(--b-easing-move);
 
@@ -32,5 +33,22 @@
   [aria-expanded='true'] > .b-chevron,
   .b-table-open[aria-expanded='true']::before {
     rotate: 90deg;
+  }
+
+  /* Tool: the thinner stroke of its icons. A mask can't read a token, so the shape is drawn
+     again; the `to` limit stops at a nested theme. */
+  @scope ([data-theme='tool']) to ([data-theme]) {
+    .b-chevron,
+    .b-table-open::before {
+      --b-chevron-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 4l4 4-4 4' fill='none' stroke='black' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+  }
+
+  /* It turns at once: the new direction still says open or closed. */
+  @media (prefers-reduced-motion: reduce) {
+    .b-chevron,
+    .b-table-open::before {
+      transition: none;
+    }
   }
 }

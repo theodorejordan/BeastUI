@@ -49,6 +49,7 @@
     color: var(--b-color-text);
     font: var(--b-font-weight-regular) var(--b-font-size-2) / var(--b-font-line-height-2)
       var(--b-font-family-ui);
+    text-transform: var(--b-case);
 
     &:not(:popover-open) {
       display: none;
@@ -80,8 +81,7 @@
     white-space: nowrap;
 
     /* Hover and keyboard focus are one highlight: the pointer moves the focus (preact). */
-    &:hover:not([aria-disabled='true']),
-    &:focus {
+    &:is(:hover, :focus):not([aria-disabled='true']) {
       background: var(--b-color-hover);
     }
     /* The tint is the mark; the ring would draw a second one on the same item. In forced
@@ -99,8 +99,7 @@
     &[data-tone='danger'] {
       color: var(--b-color-danger);
 
-      &:hover:not([aria-disabled='true']),
-      &:focus {
+      &:is(:hover, :focus):not([aria-disabled='true']) {
         background: color-mix(in srgb, var(--b-color-danger) 8%, transparent);
       }
     }

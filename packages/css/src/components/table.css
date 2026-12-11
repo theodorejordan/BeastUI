@@ -55,7 +55,7 @@
     border-collapse: separate;
     border-spacing: 0;
     color: var(--b-color-text);
-    /* The UI body size; the header and in-row buttons one step down (12px). */
+    /* The UI body size; the header and in-row buttons one step down (13px). */
     font: var(--b-font-weight-regular) var(--b-font-size-2) / var(--b-font-line-height-2)
       var(--b-font-family-ui);
     font-variant-numeric: tabular-nums;
@@ -148,25 +148,38 @@
     }
     /* Selected: the same tint, kept without the pointer, plus the bold edge. Not a darker tint:
        muted text drops under 4.5:1 past one step in light mode (test/contrast.test.ts). The
-       edge and the ticked box tell selected from hovered. */
+       edge and the ticked box tell selected from hovered. The edge is the tree's chosen mark
+       (--b-line-current): none in playful, where the ticked box says it alone. */
     & tbody tr[data-selected] {
       background: var(--b-color-hover);
 
       & > :first-child {
-        box-shadow: inset var(--b-line-bold) 0 0 var(--b-color-text);
+        box-shadow: inset var(--b-line-current) 0 0 var(--b-color-text);
       }
     }
 
     /* Buttons in a row are the small control (the control height less one --b-size-step: 24px,
        20 in tool), so the row keeps air above and below them and a hover fill doesn't touch
-       the row lines. Smaller text, and the smaller radius (radius grows with
-       size). A detail row is a free panel, not a row: its buttons keep the normal control size,
+       the row lines. Smaller text, and the small control's radius (radius grows with size; a
+       pill in playful). A detail row is a free panel, not a row: its buttons keep the normal control size,
        so they line up with a segmented control or an input beside them. */
     & tbody tr:not([data-detail]) td .b-btn:not([data-variant='link']) {
       --b-btn-size: var(--b-font-size-1);
       height: calc(var(--b-size-control) - var(--b-size-step));
       padding-inline: calc(var(--b-space-2) - var(--b-line-stroke));
-      border-radius: var(--b-radius-1);
+      border-radius: var(--b-radius-control-small);
+      /* Centred in the row: on the text's baseline, a text button sat low and an icon button
+         high, out of line with each other. */
+      vertical-align: middle;
+
+      /* The target is 24px even where the button is drawn smaller (tool): an invisible margin. */
+      position: relative;
+      /* Measured from inside the border (the containing block is the padding box). */
+      &::before {
+        content: '';
+        position: absolute;
+        inset: calc(var(--b-reach-small) - var(--b-line-stroke));
+      }
 
       &[data-icon] {
         width: calc(var(--b-size-control) - var(--b-size-step));
@@ -201,10 +214,10 @@
        border and leaves a notch. */
     & tbody tr[data-selected][data-open] > :first-child {
       box-shadow: none;
-      background: linear-gradient(to right, var(--b-color-text) var(--b-line-bold), transparent 0);
+      background: linear-gradient(to right, var(--b-color-text) var(--b-line-current), transparent 0);
     }
     & tbody tr[data-selected] + tr[data-detail] > td {
-      box-shadow: inset var(--b-line-bold) 0 0 var(--b-color-text);
+      box-shadow: inset var(--b-line-current) 0 0 var(--b-color-text);
     }
     /* With the reveal wrapper, the panel's inset below moves inside it, so the 0 → full height
        carries it too. */
@@ -346,9 +359,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .b-table-open::before {
-      transition: none;
-    }
     .b-table-reveal,
     .b-table-reveal > * {
       animation: none;

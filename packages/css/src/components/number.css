@@ -35,10 +35,9 @@
     --b-number-band: var(--b-space-0-5);
     --b-number-button: calc(var(--b-size-control) - 2 * var(--b-line-stroke) - 2 * var(--b-number-band));
     --b-number-radius: max(var(--b-radius-control) - var(--b-line-stroke) - var(--b-number-band), 0px);
+    /* The glyphs: drawn at the UI stroke, 1px in tool (the block at the end). */
     --b-number-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8h9' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
     --b-number-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8h9M8 3.5v9' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
-    --b-number-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 10l3.5-3.5 3.5 3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    --b-number-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 6l3.5 3.5 3.5-3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     /* Room for "1024 MB" and the two buttons. */
     --b-number-width: calc(var(--b-size-control) * 4 + 2 * var(--b-number-button));
 
@@ -119,6 +118,14 @@
   @media (prefers-reduced-motion: reduce) {
     .b-number__step {
       transition: none;
+    }
+  }
+
+  /* Tool: the thinner stroke of its icons. */
+  @scope ([data-theme='tool']) to ([data-theme]) {
+    .b-number {
+      --b-number-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8h9' fill='none' stroke='black' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      --b-number-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8h9M8 3.5v9' fill='none' stroke='black' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     }
   }
 }

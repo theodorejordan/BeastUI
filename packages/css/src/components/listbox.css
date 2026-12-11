@@ -77,9 +77,10 @@
     white-space: nowrap;
 
     /* The menu's one highlight: the pointer moves the focus (preact). */
-    &:hover:not([aria-disabled='true']),
-    &:focus {
+    &:is(:hover, :focus):not([aria-disabled='true']) {
       background: var(--b-color-hover);
+    }
+    &:focus {
       outline: none;
     }
     @media (forced-colors: active) {

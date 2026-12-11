@@ -105,8 +105,8 @@
     place-items: center;
     width: var(--b-tree-toggle);
     height: var(--b-tree-toggle);
-    /* The ring's shape: the box shows only on focus. */
-    border-radius: var(--b-radius-1);
+    /* The ring's shape: the box shows only on focus. The small control's corners. */
+    border-radius: var(--b-radius-control-small);
     color: var(--b-color-text-muted);
     cursor: pointer;
 
@@ -114,6 +114,13 @@
        tint already says the pointer is on it. */
     &:hover {
       color: var(--b-color-text);
+    }
+
+    /* The target is 24px even where the toggle is drawn smaller (tool): an invisible margin. */
+    &:not([data-group])::before {
+      content: '';
+      position: absolute;
+      inset: var(--b-reach-small);
     }
 
   }
@@ -194,11 +201,5 @@
     padding-inline-start: var(--b-space-2);
     color: var(--b-color-text-muted);
     text-align: end;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .b-tree-toggle .b-icon {
-      transition: none;
-    }
   }
 }

@@ -32,12 +32,16 @@
 
 @layer beast.components {
   .b-select {
-    --b-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    /* The chevron and the tick: drawn at the UI stroke, 1px in tool (the block at the end). */
+    --b-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     --b-select-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 
     position: relative;
     /* The select fills the frame (the whole box opens it); the frame keeps no inset of its own. */
     padding: 0;
+    /* The chosen value takes the interface case, as the multi-select's does. Values that are
+       content (names, codes) keep theirs: .b-keep on the frame (keepCase in Preact). */
+    text-transform: var(--b-case);
     cursor: pointer;
 
     &::after {
@@ -48,7 +52,8 @@
       width: var(--b-size-glyph);
       margin-block: auto;
       height: var(--b-size-glyph);
-      background: currentColor;
+      /* Muted, as every chevron and step glyph: the value is the ink. */
+      background: var(--b-color-text-muted);
       mask: var(--b-select-chevron) center / 100% no-repeat;
       pointer-events: none;
     }
@@ -259,6 +264,13 @@
           opacity: 0;
         }
       }
+    }
+  }
+
+  /* Tool: the thinner stroke of its icons. */
+  @scope ([data-theme='tool']) to ([data-theme]) {
+    .b-select {
+      --b-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     }
   }
 }

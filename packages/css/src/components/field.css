@@ -41,6 +41,7 @@
   .b-field__error {
     margin: var(--b-gap-hint) 0 0;
     font: var(--b-font-weight-regular) var(--b-font-size-1) / var(--b-font-line-height-1) var(--b-font-family-ui);
+    text-transform: var(--b-case);
   }
   .b-field__hint {
     color: var(--b-color-text-muted);
@@ -98,6 +99,8 @@
     & > input::placeholder {
       color: var(--b-color-text-muted);
       opacity: 1;
+      /* A placeholder is the interface's words, not the user's: it takes the case. */
+      text-transform: var(--b-case);
     }
   }
 

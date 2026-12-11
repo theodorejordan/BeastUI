@@ -9,7 +9,8 @@
  * cell, a scrolling panel) and no z-index is needed. @beastui/preact opens it, places it
  * (decision 0005: no anchor positioning before Safari 26) and closes it on Escape.
  *
- * Foundations (docs/genesis.md): 28 high = a 20 px kbd + 4 above and below; radius = the
+ * Foundations (docs/genesis.md): 28 high = a 20 px kbd + 4 above and below (one line: 6 + 16 + 6;
+ * 32 in playful, whose line is 20); radius = the
  * button's (--b-radius-control: core 8, tool 4, playful 20): every small floating thing
  * (tooltip, menu, popover) has the button's curve, so they read as one family.
  * The ground is inverted (ink, with on-ink text): the only ink surface in BeastUI, so it never
@@ -29,14 +30,18 @@
     max-inline-size: min(var(--b-width-menu), 100vw - 2 * var(--b-space-2));
     padding: var(--b-space-1-5) var(--b-space-2);
     overflow: visible;
-    /* Transparent, but there: in forced colours (Windows contrast themes) it draws the edge. */
-    border: var(--b-line-hair) solid transparent;
+    border: 0;
+    /* Transparent, but there: in forced colours (Windows contrast themes) it draws the edge. An
+       outline inside the box, not a border, so it adds nothing to the 28px (32 in playful). */
+    outline: var(--b-line-hair) solid transparent;
+    outline-offset: calc(-1 * var(--b-line-hair));
     border-radius: var(--b-radius-control);
     background: var(--b-color-text);
     color: var(--b-color-on-ink);
     font-family: var(--b-font-family-ui);
     font-size: var(--b-font-size-1);
     line-height: var(--b-font-line-height-1);
+    text-transform: var(--b-case);
     /* It is drawn right after its trigger, so it inherits the trigger's white-space: a table cell
        sets nowrap, and the text then ran out of the box. */
     white-space: normal;

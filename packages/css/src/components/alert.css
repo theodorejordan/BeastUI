@@ -58,6 +58,8 @@
     color: var(--b-color-text);
     font-size: var(--b-font-size-2);
     line-height: var(--b-font-line-height-2);
+    /* The interface case, title and text alike; a file name in the text carries .b-keep. */
+    text-transform: var(--b-case);
 
     &[data-tone='danger'] {
       --b-alert-tint: var(--b-color-danger);

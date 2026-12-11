@@ -29,6 +29,9 @@ export type SelectProps<T extends string> = NativeProps & {
   onChange: (value: T) => void;
   /** Shown in the box while nothing is chosen ("Choose a format"). Never in the open list. */
   placeholder?: string;
+  /** The options as written: the interface case (lowercase in the tool theme) leaves them
+   *  alone. For values that are content (names, codes), not interface words. */
+  keepCase?: boolean;
   /** Extra classes, on the frame (`b-select`). */
   class?: string;
   className?: string;
@@ -41,6 +44,7 @@ export function Select<T extends string>({
   value,
   onChange,
   placeholder,
+  keepCase,
   id,
   'aria-describedby': describedBy,
   'aria-invalid': invalid,
@@ -51,7 +55,7 @@ export function Select<T extends string>({
   const field = useContext(FieldContext);
   const ownId = useId();
   return (
-    <span class={join('b-select', extraClass, className)}>
+    <span class={join('b-select', keepCase && 'b-keep', extraClass, className)}>
       <select
         {...rest}
         id={id ?? field?.id ?? ownId}

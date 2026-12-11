@@ -74,6 +74,7 @@
     border-radius: var(--b-radius-3);
     background: var(--b-color-surface-raised);
     color: var(--b-color-text);
+    text-transform: var(--b-case);
 
     /* It takes the focus only when the focus was in the region that went inert: no ring for
        that, it is a landing place, not a control. */

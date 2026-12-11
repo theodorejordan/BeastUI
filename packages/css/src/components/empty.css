@@ -34,6 +34,7 @@
     padding: var(--b-space-12) var(--b-space-6);
     text-align: center;
     color: var(--b-color-text);
+    text-transform: var(--b-case);
 
     &[data-frame='dashed'] {
       border: var(--b-line-hair) dashed var(--b-color-border-strong);
@@ -73,8 +74,9 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--b-space-2);
-    margin-block-start: var(--b-space-6);
+    gap: var(--b-gap-inline);
+    /* The dropzone's: the same block (media, title, text, actions), the same rhythm. */
+    margin-block-start: var(--b-space-4);
   }
 
   .b-empty[data-tone='danger'] :is(.b-empty__media, .b-empty__title) {
