@@ -1,5 +1,31 @@
 # @beastui/css
 
+## 0.1.7
+
+### Patch Changes
+
+- 3b69626: A cohesion pass across components.
+  
+  - Tool theme: every interface text takes the lowercase voice, the menu items, titles (alert, empty state, dropzone, modal, veil), descriptions, field hints and errors, tooltips and placeholders included. `.b-keep` keeps text as written, and now also resets `--b-case` for what it holds.
+  - Segmented control: the button's text size (14px, 13px when small).
+  - Small controls (a button in a table row, a small segmented control, the tree's toggle) take the new `--b-radius-control-small`: 4px, 2px in tool, a pill (16px) in playful. In tool, where they are drawn 20px high, their target reaches 24px (WCAG 2.5.8) through an invisible margin (`--b-reach-small`). Buttons in a table row are centred in it.
+  - Chevrons, the select's chevron and the number input's − and + are drawn at the UI stroke (1.5px, 1px in tool), like the icons. The select's chevron is muted, like the others.
+  - Table: a selected row's edge is `--b-line-current`, as in the tree (no edge in playful).
+  - Tooltip: 28px high (32 in playful), as specified; it was 30.
+  - Playful: `font.line-height.3` is 28px (was 26), on the 4px grid.
+  - Menu and listbox: a disabled item that takes the focus is not tinted.
+  - Empty state: its actions sit 16px under the text, as the dropzone's.
+  - The chevron no longer turns under reduced motion (the tree's rule pointed at an icon that is gone).
+- df71672: Fixes from a review of the docs site.
+  
+  - Tool theme: a choice keeps its case. The options of a select and a multi-select, the chosen value in their box, and the labels of checkboxes, radios and switches are the user's data, so the lowercase voice leaves them alone. The interface words around them (labels, hints, placeholders, buttons, menus, group names) stay lowercase. `keepCase`, never released, is gone.
+  - A group's name in a menu, a select or a multi-select is regular weight, not light: it read as a disabled option.
+  - Menu and list rows take an inline padding of at least their own radius, so in playful their content no longer sits under the curve.
+  - A disabled field fades its label, as a disabled radio group fades its legend. The hint and a slider's value stay readable.
+  - A number input shows the not-allowed cursor when it is disabled and on a step button at a bound.
+  - Slider: a grab cursor, grabbing while it moves; under a label row it sits the field's gap below the label, its whole height still the target.
+- 0a99118: One shared disclosure chevron (`.b-chevron`): the tree and the table's open button draw the same shape, size, stroke, colour and turn. The tree's toggle now holds `<span class="b-chevron">` instead of an inline `<svg>`.
+
 ## 0.1.6
 
 ### Patch Changes
