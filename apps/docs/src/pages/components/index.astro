@@ -1,0 +1,37 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import { families } from '../../data/components';
+import { previews } from '../../data/previews';
+
+// Every component, by family: a card with a still of it (real @beastui/css markup, as the home's
+// mosaic) and its one line. The still is a demo stage, so it takes the demo theme picked in the bar.
+const count = families.reduce((n, f) => n + f.links.length, 0);
+---
+
+<Docs title="Components" description="Every BeastUI component, by family." wide>
+  <h1>Components</h1>
+  <p class="docs-lead">{count} components in {families.length} families. Pick a demo theme in the bar: the stills follow it.</p>
+  {
+    families
+      .filter((f) => f.links.length > 0)
+      .map((f) => (
+        <>
+          <h2 id={f.title.toLowerCase().replace(/\s+/g, '-')}>{f.title}</h2>
+          <ul class="docs-cards docs-cards--components" data-test-components-family={f.title}>
+            {f.links.map((l) => {
+              const still = previews[l.url.split('/').filter(Boolean).pop()!];
+              return (
+                <li class="docs-card" data-test-components-card>
+                  {still && <div class="docs-card__stage" data-demo-stage data-test-components-stage inert set:html={still} />}
+                  <h3>
+                    <a href={l.url}>{l.title}</a>
+                  </h3>
+                  <p>{l.description}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      ))
+  }
+</Docs>

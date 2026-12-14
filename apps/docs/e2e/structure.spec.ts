@@ -15,7 +15,7 @@ const CHAPTERS = [
 ];
 const REQUIRED = ['When to use it', 'Accessibility', 'In HTML'];
 
-for (const path of PAGES.filter((p) => p.startsWith('/components/'))) {
+for (const path of PAGES.filter((p) => p.startsWith('/components/') && p !== '/components/')) {
   test(`${path} follows the page structure`, async ({ page }) => {
     await page.goto(path);
     const main = page.locator('main');

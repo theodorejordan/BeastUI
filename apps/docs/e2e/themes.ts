@@ -5,6 +5,7 @@ export const MODES = ['light', 'dark'] as const;
 export const PAGES = [
   '/',
   '/about/',
+  '/components/',
   '/start/installation/',
   '/start/theming/',
   '/start/tokens/',

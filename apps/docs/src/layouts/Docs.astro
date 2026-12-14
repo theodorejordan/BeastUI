@@ -18,6 +18,7 @@ import ModeSwitcher from '../components/ModeSwitcher';
 import ThemeSelect from '../components/ThemeSelect';
 import DocsMenu from '../components/DocsMenu.astro';
 import Footer from '../components/Footer.astro';
+import { families } from '../data/components';
 import css from '../../../../packages/css/package.json';
 
 interface Props {
@@ -29,6 +30,9 @@ interface Props {
   /** A page outside the docs' sections (home, about): no menu, no "On this page". "wide" gives
    * the home its 1080px band, "text" keeps the 720px column, centred. */
   bare?: 'wide' | 'text';
+  /** Keeps the menu, and gives the column the room of "On this page", for a page with no toc (the
+   * components index). */
+  wide?: boolean;
 }
 const title = Astro.props.frontmatter?.title ?? Astro.props.title ?? 'BeastUI';
 const description = Astro.props.frontmatter?.description ?? Astro.props.description;
@@ -36,21 +40,6 @@ const description = Astro.props.frontmatter?.description ?? Astro.props.descript
 const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 // "On this page": the chapters (h2) and their sections (h3).
 const toc = (Astro.props.headings ?? []).filter((h) => h.depth === 2 || h.depth === 3);
-// The menu: every component page, grouped by family (the `group` of its frontmatter), A–Z in
-// each, read from the pages themselves so a new page joins its family.
-const pages = Object.values(
-  import.meta.glob<{ frontmatter: { title: string; group: string }; url: string }>('../pages/components/*.mdx', {
-    eager: true,
-  }),
-);
-const FAMILIES = ['Forms', 'Actions', 'Overlays', 'Feedback', 'Data display'];
-const families = FAMILIES.map((title) => ({
-  title,
-  links: pages
-    .filter((p) => p.frontmatter.group === title)
-    .map((p) => ({ title: p.frontmatter.title, url: `${p.url}/` }))
-    .sort((a, b) => a.title.localeCompare(b.title)),
-}));
 const here = Astro.url.pathname.replace(/\/?$/, '/');
 const menu = [
   {
@@ -62,13 +51,12 @@ const menu = [
       { title: 'Accessibility', url: `${home}start/accessibility/` },
     ],
   },
-  { title: 'Components', links: [], families },
+  { title: 'Components', links: [{ title: 'Overview', url: `${home}components/` }], families },
 ];
-// The sections, as tabs in the bar. Components opens on the first page of the menu until the
-// components index exists.
+// The sections, as tabs in the bar.
 const tabs = [
   { title: 'Docs', url: `${home}start/installation/`, on: here.startsWith(`${home}start/`) },
-  { title: 'Components', url: families[0]!.links[0]!.url, on: here.startsWith(`${home}components/`) },
+  { title: 'Components', url: `${home}components/`, on: here.startsWith(`${home}components/`) },
 ];
 const REPO = 'https://github.com/theodorejordan/BeastUI';
 // The left column holds the current section only (the drawer keeps both: on small screens the
@@ -129,7 +117,7 @@ const side = menu.filter((g) => (tabs[1]!.on ? g.title === 'Components' : g.titl
         </a>
       </div>
     </header>
-    <div class="docs-page" data-bare={Astro.props.bare}>
+    <div class="docs-page" data-bare={Astro.props.bare} data-wide={Astro.props.wide ? '' : undefined}>
       {!Astro.props.bare && (
       <nav class="docs-nav" aria-label="Docs">
         <DocsMenu groups={side} here={here} />

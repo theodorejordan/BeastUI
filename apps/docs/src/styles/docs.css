@@ -238,6 +238,10 @@
   .docs-page[data-bare] .docs-main {
     grid-column: 1;
   }
+  /* The components index: the menu stays, the column runs under the empty "On this page" side. */
+  .docs-page[data-wide] .docs-main {
+    grid-column: 2 / -1;
+  }
   .docs-main {
     min-width: 0;
     padding-block: var(--b-space-12);
@@ -667,6 +671,50 @@
       margin-block-start: auto;
       padding-block-start: var(--b-gap-field);
       color: var(--b-color-text-muted);
+    }
+  }
+
+  /* The components index: a card with a still of its component on top. The still is a demo
+     stage (data-demo-stage), so it takes the demo theme. Its height is fixed so a row of cards
+     lines up. */
+  .docs-cards--components {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+  .docs-card__stage {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--b-gap-inline);
+    min-block-size: calc(var(--b-space-12) * 3);
+    box-sizing: border-box;
+    padding: var(--b-space-4);
+    overflow: hidden;
+    border-radius: var(--b-radius-2);
+    background: var(--b-color-surface-raised);
+    color: var(--b-color-text);
+    & :is(.b-field, .b-alert, .b-progress, .b-table, .b-tabs, .b-notification, .b-dropzone, .b-empty) {
+      inline-size: 100%;
+    }
+    /* Floating parts (menu, popover, tooltip, modal, drawer) drawn flat, as a still: no
+       placement, no open state. */
+    & [data-still] {
+      position: static;
+      inset: auto;
+      display: block;
+      opacity: 1;
+      /* !important: the library's drawer sets its slide-out translate in its own layer. */
+      translate: none !important;
+      transform: none;
+      animation: none;
+      margin: 0;
+      max-inline-size: 100%;
+      max-block-size: none;
+    }
+    & :is(.b-modal, .b-drawer)[data-still] {
+      display: flex;
+      inline-size: 100%;
+      block-size: auto;
     }
   }
 
