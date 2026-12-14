@@ -917,14 +917,27 @@
 /* ---------- Between pages ---------- */
 /* Outside @layer docs: an at-rule of the document, not a style a layer orders. */
 /* A same-site navigation is a view transition (MDN, cross-document view transitions; Chrome
-   126+, Safari 18.2+, elsewhere the page just loads). Its type, nav, keeps the effect to the tab
-   mark: the page itself swaps at once, and the theme crossfade (ThemeSwitcher.tsx, untyped)
-   keeps its fade. */
+   126+, Safari 18.2+, elsewhere the page just loads). Its type, nav, keeps these effects to
+   navigation: the theme crossfade (ThemeSwitcher.tsx) is untyped and keeps its own fade.
+   - The page as a whole swaps at once: the bar, the footer and the background stay where they are.
+   - The content (docs-main) leaves with a short fade and the next page's rises 8px as it fades in.
+   - The menus (docs-nav, docs-toc) are named too, so they don't fade with the page: between two
+     pages of a section the menu stays still, and a menu that only the new page has (home to docs)
+     fades in by itself, the browser's default for a new-only element. */
 @view-transition {
   navigation: auto;
   types: nav;
 }
 html:active-view-transition-type(nav) {
+  & .docs-main {
+    view-transition-name: docs-main;
+  }
+  & .docs-nav {
+    view-transition-name: docs-nav;
+  }
+  & .docs-toc {
+    view-transition-name: docs-toc;
+  }
   &::view-transition-old(root),
   &::view-transition-new(root) {
     animation: none;
@@ -932,6 +945,37 @@ html:active-view-transition-type(nav) {
   &::view-transition-group(docs-tabs-mark) {
     animation-duration: var(--b-duration-3);
     animation-timing-function: var(--b-easing-move);
+  }
+  /* The content keeps its place: the pages differ in height and width, and a group that animates
+     from one box to the other would stretch the snapshots. */
+  &::view-transition-group(docs-main) {
+    animation: none;
+  }
+  &::view-transition-old(docs-main),
+  &::view-transition-new(docs-main) {
+    mix-blend-mode: normal;
+  }
+  &::view-transition-old(docs-main) {
+    animation: docs-page-out var(--b-duration-2) var(--b-easing-move) both;
+  }
+  &::view-transition-new(docs-main) {
+    animation: docs-page-in var(--b-duration-3) var(--b-easing-enter) var(--b-duration-1) both;
+  }
+  &::view-transition-group(docs-nav),
+  &::view-transition-group(docs-toc) {
+    animation-duration: var(--b-duration-3);
+    animation-timing-function: var(--b-easing-move);
+  }
+}
+@keyframes docs-page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes docs-page-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
