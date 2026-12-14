@@ -6,7 +6,7 @@
  * first paint, so the page never flashes the default theme. The controls are rendered in the
  * browser only, so they open on the saved choice too.
  */
-import { SegmentedControl } from '@beastui/preact';
+import { SegmentedControl, Select } from '@beastui/preact';
 import type { JSX } from 'preact';
 import { useState } from 'preact/hooks';
 
@@ -41,6 +41,9 @@ function apply(theme: Theme, mode: Mode): void {
   }
   if (mode === 'system') delete root.dataset.mode;
   else root.dataset.mode = mode;
+}
+
+function store(theme: Theme, mode: Mode): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ theme, mode }));
   } catch {
@@ -60,9 +63,15 @@ function useChoice(): [Theme, Mode, (next: { theme?: Theme; mode?: Mode }) => vo
   });
 
   const pick = (next: { theme?: Theme; mode?: Mode }): void => {
-    const t = next.theme ?? choice.theme;
-    const m = next.mode ?? choice.mode;
+    // The mode and the theme are two islands, each with its own state: the value this control
+    // doesn't set is read from storage, where the other one last wrote it, not from this state.
+    const stored = saved();
+    const t = next.theme ?? (stored.theme && themes.includes(stored.theme) ? stored.theme : choice.theme);
+    const m = next.mode ?? (stored.mode && modes.includes(stored.mode) ? stored.mode : choice.mode);
     setChoice({ theme: t, mode: m });
+    // Stored now, not in the transition's callback, which runs later: the other control may
+    // read it before then.
+    store(t, m);
     // A crossfade instead of a jump: the demos' sizes change with the theme. The
     // browser shoots the old page, applies the new theme, and fades one into the other (MDN,
     // View Transition API). No fade without the API, or when the visitor asks for less motion.
@@ -83,12 +92,14 @@ export function ModeSwitcher(): JSX.Element {
   );
 }
 
-/** Above the hero demo of a component page: the theme only changes the demos. */
-export function ThemePicker(): JSX.Element {
+/** In the bar, on every page: the theme of the demos. The frame stays in core, so the label
+ * says what it changes. A native select: three choices, and room left in the bar. */
+export function ThemeSelect(): JSX.Element {
   const [theme, , pick] = useChoice();
   return (
-    <div class="docs-switch docs-switch--theme">
-      <SegmentedControl label="Theme" options={themeOptions} value={theme} onChange={(t) => pick({ theme: t })} />
+    <div class="docs-theme" data-test-docs-bar-theme>
+      <label for="docs-theme">Demo theme</label>
+      <Select id="docs-theme" options={themeOptions} value={theme} onChange={(t) => pick({ theme: t })} />
     </div>
   );
 }

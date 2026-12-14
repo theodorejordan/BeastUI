@@ -20,6 +20,10 @@
     --docs-bar-h: var(--b-size-bar);
   }
 
+  /* Three parts: the mark and the sections, the search in the middle, the settings at the end.
+     One line from 1200px, the search centred on the screen (three columns, the outer two equal).
+     Below, the parts follow each other: the sections go to the drawer under 1024px, the search
+     under 768px, and the settings take a second line when the screen is too narrow. */
   .docs-bar {
     position: sticky;
     top: 0;
@@ -33,24 +37,145 @@
     background: var(--b-color-surface);
     border-bottom: var(--b-line-hair) solid var(--b-color-border-subtle);
   }
-  .docs-mark {
+  :is(.docs-bar__start, .docs-bar__end) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--b-gap-inline) var(--b-gap-group);
+  }
+  .docs-bar__start {
     margin-inline-end: auto;
+  }
+  .docs-mark {
     color: inherit;
     /* The mark never changes with the theme: core's display face, at fixed values. */
     font: 300 24px / 32px 'Outfit', system-ui, sans-serif;
     text-decoration: none;
+  }
+  /* The version leans on the mark, smaller and quiet: it links to the changelog. */
+  .docs-version {
+    margin-inline-start: calc(-1 * var(--b-space-2));
+    color: var(--b-color-text-muted);
+    font-size: var(--b-font-size-1);
+    text-decoration: none;
+    &:hover {
+      color: var(--b-color-text);
+    }
+  }
+  /* The sections, drawn as BeastUI's tabs: medium weight, muted, ink when hovered or current,
+     and the bold mark in the signal colour on the bar's bottom line. They are links to pages, not
+     ARIA tabs, so aria-current marks the one open. Each link spans the bar's height so its mark
+     lands on that line. */
+  .docs-tabs {
+    display: none;
+    align-self: stretch;
+    gap: var(--b-space-6);
+    margin-block: calc(-1 * var(--b-space-3));
+    margin-inline-start: var(--b-space-4);
+    & a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      color: var(--b-color-text-muted);
+      font-weight: var(--b-font-weight-medium);
+      text-decoration: none;
+      transition: color var(--b-duration-1) var(--b-easing-move);
+      &:hover,
+      &[aria-current='page'] {
+        color: var(--b-color-text);
+      }
+    }
+  }
+  /* On the bar's hairline. A border, not a fill, so forced colours keep it. Named for the view
+     transition at the end of this file, which slides it from one section's tab to the other's. */
+  .docs-tabs__mark {
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(-1 * var(--b-line-hair));
+    border-top: var(--b-line-bold) solid var(--b-color-signal);
+    view-transition-name: docs-tabs-mark;
+  }
+
+  /* The search's place, held until it works: a quiet box, the width of a field. */
+  /* The large size (control + one step, as the tabs list), the bar's main entry. The negative
+     margin gives the step back, so the bar keeps its one-control height (--docs-bar-h). */
+  .docs-search {
+    display: none;
+    inline-size: 360px;
+    block-size: calc(var(--b-size-control) + var(--b-size-step));
+    margin-block: calc(-1 * var(--b-size-step) / 2);
+    justify-content: start;
+  }
+  .docs-theme {
+    display: flex;
+    align-items: center;
+    gap: var(--b-gap-inline);
+    color: var(--b-color-text-muted);    white-space: nowrap;
+  }
+  /* The label shows where the bar has room for it; it always names the select. */
+  @media (max-width: 1439px) {
+    .docs-theme label {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   }
   .docs-switch {
     display: flex;
     flex-wrap: wrap;
     gap: var(--b-gap-group);
   }
-  /* On the title's line, right-aligned: the theme applies to every demo of the page. The
-     control is drawn in the browser, so its height is reserved and the title doesn't jump. */
-  .docs-switch--theme {
-    float: inline-end;
-    min-block-size: var(--b-size-control);
-    margin-block-start: var(--b-space-4);
+  @media (min-width: 768px) {
+    .docs-search {
+      display: inline-flex;
+    }
+  }
+  @media (min-width: 1024px) {
+    .docs-tabs {
+      display: flex;
+    }
+  }
+  @media (min-width: 1200px) {
+    .docs-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+    }
+    .docs-bar__start {
+      margin-inline-end: 0;
+    }
+    .docs-bar__end {
+      justify-content: end;
+    }
+  }
+
+  /* ---------- Footer ---------- */
+  .docs-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--b-gap-inline) var(--b-gap-section);
+    padding: var(--b-space-6);
+    border-top: var(--b-line-hair) solid var(--b-color-border-subtle);
+    color: var(--b-color-text-muted);
+    & p {
+      margin: 0;
+    }
+    & ul {
+      display: flex;
+      gap: var(--b-gap-group);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    & a {
+      color: inherit;
+      &:hover {
+        color: var(--b-color-text);
+      }
+    }
   }
 
   /* ---------- Page ---------- */
@@ -463,4 +588,30 @@
 ::view-transition-new(root) {
   animation-duration: var(--b-duration-3);
   animation-timing-function: var(--b-easing-move);
+}
+
+/* ---------- Between pages ---------- */
+/* Outside @layer docs: an at-rule of the document, not a style a layer orders. */
+/* A same-site navigation is a view transition (MDN, cross-document view transitions; Chrome
+   126+, Safari 18.2+, elsewhere the page just loads). Its type, nav, keeps the effect to the tab
+   mark: the page itself swaps at once, and the theme crossfade (ThemeSwitcher.tsx, untyped)
+   keeps its fade. */
+@view-transition {
+  navigation: auto;
+  types: nav;
+}
+html:active-view-transition-type(nav) {
+  &::view-transition-old(root),
+  &::view-transition-new(root) {
+    animation: none;
+  }
+  &::view-transition-group(docs-tabs-mark) {
+    animation-duration: var(--b-duration-3);
+    animation-timing-function: var(--b-easing-move);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
 }

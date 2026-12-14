@@ -31,38 +31,40 @@ test('pending: Enter starts the save, further presses are refused, focus stays',
   await expect(save).not.toHaveAttribute('aria-disabled');
 });
 
-test('the theme switcher works from the keyboard and is remembered', async ({ page }) => {
+test('the demo theme select works from the keyboard and is remembered', async ({ page }) => {
   await open(page, '/components/button/', 'core', 'light');
-  const theme = page.getByRole('radiogroup', { name: 'Theme' });
-  await hydrated(page, '.docs-switch--theme');
-  await theme.getByRole('radio', { name: 'Core' }).focus();
-  await page.keyboard.press('ArrowRight');
+  await hydrated(page, '[data-test-docs-bar-theme]');
+  const theme = page.getByRole('combobox', { name: 'Demo theme' });
+  await theme.focus();
+  await theme.selectOption('tool');
   await expect(page.locator('.docs-demo__stage').first()).toHaveAttribute('data-theme', 'tool');
-  await expect(theme.getByRole('radio', { name: 'tool', exact: true })).toBeChecked();
   await page.reload();
   await expect(page.locator('.docs-demo__stage').first()).toHaveAttribute('data-theme', 'tool');
-  // After the reload the switcher starts on the saved choice: no slide from the default.
-  await hydrated(page, '.docs-switch--theme');
-  await expect(theme.getByRole('radio', { name: 'tool', exact: true })).toBeChecked();
-  const thumb = await theme.evaluate((group) => getComputedStyle(group.querySelector('.b-seg__thumb')!).transform);
-  const tool = await theme.getByText('tool', { exact: true }).evaluate((span) => (span.parentElement as HTMLElement).offsetLeft);
-  expect(thumb).toBe(`matrix(1, 0, 0, 1, ${tool}, 0)`);
+  // After the reload the select starts on the saved choice.
+  await hydrated(page, '[data-test-docs-bar-theme]');
+  await expect(theme).toHaveValue('tool');
 });
 
-test('the mode switch is on every page, the theme switch only on component pages', async ({ page }) => {
-  await open(page, '/', 'core', 'light');
-  await hydrated(page, '.docs-switch');
-  await expect(page.getByRole('radiogroup', { name: 'Mode' })).toBeVisible();
-  await expect(page.getByRole('radiogroup', { name: 'Theme' })).toHaveCount(0);
-  await open(page, '/start/installation/', 'core', 'light');
-  await expect(page.getByRole('radiogroup', { name: 'Theme' })).toHaveCount(0);
-  await expect(page.getByRole('radiogroup', { name: 'Mode' })).toBeVisible();
+test('the mode switch and the demo theme select are in the bar on every page', async ({ page }) => {
+  for (const path of ['/', '/start/installation/', '/components/button/']) {
+    await open(page, path, 'core', 'light');
+    await hydrated(page, '[data-test-docs-bar-theme]');
+    await expect(page.getByRole('radiogroup', { name: 'Mode' })).toBeVisible();
+    await expect(page.getByRole('combobox', { name: 'Demo theme' })).toBeVisible();
+  }
 });
 
 test('the saved theme is already selected when another component page opens', async ({ page }) => {
   await open(page, '/components/button/', 'tool', 'light');
-  await hydrated(page, '.docs-switch--theme');
   await page.goto('/components/switch/');
-  await hydrated(page, '.docs-switch--theme');
-  await expect(page.getByRole('radiogroup', { name: 'Theme' }).getByRole('radio', { name: 'tool', exact: true })).toBeChecked();
+  await hydrated(page, '[data-test-docs-bar-theme]');
+  await expect(page.getByRole('combobox', { name: 'Demo theme' })).toHaveValue('tool');
+});
+
+test('changing the demo theme keeps the mode picked in the bar', async ({ page }) => {
+  await open(page, '/components/button/', 'core', 'light');
+  await hydrated(page, '[data-test-docs-bar-theme]');
+  await page.getByRole('radiogroup', { name: 'Mode' }).getByRole('radio', { name: 'Dark' }).check();
+  await page.getByRole('combobox', { name: 'Demo theme' }).selectOption('tool');
+  await expect(page.locator('html')).toHaveAttribute('data-mode', 'dark');
 });

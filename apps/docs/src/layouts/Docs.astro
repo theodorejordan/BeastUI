@@ -8,8 +8,17 @@ import '@fontsource/inter-tight/latin-400.css';
 import '@fontsource/inter-tight/latin-500.css';
 import '@fontsource/outfit/latin-300.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
+// The faces of the first paint, preloaded: ready before the page draws, so text doesn't flash in a
+// fallback face and swap (font-display: swap) on every page, which the move between pages shows.
+// Same files as the @font-face rules above, so the browser fetches each once.
+import interRegular from '@fontsource/inter-tight/files/inter-tight-latin-400-normal.woff2?url';
+import interMedium from '@fontsource/inter-tight/files/inter-tight-latin-500-normal.woff2?url';
+import outfitLight from '@fontsource/outfit/files/outfit-latin-300-normal.woff2?url';
 import ModeSwitcher from '../components/ModeSwitcher';
+import ThemeSelect from '../components/ThemeSelect';
 import DocsMenu from '../components/DocsMenu.astro';
+import Footer from '../components/Footer.astro';
+import css from '../../../../packages/css/package.json';
 
 interface Props {
   title?: string;
@@ -53,6 +62,16 @@ const menu = [
   },
   { title: 'Components', links: [], families },
 ];
+// The sections, as tabs in the bar. Components opens on the first page of the menu until the
+// components index exists.
+const tabs = [
+  { title: 'Docs', url: `${home}start/installation/`, on: here.startsWith(`${home}start/`) },
+  { title: 'Components', url: families[0]!.links[0]!.url, on: here.startsWith(`${home}components/`) },
+];
+const REPO = 'https://github.com/theodorejordan/BeastUI';
+// The left column holds the current section only (the drawer keeps both: on small screens the
+// tabs are hidden, and it is the way to the other section).
+const side = menu.filter((g) => (tabs[1]!.on ? g.title === 'Components' : g.title === 'Start'));
 ---
 
 <!doctype html>
@@ -60,6 +79,9 @@ const menu = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {[interRegular, interMedium, outfitLight].map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
     <title>{title === 'BeastUI' ? title : `${title} · BeastUI`}</title>
     {description && <meta name="description" content={description} />}
     <script is:inline>
@@ -73,15 +95,40 @@ const menu = [
   </head>
   <body>
     <header class="docs-bar">
-      <button class="b-btn docs-menu-open" data-variant="quiet" data-icon type="button" aria-label="Menu" aria-haspopup="dialog">
-        <svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      <div class="docs-bar__start">
+        <button class="b-btn docs-menu-open" data-variant="quiet" data-icon type="button" aria-label="Menu" aria-haspopup="dialog">
+          <svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+        <a class="docs-mark" href={home}>beastui</a>
+        <a class="docs-version" href={`${REPO}/blob/main/packages/css/CHANGELOG.md`} aria-label={`v${css.version} changelog`}>
+          v{css.version}
+        </a>
+        <nav class="docs-tabs" aria-label="Sections">
+          {tabs.map((t) => (
+            <a href={t.url} aria-current={t.on ? 'page' : undefined}>
+              {t.title}
+              {t.on && <span class="docs-tabs__mark" aria-hidden="true" />}
+            </a>
+          ))}
+        </nav>
+      </div>
+      <button class="b-btn docs-search" data-variant="secondary" type="button" disabled>
+        <svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="M20 20l-4.5-4.5"></path></svg>
+        <span>Search, soon</span>
       </button>
-      <a class="docs-mark" href={home}>beastui</a>
-      <ModeSwitcher client:only="preact" />
+      <div class="docs-bar__end">
+        <ThemeSelect client:only="preact" />
+        <ModeSwitcher client:only="preact" />
+        <a class="b-btn" data-variant="quiet" data-icon href={REPO} aria-label="BeastUI on GitHub">
+          <svg class="b-icon docs-github" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+          </svg>
+        </a>
+      </div>
     </header>
     <div class="docs-page">
       <nav class="docs-nav" aria-label="Docs">
-        <DocsMenu groups={menu} here={here} />
+        <DocsMenu groups={side} here={here} />
       </nav>
       <script is:inline>
         // The menu opens on the current page: its link in the middle of the column.
@@ -116,6 +163,7 @@ const menu = [
         )
       }
     </div>
+    <Footer repo={REPO} />
     <script is:inline>
       // The remembered theme, on every demo before the first paint: the frame stays in core
       // (ThemeSwitcher.tsx, same key and selector). Inline, so it runs as the parser gets here.

@@ -1,0 +1,16 @@
+---
+/** Under every page: where the project lives. About and contact join it with the home rework. */
+interface Props {
+  repo: string;
+}
+const { repo } = Astro.props;
+---
+
+<footer class="docs-footer">
+  <p>BeastUI, MIT licence.</p>
+  <ul>
+    <li><a href={repo}>GitHub</a></li>
+    <li><a href="https://www.npmjs.com/package/@beastui/css">npm</a></li>
+    <li><a href={`${repo}/blob/main/packages/css/CHANGELOG.md`}>Changelog</a></li>
+  </ul>
+</footer>
