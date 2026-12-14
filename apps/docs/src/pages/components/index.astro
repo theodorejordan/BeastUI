@@ -23,10 +23,12 @@ const count = families.reduce((n, f) => n + f.links.length, 0);
               return (
                 <li class="docs-card" data-test-components-card>
                   {still && <div class="docs-card__stage" data-demo-stage data-test-components-stage inert set:html={still} />}
-                  <h3>
-                    <a href={l.url}>{l.title}</a>
-                  </h3>
-                  <p>{l.description}</p>
+                  <div class="docs-card__text">
+                    <h3>
+                      <a href={l.url}>{l.title}</a>
+                    </h3>
+                    <p>{l.description}</p>
+                  </div>
                 </li>
               );
             })}

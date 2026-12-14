@@ -290,6 +290,7 @@
     position: sticky;
     top: var(--docs-bar-h);
     align-self: start;
+    box-sizing: border-box;
     width: var(--docs-toc-w);
     max-height: calc(100vh - var(--docs-bar-h));
     overflow-y: auto;
@@ -298,9 +299,20 @@
     line-height: var(--b-font-line-height-2);
     /* Hidden, each menu waits a step off towards its own edge, see-through. */
     opacity: 0;
+    /* The hairline between the docs menu and the column, drawn as a background: it stays put while the
+       menu scrolls, and stops short of the top and the bottom. */
+    --docs-rule: linear-gradient(var(--b-color-border-subtle), var(--b-color-border-subtle));
+    background-repeat: no-repeat;
+    background-size: var(--b-line-hair) calc(100% - 2 * var(--b-space-6));
   }
+  /* Half the 48px gap to the column is the menu's own padding, so the rule sits in the middle.
+     Only the left menu has one: on the right it was too much. */
   .docs-nav {
     translate: calc(-1 * var(--b-space-4)) 0;
+    width: calc(var(--docs-toc-w) + var(--b-space-6));
+    padding-inline-end: var(--b-space-6);
+    background-image: var(--docs-rule);
+    background-position: right center;
   }
   .docs-toc {
     translate: var(--b-space-4) 0;
@@ -323,7 +335,7 @@
     }
   }
   .docs-nav__group + .docs-nav__group {
-    margin-block-start: var(--b-space-6);
+    margin-block-start: var(--b-space-3);
   }
   :is(.docs-nav__title, .docs-toc__title) {
     margin: 0 0 var(--b-gap-field);
@@ -334,20 +346,22 @@
     font-size: var(--b-font-size-3);
   }
   .docs-nav__family {
-    margin-block-start: var(--b-space-4);
+    margin-block-start: var(--b-space-2);
   }
   .docs-nav__subtitle {
     margin: 0 0 var(--b-gap-field);
     color: var(--b-color-text-muted);
+    font-size: var(--b-font-size-3);
   }
-  :is(.docs-nav, .docs-nav__list, .docs-toc) ul {
+  /* On this page: a rail and a bold edge on the section being read, a position in the page. */
+  .docs-toc ul {
     margin: 0;
     padding: 0;
     list-style: none;
     /* The rail the marked link's bar sits on, exactly: same width, so the mark covers it. */
     border-inline-start: var(--b-line-bold) solid var(--b-color-border-subtle);
   }
-  :is(.docs-nav, .docs-nav__list, .docs-toc) a {
+  .docs-toc a {
     display: block;
     margin-inline-start: calc(-1 * var(--b-line-bold));
     padding: var(--b-space-1) 0 var(--b-space-1) var(--b-space-3);
@@ -358,12 +372,56 @@
     &:hover {
       color: var(--b-color-text);
     }
-    /* The page or section being read: full ink and the bold edge, the selected-row mark. */
+    /* The section being read: full ink and the bold edge, the selected-row mark. */
     &[aria-current] {
       border-inline-start-color: var(--b-color-text);
       color: var(--b-color-text);
       font-weight: var(--b-font-weight-medium);
     }
+  }
+  /* The docs menu: rows, as a listbox option is (control height, control radius, the same hover
+     fill). The page open is a filled row, so it shows at a glance, as a selected tab does. */
+  :is(.docs-nav, .docs-nav__list) ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--b-gap-row);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  :is(.docs-nav, .docs-nav__list) a {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--b-size-control);
+    padding-inline: var(--b-space-3);
+    border-radius: var(--b-radius-control);
+    color: var(--b-color-text-muted);
+    text-decoration: none;
+    transition:
+      background-color var(--b-duration-1) var(--b-easing-move),
+      color var(--b-duration-1) var(--b-easing-move);
+
+    &:hover {
+      background: var(--b-color-hover);
+      color: var(--b-color-text);
+    }
+    &[aria-current] {
+      background: color-mix(in srgb, var(--b-color-text) 10%, transparent);
+      color: var(--b-color-text);
+      font-weight: var(--b-font-weight-medium);
+    }
+  }
+  /* Titles start where the rows' text does. */
+  :is(.docs-nav, .docs-nav__list) :is(.docs-nav__title, .docs-nav__subtitle) {
+    padding-inline: var(--b-space-3);
+  }
+  /* A hairline between chapters, short of both edges: a pseudo-element, so the rows keep the
+     column's full width. */
+  :is(.docs-nav, .docs-nav__list) :is(.docs-nav__group + .docs-nav__group, .docs-nav__family + .docs-nav__family)::before {
+    content: '';
+    display: block;
+    margin: 0 var(--b-space-3) var(--b-space-2);
+    border-block-start: var(--b-line-hair) solid var(--b-color-border-subtle);
   }
   .docs-toc li[data-depth='3'] a {
     padding-inline-start: var(--b-space-6);
@@ -679,6 +737,34 @@
      lines up. */
   .docs-cards--components {
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    /* Four to a row from 1440px, no more: below, a card is under 246px wide and the stills clip
+       (the number input's); above, the cards grow rather than a fifth column coming in. */
+    @media (min-width: 1440px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    /* The still on top, in a fixed height (the dropzone's) and centred, the text under it, as
+       tall as it needs. The cards of a row stretch to the same height, so every still sits at
+       the same place. */
+    & .docs-card {
+      grid-template-rows: calc(var(--b-space-12) * 4) auto;
+      display: grid;
+      gap: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    /* No line: the still's ground, a tone off the card's, is the split. */
+    & .docs-card__stage {
+      border-radius: 0;
+    }
+  }
+  .docs-card__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--b-space-1);
+    padding: var(--b-inset-dialog);
+    & h3 {
+      font-weight: var(--b-font-weight-medium);
+    }
   }
   .docs-card__stage {
     display: flex;
@@ -686,7 +772,6 @@
     align-items: center;
     justify-content: center;
     gap: var(--b-gap-inline);
-    min-block-size: calc(var(--b-space-12) * 3);
     box-sizing: border-box;
     padding: var(--b-space-4);
     overflow: hidden;
