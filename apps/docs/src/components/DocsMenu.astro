@@ -3,7 +3,7 @@
 // drawer on small ones. Same look as "On this page": one style for every docs menu.
 type Link = { title: string; url: string };
 interface Props {
-  groups: { title: string; links: Link[]; families?: { title: string; links: Link[] }[] }[];
+  groups: { title: string; links: Link[]; families?: { title: string; url: string; links: Link[] }[] }[];
   here: string;
 }
 const { groups, here } = Astro.props;
@@ -26,7 +26,11 @@ const { groups, here } = Astro.props;
       )}
       {group.families?.map((f) => (
         <div class="docs-nav__family">
-          <p class="docs-nav__subtitle">{f.title}</p>
+          <p class="docs-nav__subtitle">
+            <a href={f.url} aria-current={f.url === here ? 'page' : undefined}>
+              {f.title}
+            </a>
+          </p>
           <ul>
             {f.links.map((l) => (
               <li>

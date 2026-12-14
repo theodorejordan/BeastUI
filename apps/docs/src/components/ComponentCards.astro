@@ -1,0 +1,30 @@
+---
+// The cards of a list of components: a still of each (real @beastui/css markup, as the home's
+// mosaic) and its one line. The still is a demo stage, so it takes the demo theme picked in the
+// bar. Shared by the components index and the pages of each family.
+import { previews } from '../data/previews';
+interface Props {
+  family: string;
+  links: { title: string; url: string; description: string }[];
+}
+const { family, links } = Astro.props;
+---
+
+<ul class="docs-cards docs-cards--components" data-test-components-family={family}>
+  {
+    links.map((l) => {
+      const still = previews[l.url.split('/').filter(Boolean).pop()!];
+      return (
+        <li class="docs-card" data-test-components-card>
+          {still && <div class="docs-card__stage" data-demo-stage data-test-components-stage inert set:html={still} />}
+          <div class="docs-card__text">
+            <h3>
+              <a href={l.url}>{l.title}</a>
+            </h3>
+            <p>{l.description}</p>
+          </div>
+        </li>
+      );
+    })
+  }
+</ul>

@@ -6,10 +6,19 @@ type Page = { frontmatter: { title: string; group: string; description: string }
 
 const pages = Object.values(import.meta.glob<Page>('../pages/components/*.mdx', { eager: true }));
 
-export const families = FAMILIES.map((title) => ({
-  title,
-  links: pages
-    .filter((p) => p.frontmatter.group === title)
-    .map((p) => ({ title: p.frontmatter.title, url: `${p.url}/`, description: p.frontmatter.description }))
-    .sort((a, b) => a.title.localeCompare(b.title)),
-}));
+// BASE_URL is "/" locally but "/BeastUI" (no slash) on Pages: end it with one.
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+export const families = FAMILIES.map((title) => {
+  const slug = title.toLowerCase().replace(/\s+/g, '-');
+  return {
+    title,
+    slug,
+    // The family's own index page (pages/components/[family].astro), the menu's chapter link.
+    url: `${home}components/${slug}/`,
+    links: pages
+      .filter((p) => p.frontmatter.group === title)
+      .map((p) => ({ title: p.frontmatter.title, url: `${p.url}/`, description: p.frontmatter.description }))
+      .sort((a, b) => a.title.localeCompare(b.title)),
+  };
+});

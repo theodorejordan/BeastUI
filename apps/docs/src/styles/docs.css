@@ -269,6 +269,14 @@
     padding-block-start: var(--b-gap-group);
     border-block-start: var(--b-line-hair) solid var(--b-color-border-subtle);
   }
+  /* A family's title on the components index is a link to its page: a heading first. */
+  .docs-main > h2 > a {
+    color: inherit;
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
   .docs-main > h3 {
     margin-block-start: var(--b-gap-group);
   }
@@ -411,8 +419,8 @@
       font-weight: var(--b-font-weight-medium);
     }
   }
-  /* Titles start where the rows' text does. */
-  :is(.docs-nav, .docs-nav__list) :is(.docs-nav__title, .docs-nav__subtitle) {
+  /* The group title starts where the rows' text does; a family's is a row, a link to its page. */
+  :is(.docs-nav, .docs-nav__list) .docs-nav__title {
     padding-inline: var(--b-space-3);
   }
   /* A hairline between chapters, short of both edges: a pseudo-element, so the rows keep the

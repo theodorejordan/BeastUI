@@ -1,10 +1,9 @@
 ---
 import Docs from '../../layouts/Docs.astro';
+import ComponentCards from '../../components/ComponentCards.astro';
 import { families } from '../../data/components';
-import { previews } from '../../data/previews';
 
-// Every component, by family: a card with a still of it (real @beastui/css markup, as the home's
-// mosaic) and its one line. The still is a demo stage, so it takes the demo theme picked in the bar.
+// Every component, by family, each family's title a link to its own page.
 const count = families.reduce((n, f) => n + f.links.length, 0);
 ---
 
@@ -16,23 +15,10 @@ const count = families.reduce((n, f) => n + f.links.length, 0);
       .filter((f) => f.links.length > 0)
       .map((f) => (
         <>
-          <h2 id={f.title.toLowerCase().replace(/\s+/g, '-')}>{f.title}</h2>
-          <ul class="docs-cards docs-cards--components" data-test-components-family={f.title}>
-            {f.links.map((l) => {
-              const still = previews[l.url.split('/').filter(Boolean).pop()!];
-              return (
-                <li class="docs-card" data-test-components-card>
-                  {still && <div class="docs-card__stage" data-demo-stage data-test-components-stage inert set:html={still} />}
-                  <div class="docs-card__text">
-                    <h3>
-                      <a href={l.url}>{l.title}</a>
-                    </h3>
-                    <p>{l.description}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+          <h2 id={f.slug}>
+            <a href={f.url}>{f.title}</a>
+          </h2>
+          <ComponentCards family={f.title} links={f.links} />
         </>
       ))
   }
