@@ -52,15 +52,11 @@
     font: 300 24px / 32px 'Outfit', system-ui, sans-serif;
     text-decoration: none;
   }
-  /* The version leans on the mark, smaller and quiet: it links to the changelog. */
+  /* The version, an outlined button with an arrow out: it reads as a way to the changelog, not
+     as part of the mark (which goes home). The icon after the text, so not .b-btn's leading
+     icon inset. */
   .docs-version {
-    margin-inline-start: calc(-1 * var(--b-space-2));
-    color: var(--b-color-text-muted);
-    font-size: var(--b-font-size-1);
     text-decoration: none;
-    &:hover {
-      color: var(--b-color-text);
-    }
   }
   /* The sections, drawn as BeastUI's tabs: medium weight, muted, ink when hovered or current,
      and the bold mark in the signal colour on the bar's bottom line. They are links to pages, not
@@ -101,9 +97,7 @@
      margin gives the step back, so the bar keeps its one-control height (--docs-bar-h). */
   .docs-search {
     display: none;
-    inline-size: 360px;
-    block-size: calc(var(--b-size-control) + var(--b-size-step));
-    margin-block: calc(-1 * var(--b-size-step) / 2);
+    inline-size: 400px;
     justify-content: start;
   }
   .docs-theme {
@@ -148,6 +142,12 @@
     }
     .docs-bar__end {
       justify-content: end;
+    }
+  }
+  /* The search grows when the screen leaves room on both sides (the settings need about 330px). */
+  @media (min-width: 1360px) {
+    .docs-search {
+      inline-size: 480px;
     }
   }
 
@@ -225,6 +225,18 @@
       --docs-left: max(var(--docs-side), (100% - 720px) / 2);
       --docs-right: var(--docs-left);
     }
+  }
+  /* A page outside the sections (home, about): no menu, no "On this page", one column in the
+     middle. The home's is 1080px, three tiles of a mosaic; about keeps the 720px column. */
+  .docs-page[data-bare] {
+    grid-template-columns: minmax(0, 720px);
+    justify-content: center;
+  }
+  .docs-page[data-bare='wide'] {
+    grid-template-columns: minmax(0, 1080px);
+  }
+  .docs-page[data-bare] .docs-main {
+    grid-column: 1;
   }
   .docs-main {
     min-width: 0;
@@ -459,7 +471,8 @@
   .docs-lead {
     color: var(--b-color-text-muted);
   }
-  a {
+  /* Not a link drawn as a button: .b-btn sets its own colour. */
+  a:not(.b-btn) {
     color: inherit;
     text-underline-offset: var(--b-space-0-5);
   }
@@ -484,6 +497,176 @@
     }
     & dd {
       margin: 0;
+    }
+  }
+
+  /* ---------- Home ---------- */
+  /* The hero: left-aligned, on the same edge as the chapters under it, so the eye keeps one
+     line to come back to. */
+  .docs-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--b-gap-group);
+    padding-block-start: var(--b-space-8);
+    & > * {
+      margin: 0;
+    }
+  }
+  .docs-hero h1 {
+    /* 48/56, off the scale on purpose: the home's title only, one and a half times the h1. The
+       docs' own exception, like the mark and the h3. */
+    font-size: 48px;
+    line-height: 56px;
+  }
+  .docs-hero h1 + .docs-hero__lead {
+    margin-block-start: calc(var(--b-gap-field) - var(--b-gap-group));
+  }
+  .docs-hero__lead {
+    max-width: 40ch;
+    font-size: var(--b-font-size-4);
+    line-height: var(--b-font-line-height-4);
+    color: var(--b-color-text-muted);
+  }
+  .docs-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--b-gap-inline);
+    & .b-btn {
+      text-decoration: none;
+    }
+  }
+  .docs-main > :is(.docs-mosaic, .docs-cards) {
+    max-width: none;
+  }
+  .docs-main > p.docs-home__about {
+    margin-block-start: var(--b-gap-section);
+    color: var(--b-color-text-muted);
+  }
+
+  /* A command and its copy button, one block: the button sits inside, 4px from the edge, so the
+     block's radius is the button's plus that inset (nested radius). The text starts 12px from
+     the outer edge, as in a field. */
+  .docs-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--b-gap-group);
+    padding: var(--b-inset-nested);
+    padding-inline-start: var(--b-inset-control);
+    border: var(--b-line-hair) solid var(--b-color-border-subtle);
+    border-radius: calc(var(--b-radius-control) + var(--b-inset-nested));
+    background: var(--b-color-surface-card);
+    & code {
+      font-size: var(--b-font-size-2);
+    }
+  }
+  /* Out of sight, still read: the usual visually-hidden recipe. */
+  .docs-copy__status {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* The mosaic: one demo stage per tile, the component's name above it. Three columns, two
+     from 768px down, one under 560px. */
+  .docs-mosaic {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--b-gap-group);
+    padding: 0;
+    list-style: none;
+  }
+  @media (max-width: 767px) {
+    .docs-mosaic {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 559px) {
+    .docs-mosaic {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .docs-tile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--b-gap-field);
+  }
+  /* The same stage as a demo's, three rows of the 48px rhythm tall, so the tiles of a row line up. */
+  .docs-tile__stage {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--b-gap-inline);
+    min-block-size: calc(var(--b-space-12) * 3);
+    box-sizing: border-box;
+    padding: var(--b-space-6);
+    border-radius: var(--b-radius-3);
+    background: var(--b-color-surface-raised);
+    color: var(--b-color-text);
+  }
+  /* Wide components take the tile's width, as in a demo. */
+  /* Descendants: an island sits in an astro-island (display: contents). */
+  .docs-tile__stage :is(.b-field, .b-alert, .b-progress) {
+    inline-size: 100%;
+  }
+  /* The name, a quiet button over its tile, flush with the tile's edge. */
+  .docs-tile__name {
+    align-self: flex-start;
+    text-decoration: none;
+  }
+
+  /* A card: a way in. The whole card is the link (the title's link stretched over it), so the
+     card shows the hover and the focus. Reused by the components index. */
+  .docs-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--b-gap-group);
+    padding: 0;
+    list-style: none;
+  }
+  .docs-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--b-gap-field);
+    padding: var(--b-inset-dialog);
+    border: var(--b-line-hair) solid var(--b-color-border-subtle);
+    border-radius: var(--b-radius-3);
+    background: var(--b-color-surface-card);
+    &:hover {
+      border-color: var(--b-color-border-strong);
+    }
+    &:has(a:focus-visible) {
+      outline: var(--b-line-bold) solid var(--b-color-focus);
+      outline-offset: var(--b-space-0-5);
+    }
+    & h3 {
+      margin: 0;
+      font-size: var(--b-font-size-3);
+    }
+    & a {
+      text-decoration: none;
+      outline: none;
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+      }
+    }
+    & p {
+      margin: 0;
+      color: var(--b-color-text-muted);
+    }
+    & code {
+      margin-block-start: auto;
+      padding-block-start: var(--b-gap-field);
+      color: var(--b-color-text-muted);
     }
   }
 

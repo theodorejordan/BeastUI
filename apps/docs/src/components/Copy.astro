@@ -1,0 +1,63 @@
+---
+/**
+ * A one-line command and a button that copies it (the home's install line; the code tabs of the
+ * demos will reuse it). The Clipboard API needs a secure context: https on Pages, localhost here.
+ * "Copied" shows as a .b-tooltip over the button (the CSS markup: the Preact Tooltip closes on a
+ * click, by design), and is read out by a hidden live region, since a popover is not.
+ */
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+
+<div class="docs-copy">
+  <code>{text}</code>
+  <button class="b-btn" data-variant="quiet" type="button" data-copy={text} data-test-copy-button>
+    <svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+      <path d="M5 15V6a2 2 0 0 1 2-2h8"></path>
+    </svg>
+    <span>Copy</span>
+  </button>
+  <div class="b-tooltip" popover="manual" data-side="top" aria-hidden="true" data-test-copy-tooltip>Copied</div>
+  <span class="docs-copy__status" aria-live="polite"></span>
+</div>
+
+<script>
+  // The gap to the button: --b-space-1, as the Preact Tooltip places it.
+  const GAP = 4;
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    const root = button.closest('.docs-copy')!;
+    const tip = root.querySelector<HTMLElement>('.b-tooltip')!;
+    const status = root.querySelector('.docs-copy__status')!;
+    let timer: number | undefined;
+    const say = (text: string): void => {
+      tip.textContent = text;
+      status.textContent = text;
+      if (!tip.matches(':popover-open')) tip.showPopover();
+      // Above the button, centred on it.
+      const at = button.getBoundingClientRect();
+      tip.style.top = `${Math.round(at.top - tip.offsetHeight - GAP)}px`;
+      tip.style.left = `${Math.round(at.left + at.width / 2 - tip.offsetWidth / 2)}px`;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        tip.hidePopover();
+        status.textContent = '';
+      }, 1500);
+    };
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+        say('Copied');
+      } catch {
+        // No clipboard (an old browser, a page over http): the command is selected instead, ready
+        // for the keyboard's copy.
+        getSelection()?.selectAllChildren(root.querySelector('code')!);
+        say('Selected');
+      }
+    });
+    // The page moved under it: it would float away from the button.
+    addEventListener('scroll', () => tip.matches(':popover-open') && tip.hidePopover(), { passive: true });
+  }
+</script>

@@ -1,0 +1,39 @@
+---
+import Docs from '../layouts/Docs.astro';
+
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<Docs title="About" description="Why BeastUI exists, its style and the standard it holds itself to." bare="text">
+  <h1>About</h1>
+
+  <h2>Why I built it</h2>
+  <p>
+    I wanted to build a UI system the way a product is built, from end to end: a design language, tokens,
+    accessible components, documentation and a release pipeline that publishes to npm. BeastUI is that exercise,
+    held to a standard I would be comfortable shipping. Every component follows the same foundations, and every
+    page of these docs is checked for accessibility in every theme and mode.
+  </p>
+
+  <h2>The intention</h2>
+  <p>
+    A product, not a components folder. BeastUI has its own repo, its own versions on npm and these docs. It is
+    built in <a href={`${home}#three-layers`}>three layers</a> so any app can take what it needs.
+  </p>
+
+  <h2>The style</h2>
+  <p>
+    Clear, abstract and outlined: paper and ink. Line and shape do the work, not heavy fills or shadows. Colour is
+    rare, so it means something when it shows up. Motion is there only when it explains what happened.
+  </p>
+  <p>
+    Calm by default, because a work tool needs to stay out of the way. An app can opt into a playful layer with
+    more colour and life, and still looks like the same family.
+  </p>
+
+  <h2>The standard</h2>
+  <p>
+    Light and dark from day one, AA contrast, a visible focus ring, everything usable from the keyboard, and respect
+    for reduced motion. A smaller system that is finished beats a big one that is not.
+  </p>
+</Docs>

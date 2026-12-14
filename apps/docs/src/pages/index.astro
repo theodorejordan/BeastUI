@@ -1,46 +1,159 @@
 ---
 import Docs from '../layouts/Docs.astro';
+import Copy from '../components/Copy.astro';
+import SegmentedDemo from '../components/SegmentedDemo';
+
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+// The mosaic: real @beastui/css markup, and the Preact component where the behaviour is the point
+// (the outline that slides): `island` names it. Each tile is a demo stage
+// (data-demo-stage), so it takes the demo theme picked in the bar.
+const tiles: { name: string; slug: string; html?: string; island?: 'segmented' }[] = [
+  {
+    name: 'Button',
+    slug: 'button',
+    html: `<button class="b-btn" data-variant="primary" type="button">Upload 3 files</button>
+<button class="b-btn" data-variant="secondary" type="button">Cancel</button>`,
+  },
+  {
+    name: 'Field',
+    slug: 'field',
+    html: `<div class="b-field">
+  <label class="b-field__label" for="home-project">Project name</label>
+  <input class="b-input" id="home-project" placeholder="Spring launch" />
+</div>`,
+  },
+  {
+    name: 'Select',
+    slug: 'select',
+    html: `<div class="b-field">
+  <label class="b-field__label" for="home-zone">Time zone</label>
+  <span class="b-select">
+    <select id="home-zone">
+      <option value="london">London</option>
+      <option value="paris" selected>Paris</option>
+      <option value="new-york">New York</option>
+    </select>
+  </span>
+</div>`,
+  },
+  {
+    name: 'Segmented control',
+    slug: 'segmented-control',
+    island: 'segmented',
+  },
+  {
+    name: 'Checkbox',
+    slug: 'checkbox',
+    html: `<label class="b-check">
+  <input class="b-checkbox" type="checkbox" checked />
+  <span>Email me about comments</span>
+</label>`,
+  },
+  {
+    name: 'Switch',
+    slug: 'switch',
+    html: `<label class="b-check">
+  <input class="b-switch" type="checkbox" role="switch" checked />
+  <span>Sync over mobile data</span>
+</label>`,
+  },
+  {
+    name: 'Tag',
+    slug: 'tag',
+    html: `<span class="b-tag">Design</span>
+<span class="b-tag">Finance</span>
+<span class="b-tag" data-variant="warn">Expired</span>`,
+  },
+  {
+    name: 'Alert',
+    slug: 'alert',
+    html: `<div class="b-alert">
+  <span class="b-alert__icon"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
+  <div class="b-alert__content">
+    <div class="b-alert__description">Files over 2 GB upload in parts.</div>
+  </div>
+</div>`,
+  },
+  {
+    name: 'Progress',
+    slug: 'progress',
+    // Unknown length: the segment sways, in CSS alone; with reduced motion it waits in the middle.
+    html: `<div class="b-progress" role="progressbar" aria-label="Syncing"></div>`,
+  },
+];
+
+// The three layers, each a way in.
+const layers = [
+  {
+    name: 'Tokens',
+    url: `${home}start/tokens/`,
+    text: 'Colours, type, spacing and lines as CSS custom properties, for any stack.',
+    code: 'color: var(--b-color-text-muted);',
+  },
+  {
+    name: 'CSS',
+    url: `${home}start/installation/#with-css-only`,
+    text: 'Every component as plain classes that work with zero JavaScript.',
+    code: '<button class="b-btn">',
+  },
+  {
+    name: 'Preact',
+    url: `${home}start/installation/#with-preact`,
+    text: 'Thin wrappers that add behaviour, keyboard support and accessibility.',
+    code: '<Button variant="primary">',
+  },
+];
 ---
 
-<Docs title="BeastUI" description="A calm, outlined UI system.">
-  <h1>BeastUI</h1>
-  <p class="docs-lead">A calm, outlined UI system. Tokens, plain CSS classes, and thin Preact components.</p>
+<Docs title="BeastUI" description="A calm, outlined UI system." bare="wide">
+  <div class="docs-hero">
+    <h1>BeastUI</h1>
+    <p class="docs-hero__lead">A calm, outlined UI system. Tokens, plain CSS classes, and thin Preact components.</p>
+    <Copy text="npm install @beastui/css" />
+    <div class="docs-hero__actions">
+      <a class="b-btn" data-variant="primary" href={`${home}start/installation/`}>Get started</a>
+      {/* The first component page, as the Components tab, until the components index exists. */}
+      <a class="b-btn" data-variant="secondary" href={`${home}components/checkbox/`}>Browse components</a>
+    </div>
+  </div>
 
-  <h2>Why I built it</h2>
-  <p>
-    I wanted to build a UI system the way a product is built, from end to end: a design language, tokens,
-    accessible components, documentation and a release pipeline that publishes to npm. BeastUI is that exercise,
-    held to a standard I would be comfortable shipping. Every component follows the same foundations, and every
-    page of these docs is checked for accessibility in every theme and mode.
-  </p>
-
-  <h2>The intention</h2>
-  <p>
-    A product, not a components folder. BeastUI has its own repo, its own versions on npm and these docs. It is
-    built in three layers so any app can take what it needs:
-  </p>
-  <ul>
-    <li><strong>Tokens</strong>: colours, type, spacing and lines as CSS custom properties, for any stack.</li>
-    <li><strong>CSS</strong>: every component as plain classes that work with zero JavaScript.</li>
-    <li><strong>Preact</strong>: thin wrappers that add behaviour, keyboard support and accessibility.</li>
+  <h2>Components</h2>
+  <p>Live components. Pick a demo theme in the bar: the tiles follow it.</p>
+  <ul class="docs-mosaic" data-test-home-mosaic>
+    {
+      tiles.map((t) => (
+        <li class="docs-tile">
+          <a class="b-btn docs-tile__name" data-variant="quiet" href={`${home}components/${t.slug}/`}>
+            {t.name}
+          </a>
+          {t.island ? (
+            <div class="docs-tile__stage" data-demo-stage data-test-home-tile>
+              <SegmentedDemo client:visible />
+            </div>
+          ) : (
+            <div class="docs-tile__stage" data-demo-stage data-test-home-tile set:html={t.html} />
+          )}
+        </li>
+      ))
+    }
   </ul>
-  <p>
-    An app that is not written in Preact still gets most of the system from the first two layers.
-  </p>
 
-  <h2>The style</h2>
-  <p>
-    Clear, abstract and outlined: paper and ink. Line and shape do the work, not heavy fills or shadows. Colour is
-    rare, so it means something when it shows up. Motion is there only when it explains what happened.
-  </p>
-  <p>
-    Calm by default, because a work tool needs to stay out of the way. An app can opt into a playful layer with
-    more colour and life, and still looks like the same family.
-  </p>
+  <h2 id="three-layers">Three layers</h2>
+  <p>Take what your app needs. An app not written in Preact still gets most of the system from the first two.</p>
+  <ul class="docs-cards">
+    {
+      layers.map((l) => (
+        <li class="docs-card">
+          <h3>
+            <a href={l.url}>{l.name}</a>
+          </h3>
+          <p>{l.text}</p>
+          <code>{l.code}</code>
+        </li>
+      ))
+    }
+  </ul>
 
-  <h2>The bar</h2>
-  <p>
-    Light and dark from day one, AA contrast, a visible focus ring, everything usable from the keyboard, and respect
-    for reduced motion. A smaller system that is finished beats a big one that is not.
-  </p>
+  <p class="docs-home__about">Why I built it, and the standard it holds itself to: <a href={`${home}about/`}>About</a>.</p>
 </Docs>

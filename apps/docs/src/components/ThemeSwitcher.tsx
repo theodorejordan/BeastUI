@@ -22,7 +22,8 @@ const modeOptions = modes.map((value) => ({ value, label: title(value) }));
 
 // Also read by the inline scripts in layouts/Docs.astro, which use the same stage selector.
 const STORAGE_KEY = 'beastui-docs';
-const STAGES = '.docs-demo__stage';
+// The demos, and the home's mosaic tiles (data-demo-stage), which are demos without code.
+const STAGES = '.docs-demo__stage, [data-demo-stage]';
 
 function saved(): { theme?: Theme; mode?: Mode } {
   try {
