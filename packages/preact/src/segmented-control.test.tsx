@@ -75,10 +75,19 @@ describe('SegmentedControl', () => {
     render(<Sorter />, root);
     expect(group().hasAttribute('data-thumb')).toBe(true);
     const labels = root.querySelectorAll('label');
-    expect(thumbX()).toBe(`${labels[0]!.offsetLeft}px`);
+    // The thumb's drawn box against its option's, to a hundredth of a pixel: the options' widths
+    // are fractional, and a thumb rounded to whole pixels shows beside them. The slide is cut
+    // before each read (data-jump), so the box read is where the thumb lands, not mid-way.
+    const onOption = (label: HTMLLabelElement): void => {
+      group().dataset.jump = '';
+      const thumb = root.querySelector('.b-seg__thumb')!.getBoundingClientRect();
+      const option = label.getBoundingClientRect();
+      expect(thumb.left).toBeCloseTo(option.left, 2);
+      expect(thumb.width).toBeCloseTo(option.width, 2);
+    };
+    onOption(labels[0]!);
     await userEvent.click(page.getByRole('radio', { name: 'Size' }));
-    expect(thumbX()).toBe(`${labels[2]!.offsetLeft}px`);
-    expect(group().style.getPropertyValue('--b-seg-w')).toBe(`${labels[2]!.offsetWidth}px`);
+    onOption(labels[2]!);
   });
 
   it('slides only when the user picks; jumps when the app sets the value', async () => {

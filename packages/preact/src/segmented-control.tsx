@@ -59,8 +59,14 @@ export function SegmentedControl<T extends string>({
         delete group.dataset.thumb;
         return;
       }
-      const x = `${option.offsetLeft}px`;
-      const w = `${option.offsetWidth}px`;
+      // Fractional, from the boxes: offsetLeft and offsetWidth round to whole pixels, and options
+      // sized by their text never are, so the thumb sat up to half a pixel off its option. The
+      // thumb's left: 0 is the group's padding edge, inside its border. (Unlike offsetLeft, the
+      // boxes follow a scale transform on an ancestor; no BeastUI component scales a container.)
+      const box = group.getBoundingClientRect();
+      const at = option.getBoundingClientRect();
+      const x = `${at.left - box.left - parseFloat(getComputedStyle(group).borderLeftWidth)}px`;
+      const w = `${at.width}px`;
       // Nothing moved: leave a slide in progress alone. (A ResizeObserver also fires once right
       // after it starts observing, which would otherwise cut the user's slide short.)
       if (group.style.getPropertyValue('--b-seg-x') === x && group.style.getPropertyValue('--b-seg-w') === w) return;
