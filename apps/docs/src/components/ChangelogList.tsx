@@ -119,24 +119,26 @@ export default function ChangelogList({ releases }: Props) {
                 <p class="docs-changelog__summary" data-test-changelog-summary>
                   {summary(components)}
                 </p>
-                {components.map((c) => (
-                  <section class="docs-changelog__component" key={c.name} data-test-changelog-component={c.name}>
-                    <h3>{c.name}</h3>
+                {KINDS.filter(({ kind }) => components.some((c) => c[kind]?.length)).map(({ kind, label }) => (
+                  <section class="docs-changelog__kind-section" key={kind} data-test-changelog-kind={kind}>
+                    <h3 class="docs-changelog__kind" data-kind={kind as Kind}>
+                      {label}
+                    </h3>
                     <div>
-                      {KINDS.filter(({ kind }) => c[kind]?.length).map(({ kind, label }) => (
-                        <div class="docs-changelog__group" key={kind}>
-                          <span class="docs-changelog__kind" data-kind={kind as Kind}>
-                            {label}
-                          </span>
-                          <ul>
-                            {c[kind]!.map((text) => (
-                              <li key={text} data-test-changelog-line>
-                                <Line text={text} />
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
+                      {components
+                        .filter((c) => c[kind]?.length)
+                        .map((c) => (
+                          <div class="docs-changelog__component" key={c.name} data-test-changelog-component={c.name}>
+                            <h4>{c.name}</h4>
+                            <ul>
+                              {c[kind]!.map((text) => (
+                                <li key={text} data-test-changelog-line>
+                                  <Line text={text} />
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
                     </div>
                   </section>
                 ))}
