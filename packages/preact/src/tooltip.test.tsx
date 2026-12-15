@@ -3,7 +3,7 @@ import { render } from 'preact';
 import { afterEach, describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { Button } from './button';
-import { Modal } from './modal';
+import { Modal, ModalBody, ModalHeader } from './modal';
 import { Tooltip } from './tooltip';
 
 const root = document.body.appendChild(document.createElement('div'));
@@ -80,10 +80,13 @@ describe('Tooltip', () => {
 
   it('closes on Escape, and only the tooltip: the modal around it stays open', async () => {
     render(
-      <Modal open title="Share" onClose={() => {}}>
-        <Tooltip content="Copy the link">
-          <button type="button">Copy</button>
-        </Tooltip>
+      <Modal open onClose={() => {}}>
+        <ModalHeader>Share</ModalHeader>
+        <ModalBody>
+          <Tooltip content="Copy the link">
+            <button type="button">Copy</button>
+          </Tooltip>
+        </ModalBody>
       </Modal>,
       root,
     );

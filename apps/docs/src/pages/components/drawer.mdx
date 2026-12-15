@@ -36,7 +36,7 @@ The same as a [modal](../modal/#how-it-behaves), sliding in from its edge. It is
 
 ## Accessibility
 
-- The same as a [modal](../modal/#accessibility): a native `<dialog>`, named by its title, with a close button named by `closeLabel`.
+- The same as a [modal](../modal/#accessibility): a native `<dialog>`, named by its header's title, with a close button named by `closeLabel`.
 - The edge is only for the eye: a screen reader reads a drawer the same on either side.
 
 ## In HTML
@@ -53,14 +53,16 @@ A modal with the class `b-drawer`, and `data-side="start"` for the other edge.
 ## In Preact
 
 ```tsx
-import { Button, Drawer } from '@beastui/preact';
+import { Button, Drawer, ModalBody, ModalFooter, ModalHeader } from '@beastui/preact';
 
-<Drawer open={open} onClose={() => setOpen(false)} title="Contract.pdf" footer={<Button>Download</Button>}>
-  …
+<Drawer open={open} onClose={() => setOpen(false)} divided>
+  <ModalHeader>Contract.pdf</ModalHeader>
+  <ModalBody>…</ModalBody>
+  <ModalFooter><Button>Download</Button></ModalFooter>
 </Drawer>
 ```
 
 | Prop | Type | Default | |
 |---|---|---|---|
 | `side` | `'start' \| 'end'` | `'end'` | The edge it comes from. |
-| `open`, `onClose`, `title`, `footer`, `closeLabel` | | | As on the [modal](../modal/#in-preact). |
+| `open`, `onClose`, `divided` | | | As on the [modal](../modal/#in-preact). It takes the same parts. |

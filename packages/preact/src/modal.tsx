@@ -9,10 +9,12 @@
  *   (ADR 0005);
  * - the focus goes back to what opened it: native, with a safety net for Safari's edge cases.
  *
- * Both share one hook (useModalDialog) and one frame: a drawer is a modal on an edge.
+ * Both share one hook (useModalDialog) and one frame: a drawer is a modal on an edge. Inside,
+ * ModalHeader, ModalBody and ModalFooter are optional parts with one shared inset; any content
+ * can go straight in instead.
  */
-import type { ComponentChildren, DialogHTMLAttributes, JSX } from 'preact';
-import { useEffect, useId, useLayoutEffect, useRef } from 'preact/hooks';
+import { createContext, type ComponentChildren, type DialogHTMLAttributes, type HTMLAttributes, type JSX } from 'preact';
+import { useContext, useEffect, useId, useLayoutEffect, useRef } from 'preact/hooks';
 import { Button } from './button';
 
 type NativeProps = Omit<
@@ -28,16 +30,29 @@ export type ModalProps = NativeProps & {
    * to false here. Escape has already closed the dialog by then: the browser does it.
    */
   onClose: () => void;
-  /** The heading, and the dialog's accessible name. */
-  title: ComponentChildren;
-  /** Actions at the bottom (Cancel, Save), kept in view while the body scrolls. */
-  footer?: ComponentChildren;
-  /** The close button's name, for a screen reader. */
-  closeLabel?: string;
+  /** A hairline between the parts (header, body, footer). */
+  divided?: boolean;
+  /**
+   * The parts (ModalHeader, ModalBody, ModalFooter), any of them, or content straight in the
+   * box. Without a ModalHeader, name the modal with `aria-label`.
+   */
   children?: ComponentChildren;
   class?: string;
   className?: string;
 };
+
+type PartProps<T extends EventTarget> = Omit<HTMLAttributes<T>, 'class' | 'className' | 'role'> & {
+  children?: ComponentChildren;
+  class?: string;
+  className?: string;
+};
+
+export type ModalHeaderProps = Omit<PartProps<HTMLElement>, 'title'> & {
+  /** The close button's name, for a screen reader. */
+  closeLabel?: string;
+};
+export type ModalBodyProps = PartProps<HTMLDivElement>;
+export type ModalFooterProps = PartProps<HTMLElement>;
 
 export type DrawerProps = ModalProps & {
   /** The edge it comes from. `end` (the right, in a left-to-right page) by default. */
@@ -111,35 +126,66 @@ const CloseIcon = (): JSX.Element => (
   </svg>
 );
 
+/** What the parts need from their modal: the title's id, which names it, and how to close. */
+const ModalContext = createContext<{ titleId: string; onClose: () => void } | null>(null);
+
+const join = (...names: (string | undefined)[]): string => names.filter(Boolean).join(' ');
+
 function Frame({
   open,
   onClose,
-  title,
-  footer,
-  closeLabel = 'Close',
+  divided,
   children,
   classes,
   ...rest
 }: Omit<ModalProps, 'class' | 'className'> & { classes: string }): JSX.Element {
   const dialog = useModalDialog(open, onClose);
   const titleId = useId();
+  // Named by the header's title, unless the app names it itself.
+  const labelledBy = rest['aria-labelledby'] ?? (rest['aria-label'] === undefined ? titleId : undefined);
   return (
-    <dialog {...rest} {...dialog} class={classes} aria-labelledby={rest['aria-labelledby'] ?? titleId}>
-      <header class="b-modal-head">
-        <h2 class="b-modal-title" id={titleId}>
-          {title}
-        </h2>
-        <Button variant="quiet" iconOnly aria-label={closeLabel} onClick={onClose}>
-          <CloseIcon />
-        </Button>
-      </header>
-      <div class="b-modal-body">{children}</div>
-      {footer !== undefined && <footer class="b-modal-foot">{footer}</footer>}
+    <dialog
+      {...rest}
+      {...dialog}
+      class={classes}
+      data-divided={divided ? '' : undefined}
+      aria-labelledby={labelledBy}
+    >
+      <ModalContext.Provider value={{ titleId, onClose }}>{children}</ModalContext.Provider>
     </dialog>
   );
 }
 
-const join = (...names: (string | undefined)[]): string => names.filter(Boolean).join(' ');
+/** The title, which names the modal, and the close button. */
+export function ModalHeader({
+  closeLabel = 'Close',
+  children,
+  class: extraClass,
+  className,
+  ...rest
+}: ModalHeaderProps): JSX.Element {
+  const modal = useContext(ModalContext);
+  return (
+    <header {...rest} class={join('b-modal-head', extraClass, className)}>
+      <h2 class="b-modal-title" id={modal?.titleId}>
+        {children}
+      </h2>
+      <Button class="b-modal-close" variant="quiet" iconOnly aria-label={closeLabel} onClick={modal?.onClose}>
+        <CloseIcon />
+      </Button>
+    </header>
+  );
+}
+
+/** The content. The only part that scrolls, so the header and the footer stay in view. */
+export function ModalBody({ class: extraClass, className, ...rest }: ModalBodyProps): JSX.Element {
+  return <div {...rest} class={join('b-modal-body', extraClass, className)} />;
+}
+
+/** The actions (Cancel, Save), at the end of the row. */
+export function ModalFooter({ class: extraClass, className, ...rest }: ModalFooterProps): JSX.Element {
+  return <footer {...rest} class={join('b-modal-foot', extraClass, className)} />;
+}
 
 /** A box in the middle of the screen, for a short task or a question: confirm, rename, end of a game. */
 export function Modal({ class: extraClass, className, ...props }: ModalProps): JSX.Element {

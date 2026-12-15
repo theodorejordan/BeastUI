@@ -122,7 +122,7 @@ describe('Notifications', () => {
       const [open, setOpen] = useState(true);
       return (
         <>
-          <Modal open={open} onClose={() => setOpen(false)} title="Rename file">
+          <Modal open={open} onClose={() => setOpen(false)} aria-label="Rename file">
             <Button onClick={() => setOpen(false)}>Done</Button>
           </Modal>
           <Notifications />

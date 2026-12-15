@@ -4,30 +4,32 @@
  * <dialog class="b-modal" aria-labelledby="t">                       centred box, 400px
  * <dialog class="b-modal b-drawer" aria-labelledby="t">              on the end edge, 360px
  * <dialog class="b-modal b-drawer" data-side="start" …>              on the start edge
- *   <header class="b-modal-head">
+ * <dialog class="b-modal" data-divided …>                            a line between the parts
+ *   <header class="b-modal-head">                                    optional
  *     <h2 class="b-modal-title" id="t">Details</h2>
- *     <button class="b-btn" data-variant="quiet" data-icon aria-label="Close">…</button>
+ *     <button class="b-btn b-modal-close" data-variant="quiet" data-icon aria-label="Close">…</button>
  *   </header>
- *   <div class="b-modal-body">…</div>                                 scrolls on its own
+ *   <div class="b-modal-body">…</div>                                 optional, scrolls on its own
  *   <footer class="b-modal-foot">…buttons…</footer>                   optional
  * </dialog>
+ * <dialog class="b-modal" aria-label="…">…any content…</dialog>      no parts: the box pads itself
  *
  * One mechanism, two shapes. showModal() gives the top layer (above everything, no z-index),
  * an inert page, Escape and ::backdrop (MDN, <dialog>). A drawer is a modal on an edge: it adds
  * the class b-drawer and keeps every b-modal part, the way MUI's Drawer is built on its Modal.
  * A docked side panel that leaves the page usable is not this: that is the app's layout.
  *
- * Foundations (docs/genesis.md): widths 400 / 360; padding --b-inset-dialog; head and
- * foot are the same height, control + 2 × 12 (rule 4); the quiet close button aligns by its
- * glyph, not its box (rule 3). No shadow: a floating thing is the raised ground plus a strong
- * line. The box takes radius 3; the drawer sits flush on its edge, so it has none.
+ * Foundations (docs/genesis.md): widths 400 / 360. One inset, --b-inset-modal, on every side of
+ * every part: the head, the body and the foot are padded alike, and two parts are one inset
+ * apart. With data-divided, a hairline sits between them, one inset on each side of it. The
+ * quiet close button aligns by its glyph, not its box (rule 3): its X sits one inset from the
+ * corner, centred on the title's line. No shadow: a floating thing is the raised ground plus a
+ * strong line. The box takes radius 3; the drawer sits flush on its edge, so it has none.
  */
 @import '../layers.css';
 
 @layer beast.components {
   .b-modal {
-    /* The close button is a quiet control: its X is drawn this far inside its box. */
-    --b-modal-glyph-inset: calc((var(--b-size-control) - var(--b-size-glyph)) / 2);
     box-sizing: border-box;
     inline-size: min(var(--b-width-dialog), 100% - 2 * var(--b-space-4));
     max-block-size: calc(100% - 2 * var(--b-space-12));
@@ -57,14 +59,36 @@
     }
   }
 
+  /* No parts: the content sits straight in the box, which pads and scrolls itself. */
+  .b-modal:not(:has(> :is(.b-modal-head, .b-modal-body, .b-modal-foot))) {
+    padding: var(--b-inset-modal);
+    overflow-y: auto;
+  }
+
+  .b-modal-head,
+  .b-modal-body,
+  .b-modal-foot {
+    padding: var(--b-inset-modal);
+  }
+
+  /* Two parts are one inset apart: the second drops the top of its padding. Divided, it keeps
+     it, and the line between them has one inset on each side. */
+  .b-modal > :is(.b-modal-head, .b-modal-body, .b-modal-foot) + :is(.b-modal-head, .b-modal-body, .b-modal-foot) {
+    padding-block-start: 0;
+  }
+
+  .b-modal[data-divided]
+    > :is(.b-modal-head, .b-modal-body, .b-modal-foot)
+    + :is(.b-modal-head, .b-modal-body, .b-modal-foot) {
+    padding-block-start: var(--b-inset-modal);
+    border-block-start: var(--b-line-hair) solid var(--b-color-border-subtle);
+  }
+
   .b-modal-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--b-gap-inline);
-    min-block-size: var(--b-size-control);
-    padding-block: var(--b-inset-control);
-    padding-inline: var(--b-inset-dialog) calc(var(--b-inset-dialog) - var(--b-modal-glyph-inset));
     flex: none;
   }
 
@@ -74,29 +98,27 @@
     font: var(--b-font-weight-medium) var(--b-font-size-3) / var(--b-font-line-height-3) var(--b-font-family-ui);
   }
 
+  /* The quiet button's box reaches past the inset by the space around its glyph: the X lines up
+     with the text, and the head is as tall as the title's line. */
+  .b-modal-close {
+    --b-modal-glyph-inset: calc((var(--b-size-control) - var(--b-size-glyph)) / 2);
+    flex: none;
+    margin-block: calc(-1 * var(--b-modal-glyph-inset));
+    margin-inline-end: calc(-1 * var(--b-modal-glyph-inset));
+  }
+
   /* The only part that scrolls, so the head and foot stay in view. */
   .b-modal-body {
     flex: 1 1 auto;
     min-block-size: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding-inline: var(--b-inset-dialog);
-    /* The same space above and below, so content sits balanced between the head and the foot:
-       the control inset, which the head and the foot already give on their own side. */
-    padding-block: var(--b-inset-control);
-  }
-
-  /* With no foot, the body closes the box: the dialog inset, as on the sides. */
-  .b-modal-body:not(:has(+ .b-modal-foot)) {
-    padding-block-end: var(--b-inset-dialog);
   }
 
   .b-modal-foot {
     display: flex;
     justify-content: flex-end;
     gap: var(--b-gap-inline);
-    min-block-size: var(--b-size-control);
-    padding: var(--b-inset-control) var(--b-inset-dialog);
     flex: none;
   }
 

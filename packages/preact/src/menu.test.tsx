@@ -166,7 +166,7 @@ describe('Menu', () => {
 
   it('Escape in a modal closes the menu, not the modal', async () => {
     render(
-      <Modal open title="Files" onClose={() => {}}>
+      <Modal open aria-label="Files" onClose={() => {}}>
         <Menu trigger={<Button>More</Button>}>
           <MenuItem>Rename</MenuItem>
         </Menu>

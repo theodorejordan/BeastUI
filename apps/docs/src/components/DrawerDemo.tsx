@@ -1,5 +1,5 @@
 /** A file's details in a drawer: longer content beside the list it came from. */
-import { Button, Drawer } from '@beastui/preact';
+import { Button, Drawer, ModalBody, ModalFooter, ModalHeader } from '@beastui/preact';
 import type { JSX } from 'preact';
 import { useState } from 'preact/hooks';
 
@@ -25,26 +25,22 @@ export default function DrawerDemo(): JSX.Element {
       <Button variant="quiet" onClick={() => show('start')}>
         From the start edge
       </Button>
-      <Drawer
-        open={open}
-        side={side}
-        onClose={() => setOpen(false)}
-        title="Contract.pdf"
-        footer={
-          <>
-            <Button onClick={() => setOpen(false)}>Close</Button>
-            <Button variant="primary">Download</Button>
-          </>
-        }
-      >
-        <dl class="docs-props">
-          {details.map(([term, value]) => (
-            <div key={term}>
-              <dt>{term}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
+      <Drawer open={open} side={side} onClose={() => setOpen(false)} divided>
+        <ModalHeader>Contract.pdf</ModalHeader>
+        <ModalBody>
+          <dl class="docs-props">
+            {details.map(([term, value]) => (
+              <div key={term}>
+                <dt>{term}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </ModalBody>
+        <ModalFooter>
+          <Button onClick={() => setOpen(false)}>Close</Button>
+          <Button variant="primary">Download</Button>
+        </ModalFooter>
       </Drawer>
     </>
   );

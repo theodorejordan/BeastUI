@@ -147,6 +147,9 @@
     },
     "dialog": {
       "$value": "{space.6}"
+    },
+    "modal": {
+      "$value": "{space.4}"
     }
   },
   "radius": {

@@ -28,10 +28,12 @@ For something the user must finish or answer before going on: rename a file, con
 
 A click on the backdrop closes it, like Escape and the close button. Only the body scrolls: the title and the actions stay in view.
 
+The header, the body and the footer are each optional, and share one inset on every side: 16px. Two parts are one inset apart; `divided` draws a line between them instead, with the inset on each side. With no parts at all, the content goes straight in the box, which pads and scrolls itself.
+
 ## Accessibility
 
 - A native `<dialog>` opened with `showModal()`: a screen reader says "dialog", and only its content can be reached ([MDN, dialog](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog)).
-- The title names it (`aria-labelledby`), so the name is read as the focus lands inside.
+- The header's title names it (`aria-labelledby`), so the name is read as the focus lands inside. Without a header, give it an `aria-label`.
 - The close button is an icon: its name is `closeLabel`, "Close" by default. Translate it with the page.
 - The focus goes back to what opened it. If that button is gone (a deleted row, for instance), move the focus yourself to something nearby.
 
@@ -43,12 +45,14 @@ The markup, and two lines of script: a `<dialog>` opens only by a method call.
 <dialog class="b-modal" aria-labelledby="rename-title">
   <header class="b-modal-head">
     <h2 class="b-modal-title" id="rename-title">Rename file</h2>
-    <button class="b-btn" data-variant="quiet" data-icon type="button" aria-label="Close">…</button>
+    <button class="b-btn b-modal-close" data-variant="quiet" data-icon type="button" aria-label="Close">…</button>
   </header>
   <div class="b-modal-body">…</div>
   <footer class="b-modal-foot">…</footer>
 </dialog>
 ```
+
+`data-divided` on the `<dialog>` draws the lines between the parts. Any part can be left out; with none, the content sits straight in the `<dialog>`.
 
 ```js
 openButton.addEventListener('click', () => dialog.showModal());
@@ -60,20 +64,23 @@ The click on the backdrop is not native in every browser yet (`closedby`, not in
 ## In Preact
 
 ```tsx
-import { Button, Modal } from '@beastui/preact';
+import { Button, Modal, ModalBody, ModalFooter, ModalHeader } from '@beastui/preact';
 
 const [open, setOpen] = useState(false);
 
-<Modal
-  open={open}
-  onClose={() => setOpen(false)}
-  title="Rename file"
-  footer={<>
+<Modal open={open} onClose={() => setOpen(false)}>
+  <ModalHeader>Rename file</ModalHeader>
+  <ModalBody>
+    <form id="rename" onSubmit={rename}>…</form>
+  </ModalBody>
+  <ModalFooter>
     <Button onClick={() => setOpen(false)}>Cancel</Button>
     <Button variant="primary" type="submit" form="rename">Rename</Button>
-  </>}
->
-  <form id="rename" onSubmit={rename}>…</form>
+  </ModalFooter>
+</Modal>
+
+<Modal open={open} onClose={() => setOpen(false)} aria-label="Preview">
+  …content straight in…
 </Modal>
 ```
 
@@ -81,8 +88,12 @@ const [open, setOpen] = useState(false);
 |---|---|---|---|
 | `open` | `boolean` | required | Shown or not. The app owns this state. |
 | `onClose` | `() => void` | required | The user asked to close (Escape, backdrop, close button). Set `open` to false. |
-| `title` | `ComponentChildren` | required | The heading, and the modal's accessible name. |
-| `footer` | `ComponentChildren` | | Actions at the bottom, kept in view. Leave it out when there are none. |
-| `closeLabel` | `string` | `'Close'` | The close button's name, for a screen reader. |
+| `divided` | `boolean` | `false` | A line between the parts. |
+
+| Part | | |
+|---|---|---|
+| `ModalHeader` | The title, which names the modal, and the close button. | `closeLabel` (`'Close'`): the close button's name, for a screen reader. |
+| `ModalBody` | The content. The only part that scrolls. | |
+| `ModalFooter` | The actions, at the end of the row, kept in view. | |
 
 Escape is the browser's: the modal is already closed when `onClose` runs, so it can't be kept open from there. To protect unsaved work, ask before the user can lose it, not on close.
