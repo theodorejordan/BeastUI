@@ -52,9 +52,8 @@
     font: 300 24px / 32px 'Outfit', system-ui, sans-serif;
     text-decoration: none;
   }
-  /* The version, an outlined button with an arrow out: it reads as a way to the changelog, not
-     as part of the mark (which goes home). The icon after the text, so not .b-btn's leading
-     icon inset. */
+  /* The version, an outlined button: a way to the changelog page, not part of the mark (which
+     goes home). */
   .docs-version {
     text-decoration: none;
   }
@@ -832,6 +831,134 @@
     translate: none;
     margin: 0 auto;
     max-block-size: 18rem;
+  }
+
+  /* ---------- Changelog ----------
+     One details per release: the chevron, the number, the date at the end. Inside, a summary
+     under a dashed line, then a row per component: its name in a 100px column, and per type a
+     small muted label (76px) beside the list. Only Breaking is red; the word says it too. */
+  .docs-changelog__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--b-gap-field) var(--b-gap-group);
+  }
+  .docs-changelog__lead {
+    margin: 0;
+    color: var(--b-color-text-muted);
+  }
+  .docs-changelog__label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .docs-changelog__search {
+    inline-size: calc(var(--b-size-control) * 6);
+    max-inline-size: 100%;
+  }
+  .docs-changelog__status {
+    min-block-size: var(--b-font-line-height-2);
+    margin: var(--b-gap-field) 0 0;
+    color: var(--b-color-text-muted);
+    font-size: var(--b-font-size-1);
+  }
+  .docs-changelog__list {
+    margin-block-start: var(--b-gap-field);
+    & details {
+      border-block-start: var(--b-line-hair) solid var(--b-color-border-subtle);
+      &:last-child {
+        border-block-end: var(--b-line-hair) solid var(--b-color-border-subtle);
+      }
+    }
+    & summary {
+      display: flex;
+      align-items: center;
+      gap: var(--b-gap-inline);
+      min-block-size: var(--b-size-control);
+      padding-block: var(--b-space-2);
+      cursor: pointer;
+      list-style: none;
+      &::-webkit-details-marker {
+        display: none;
+      }
+      &:focus-visible {
+        outline: var(--b-line-bold) solid var(--b-color-focus);
+        outline-offset: -2px;
+      }
+    }
+  }
+  /* The chevron turns with the details, as with aria-expanded elsewhere. */
+  .docs-changelog__list details[open] > summary > .b-chevron {
+    rotate: 90deg;
+  }
+  .docs-changelog__version {
+    margin: 0;
+    font: var(--b-font-weight-medium) var(--b-font-size-3) / var(--b-font-line-height-3) var(--b-font-family-ui);
+    font-variant-numeric: tabular-nums;
+  }
+  .docs-changelog__date {
+    margin-inline-start: auto;
+    color: var(--b-color-text-muted);
+    font-size: var(--b-font-size-1);
+    font-variant-numeric: tabular-nums;
+  }
+  .docs-changelog__body {
+    padding-block-end: var(--b-gap-group);
+    padding-inline-start: calc(var(--b-size-glyph) + var(--b-gap-inline));
+  }
+  .docs-changelog__summary {
+    margin: 0 0 var(--b-gap-field);
+    padding-block-end: var(--b-gap-field);
+    border-block-end: var(--b-line-hair) dashed var(--b-color-border-subtle);
+    color: var(--b-color-text-muted);
+    font-size: var(--b-font-size-1);
+  }
+  .docs-changelog__component {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: var(--b-gap-inline);
+    padding-block: var(--b-space-3);
+    border-block-start: var(--b-line-hair) dashed var(--b-color-border-subtle);
+    &:first-of-type {
+      border-block-start: 0;
+    }
+    & h3 {
+      margin: 0;
+      font-size: var(--b-font-size-2);
+      font-weight: var(--b-font-weight-medium);
+    }
+    & ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    & li {
+      padding-block: var(--b-space-1);
+    }
+  }
+  .docs-changelog__group {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: var(--b-gap-inline);
+    padding-block: var(--b-space-1);
+  }
+  .docs-changelog__kind {
+    padding-block-start: var(--b-space-1);
+    color: var(--b-color-text-muted);
+    font-size: var(--b-font-size-0);
+    &[data-kind='breaking'] {
+      color: var(--b-color-danger);
+    }
+  }
+  @media (max-width: 560px) {
+    .docs-changelog__component,
+    .docs-changelog__group {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   /* ---------- Code ---------- */

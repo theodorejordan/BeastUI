@@ -1,0 +1,10 @@
+---
+import Docs from '../layouts/Docs.astro';
+import ChangelogList from '../components/ChangelogList';
+import { changelog } from '../data/changelog';
+---
+
+<Docs title="Changelog" description="What changed in each BeastUI release, by component." bare="text">
+  <h1>Changelog</h1>
+  <ChangelogList client:load releases={changelog} />
+</Docs>

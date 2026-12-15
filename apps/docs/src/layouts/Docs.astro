@@ -92,9 +92,8 @@ const side = menu.filter((g) => (tabs[1]!.on ? g.title === 'Components' : g.titl
           <svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
         </button>
         <a class="docs-mark" href={home}>beastui</a>
-        <a class="b-btn docs-version" data-variant="secondary" href={`${REPO}/blob/main/packages/css/CHANGELOG.md`} aria-label={`v${css.version} changelog`}>
+        <a class="b-btn docs-version" data-variant="secondary" href={`${home}changelog/`} aria-label={`v${css.version} changelog`}>
           v{css.version}
-          <svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"></path></svg>
         </a>
         <nav class="docs-tabs" aria-label="Sections">
           {tabs.map((t) => (
