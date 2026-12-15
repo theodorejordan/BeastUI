@@ -6,11 +6,12 @@ test('disabled buttons leave the tab order; pending ones stay in it', async ({ p
   const stage = page.locator('.docs-demo__stage', { has: page.locator('[data-pending]') });
   const buttons = stage.locator('.b-btn');
   await buttons.nth(0).evaluate((b) => (b.closest('.docs-demo') as HTMLElement).scrollIntoView());
-  // Start from the element before the demo, then Tab through it.
-  await page.locator('h3', { hasText: 'Disabled and pending' }).evaluate((h) => {
-    h.setAttribute('tabindex', '-1');
-    h.focus();
-  });
+  // Start from the demo's picked tab, the stop just before its preview, then Tab through it.
+  await page
+    .locator('[data-test-demo]', { has: page.locator('[data-pending]') })
+    .first()
+    .locator('[data-test-demo-tab][aria-selected="true"]')
+    .focus();
   await page.keyboard.press('Tab');
   await expect(buttons.nth(2)).toBeFocused(); // the first pending one: the two disabled are skipped
   await page.keyboard.press('Tab');

@@ -18,7 +18,7 @@ import ModeSwitcher from '../components/ModeSwitcher';
 import ThemeSelect from '../components/ThemeSelect';
 import DocsMenu from '../components/DocsMenu.astro';
 import Footer from '../components/Footer.astro';
-import { getFamilies } from '../data/components';
+import { getFamilies, getPager } from '../data/components';
 import css from '../../../../packages/css/package.json';
 
 interface Props {
@@ -61,6 +61,8 @@ const tabs = [
 const REPO = 'https://github.com/theodorejordan/BeastUI';
 // The left column holds the current section only (the drawer keeps both: on small screens the
 // tabs are hidden, and it is the way to the other section).
+// The previous and next components, at the foot of a component page.
+const pager = getPager(here);
 const side = menu.filter((g) => (tabs[1]!.on ? g.title === 'Components' : g.title === 'Start'));
 ---
 
@@ -166,6 +168,22 @@ const side = menu.filter((g) => (tabs[1]!.on ? g.title === 'Components' : g.titl
       </script>
       <main class="docs-main">
         <slot />
+        {pager && (
+          <nav class="docs-pager" aria-label="Components">
+            {pager.prev && (
+              <a href={pager.prev.url} rel="prev" data-test-pager-link="prev">
+                <span>Previous</span>
+                {pager.prev.title}
+              </a>
+            )}
+            {pager.next && (
+              <a href={pager.next.url} rel="next" data-test-pager-link="next">
+                <span>Next</span>
+                {pager.next.title}
+              </a>
+            )}
+          </nav>
+        )}
       </main>
       {
         !Astro.props.bare && toc.length > 0 && (
@@ -192,6 +210,11 @@ const side = menu.filter((g) => (tabs[1]!.on ? g.title === 'Components' : g.titl
         const saved = JSON.parse(localStorage.getItem('beastui-docs') ?? 'null');
         if (saved?.theme && saved.theme !== 'core') {
           for (const stage of document.querySelectorAll('.docs-demo__stage, [data-demo-stage]')) stage.dataset.theme = saved.theme;
+          // The demo blocks take the theme's roundness (ThemeSwitcher.tsx, roundDemos).
+          for (const demo of document.querySelectorAll('.docs-demo')) {
+            const stage = demo.querySelector('.docs-demo__stage');
+            if (stage) demo.style.setProperty('--docs-demo-r', getComputedStyle(stage).getPropertyValue('--b-radius-3'));
+          }
         }
       } catch {}
     </script>

@@ -16,9 +16,17 @@ export const components = { pre: Pre };
 
 Type past 280 characters to see the error.
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><TextareaDemo client:visible /></div>
-</figure>
+<Demo html={`
+<div class="b-field">
+<label class="b-field__label" for="note">Note for the people you share with</label>
+<textarea class="b-input" id="note" aria-describedby="note-hint"></textarea>
+<p class="b-field__hint" id="note-hint">0 / 280</p>
+</div>
+`} preact={`
+<Field label="Note for the people you share with" hint={hint} error={error}>
+  <Textarea value={note} onInput={changeNote} />
+</Field>
+`}><TextareaDemo client:visible /></Demo>
 
 ## When to use it
 
@@ -38,6 +46,10 @@ Three lines high before you type. In Chrome and Edge it grows with its text up t
   <textarea class="b-input" id="note" aria-describedby="note-hint"></textarea>
   <p class="b-field__hint" id="note-hint">Shown under the file name.</p>
 </div>
+`} preact={`
+<Field label="Description" hint="Shown under the file name.">
+  <Textarea value={text} onInput={changeText} />
+</Field>
 `} />
 
 ### Error
@@ -48,6 +60,10 @@ Three lines high before you type. In Chrome and Edge it grows with its text up t
   <textarea class="b-input" id="msg" aria-invalid="true" aria-describedby="msg-error">Hi</textarea>
   <p class="b-field__error" id="msg-error">At least 10 characters.</p>
 </div>
+`} preact={`
+<Field label="Message" error="At least 10 characters.">
+  <Textarea value="Hi" onInput={changeMessage} />
+</Field>
 `} />
 
 ### Disabled
@@ -57,6 +73,10 @@ Three lines high before you type. In Chrome and Edge it grows with its text up t
   <label class="b-field__label" for="old">Archived note</label>
   <textarea class="b-input" id="old" disabled>Sent last year.</textarea>
 </div>
+`} preact={`
+<Field label="Archived note">
+  <Textarea value="Sent last year." disabled />
+</Field>
 `} />
 
 ## Accessibility

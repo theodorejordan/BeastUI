@@ -15,7 +15,14 @@ export const components = { pre: Pre };
 
 How far the task has gone. When the value changes, the fill moves to it.
 
-<Demo html={`
+<Demo preact={`
+<Progress
+  aria-label="Uploading"
+  value={3}
+  max={12}
+  valueText="3 of 12 files"
+/>
+`} html={`
 <div class="b-progress" role="progressbar" aria-label="Uploading" aria-valuemin="0" aria-valuemax="12" aria-valuenow="3" aria-valuetext="3 of 12 files" style="--b-progress-value: 25"></div>
 `} />
 
@@ -32,7 +39,9 @@ For a task that takes more than a second or two: an upload, an export, a sync.
 
 2px (`data-size="thin"`), beside other content: under a list row, along the edge of a bar. 4px is for a task the user waits for.
 
-<Demo html={`
+<Demo preact={`
+<Progress aria-label="Exporting" size="thin" value={64} />
+`} html={`
 <div class="b-progress" data-size="thin" role="progressbar" aria-label="Exporting" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" style="--b-progress-value: 64"></div>
 `} />
 
@@ -40,7 +49,9 @@ For a task that takes more than a second or two: an upload, an export, a sync.
 
 Leave out `aria-valuenow`: a segment goes back and forth. With reduced motion, it waits in the middle.
 
-<Demo html={`
+<Demo preact={`
+<Progress aria-label="Syncing" />
+`} html={`
 <div class="b-progress" role="progressbar" aria-label="Syncing"></div>
 `} />
 

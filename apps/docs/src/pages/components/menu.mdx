@@ -4,6 +4,7 @@ group: Actions
 title: Menu
 description: "A list of actions opened by a button."
 ---
+import Demo from '../../components/Demo.astro';
 import MenuDemo from '../../components/MenuDemo';
 import Pre from '../../components/Pre.astro';
 
@@ -13,9 +14,31 @@ export const components = { pre: Pre };
 
 <p class="docs-lead">A list of actions opened by a button: rename, duplicate, delete. Also called a dropdown menu.</p>
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><MenuDemo client:visible /></div>
-</figure>
+<Demo preact={`
+<Menu trigger={<Button>Actions</Button>}>
+  <MenuGroup label="File">
+    <MenuItem onSelect={rename}>Rename</MenuItem>
+    <MenuItem onSelect={duplicate}>Duplicate</MenuItem>
+    <MenuItem disabled>Move to…</MenuItem>
+    <MenuItem onSelect={download}>Download</MenuItem>
+  </MenuGroup>
+  <MenuSeparator />
+  <MenuItem tone="danger" onSelect={remove}>Delete</MenuItem>
+</Menu>
+`} html={`
+<button class="b-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="m-1" popovertarget="m-1">Actions</button>
+<div class="b-menu" id="m-1" role="menu" popover="auto">
+<div class="b-menu-group" role="group" aria-labelledby="g-1">
+<div class="b-menu-label" id="g-1">File</div>
+<button class="b-menu-item" role="menuitem" tabindex="-1" type="button">Rename</button>
+<button class="b-menu-item" role="menuitem" tabindex="-1" type="button">Duplicate</button>
+<button class="b-menu-item" role="menuitem" tabindex="-1" type="button" aria-disabled="true">Move to…</button>
+<button class="b-menu-item" role="menuitem" tabindex="-1" type="button">Download</button>
+</div>
+<div class="b-menu-separator" role="separator"></div>
+<button class="b-menu-item" role="menuitem" tabindex="-1" type="button" data-tone="danger">Delete</button>
+</div>
+`}><MenuDemo client:visible /></Demo>
 
 ## When to use it
 

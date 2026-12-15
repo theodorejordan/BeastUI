@@ -15,9 +15,63 @@ export const components = { pre: Pre };
 
 <p class="docs-lead">Nested items that fold, like folders and their subfolders: open a branch, choose an item.</p>
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><TreeDemo client:visible /></div>
-</figure>
+<Demo
+  preact={`
+const [selected, setSelected] = useState('projects/website');
+
+<Tree
+  aria-label="Folders"
+  items={[
+    {
+      id: 'projects',
+      label: 'Projects',
+      count: 128,
+      children: [
+        { id: 'projects/website', label: 'Website', count: 54 },
+        { id: 'projects/archive', label: 'Archive', count: 13 },
+      ],
+    },
+    { id: 'finance', label: 'Finance', count: 87 },
+  ]}
+  selected={selected}
+  onSelect={setSelected}
+  defaultOpen={['projects']}
+/>
+`}
+  html={`
+<ul class="b-tree" aria-label="Folders">
+  <li>
+    <div class="b-tree-row" data-trail style="--b-tree-level: 0">
+      <button class="b-tree-toggle" type="button" aria-expanded="true" aria-label="Expand Projects">
+        <span class="b-chevron" aria-hidden="true"></span>
+      </button>
+      <button class="b-tree-name" type="button">Projects</button>
+      <span class="b-tree-count">128</span>
+    </div>
+    <ul>
+      <li>
+        <div class="b-tree-row" style="--b-tree-level: 1">
+          <button class="b-tree-name" type="button" aria-current="true">Website</button>
+          <span class="b-tree-count">54</span>
+        </div>
+      </li>
+      <li>
+        <div class="b-tree-row" style="--b-tree-level: 1">
+          <button class="b-tree-name" type="button">Archive</button>
+          <span class="b-tree-count">13</span>
+        </div>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <div class="b-tree-row" style="--b-tree-level: 0">
+      <button class="b-tree-name" type="button">Finance</button>
+      <span class="b-tree-count">87</span>
+    </div>
+  </li>
+</ul>
+`}
+><TreeDemo client:visible /></Demo>
 
 ## When to use it
 
@@ -43,9 +97,70 @@ Ask: does choosing the parent show something? A folder does (the files in it), s
 
 A menu of groups: click a heading anywhere to fold it.
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><TreeGroupDemo client:visible /></div>
-</figure>
+<Demo
+  preact={`
+const [selected, setSelected] = useState('tree');
+
+<Tree
+  aria-label="Menu"
+  items={[
+    {
+      id: 'start',
+      label: 'Getting started',
+      group: true,
+      children: [
+        { id: 'install', label: 'Install' },
+        { id: 'themes', label: 'Themes' },
+      ],
+    },
+    {
+      id: 'components',
+      label: 'Components',
+      group: true,
+      children: [
+        { id: 'button', label: 'Button' },
+        { id: 'tree', label: 'Tree' },
+      ],
+    },
+  ]}
+  selected={selected}
+  onSelect={setSelected}
+  defaultOpen={['start', 'components']}
+/>
+`}
+  html={`
+<ul class="b-tree" aria-label="Menu">
+  <li>
+    <div class="b-tree-row" style="--b-tree-level: 0">
+      <button class="b-tree-toggle" type="button" data-group aria-expanded="true">
+        <span class="b-chevron" aria-hidden="true"></span>
+        <span>Getting started</span>
+      </button>
+    </div>
+    <ul>
+      <li>
+        <div class="b-tree-row" style="--b-tree-level: 1">
+          <button class="b-tree-name" type="button">Install</button>
+        </div>
+      </li>
+      <li>
+        <div class="b-tree-row" style="--b-tree-level: 1">
+          <button class="b-tree-name" type="button">Themes</button>
+        </div>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <div class="b-tree-row" style="--b-tree-level: 0">
+      <button class="b-tree-toggle" type="button" data-group aria-expanded="false">
+        <span class="b-chevron" aria-hidden="true"></span>
+        <span>Components</span>
+      </button>
+    </div>
+  </li>
+</ul>
+`}
+><TreeGroupDemo client:visible /></Demo>
 
 ## How it behaves
 
@@ -63,7 +178,26 @@ The chosen row keeps the tint and a bold edge; its parents keep the tint, so the
 
 Nested lists and two buttons per row. Each row says its depth with `--b-tree-level`. A leaf has no arrow: its name stays in line with its siblings'.
 
-<Demo panel html={`
+<Demo
+  panel
+  preact={`
+<Tree
+  aria-label="Folders"
+  items={[
+    {
+      id: 'projects',
+      label: 'Projects',
+      count: 128,
+      children: [{ id: 'projects/website', label: 'Website', count: 54 }],
+    },
+    { id: 'finance', label: 'Finance', count: 87 },
+    { id: 'sets', label: 'Sets', group: true, children: [{ id: 'sets/a', label: 'Set A' }] },
+  ]}
+  selected="projects/website"
+  defaultOpen={['projects']}
+/>
+`}
+  html={`
 <ul class="b-tree" aria-label="Folders">
   <li>
     <div class="b-tree-row" style="--b-tree-level: 0">

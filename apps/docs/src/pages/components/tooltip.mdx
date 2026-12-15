@@ -4,6 +4,7 @@ group: Overlays
 title: Tooltip
 description: "A short line that names a control, on hover and focus."
 ---
+import Demo from '../../components/Demo.astro';
 import TooltipDemo from '../../components/TooltipDemo';
 import Pre from '../../components/Pre.astro';
 
@@ -13,9 +14,32 @@ export const components = { pre: Pre };
 
 <p class="docs-lead">A short line that names or describes a control, on hover and on keyboard focus.</p>
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><TooltipDemo client:visible /></div>
-</figure>
+<Demo preact={`
+<Tooltip content="Download" mode="label">
+  <Button iconOnly aria-label="Download">
+    <svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+    </svg>
+  </Button>
+</Tooltip>
+<Tooltip content="Share" mode="label">
+  <Button iconOnly aria-label="Share">
+    <svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 15V4M7 9l5-5 5 5M5 14v6h14v-6" />
+    </svg>
+  </Button>
+</Tooltip>
+<Tooltip content="Last synced 2 minutes ago, by the desktop app">
+  <Button variant="quiet">Budget 2027.xlsx</Button>
+</Tooltip>
+`} html={`
+<button class="b-btn" data-variant="secondary" data-icon aria-label="Download" aria-labelledby="tip-1"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
+<div class="b-tooltip" id="tip-1" role="tooltip" popover="manual">Download</div>
+<button class="b-btn" data-variant="secondary" data-icon aria-label="Share" aria-labelledby="tip-2"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 14v6h14v-6"/></svg></button>
+<div class="b-tooltip" id="tip-2" role="tooltip" popover="manual">Share</div>
+<button class="b-btn" data-variant="quiet" aria-describedby="tip-3">Budget 2027.xlsx</button>
+<div class="b-tooltip" id="tip-3" role="tooltip" popover="manual">Last synced 2 minutes ago, by the desktop app</div>
+`}><TooltipDemo client:visible /></Demo>
 
 ## When to use it
 

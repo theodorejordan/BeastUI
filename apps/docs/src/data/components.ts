@@ -25,3 +25,11 @@ export const getFamilies = () => FAMILIES.map((title) => {
       .sort((a, b) => a.title.localeCompare(b.title)),
   };
 });
+
+// The pages before and after `here` in the menu's order, across families, for the links at the
+// foot of a component page. Nothing for a page outside the list.
+export const getPager = (here: string) => {
+  const all = getFamilies().flatMap((f) => f.links);
+  const at = all.findIndex((l) => l.url === here);
+  return at < 0 ? undefined : { prev: all[at - 1], next: all[at + 1] };
+};

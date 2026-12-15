@@ -14,9 +14,25 @@ export const components = { pre: Pre };
 
 <p class="docs-lead">A value picked along a range, by feel.</p>
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><SliderDemo client:visible /></div>
-</figure>
+<Demo html={`
+<div class="b-field">
+<div class="b-field__head">
+<label class="b-field__label" for="quality">Image quality</label>
+<output class="b-field__value" for="quality" aria-hidden="true">80%</output>
+</div>
+<input class="b-slider" id="quality" type="range" min="0" max="100" value="80" aria-valuetext="80%" style="--b-slider-value: 0.8" />
+</div>
+<div class="b-field">
+<div class="b-field__head">
+<label class="b-field__label" for="volume">Preview volume</label>
+<output class="b-field__value" for="volume" aria-hidden="true">60%</output>
+</div>
+<input class="b-slider" id="volume" type="range" min="0" max="100" step="10" value="60" aria-valuetext="60%" style="--b-slider-value: 0.6" />
+</div>
+`} preact={`
+<Slider label="Image quality" value={quality} onChange={setQuality} format={(v) => \`\${v}%\`} />
+<Slider label="Preview volume" value={volume} onChange={setVolume} step={10} format={(v) => \`\${v}%\`} />
+`}><SliderDemo client:visible /></Demo>
 
 ## When to use it
 
@@ -31,15 +47,39 @@ For a value where seeing it change matters more than its exact figure: a quality
 
 For a value that is both felt and exact. Both change the same value.
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><SliderDemo client:visible variant="paired" /></div>
-</figure>
+<Demo html={`
+<div class="b-field">
+<div class="b-field__head">
+<label class="b-field__label" for="zoom">Zoom</label>
+</div>
+<input class="b-slider" id="zoom" type="range" min="25" max="400" step="25" value="100" style="--b-slider-value: 0.2" />
+</div>
+<span class="b-input b-number">
+<input type="text" inputmode="numeric" autocomplete="off" value="100" aria-label="Zoom, in percent" aria-describedby="zoom-unit" />
+<span class="b-input__unit" id="zoom-unit">%</span>
+<span class="b-number__steps">
+<button class="b-number__step" data-step="down" type="button" tabindex="-1" aria-label="Decrease"></button>
+<button class="b-number__step" data-step="up" type="button" tabindex="-1" aria-label="Increase"></button>
+</span>
+</span>
+`} preact={`
+<Slider label="Zoom" value={zoom} onChange={setZoom} min={25} max={400} step={25} showValue={false} />
+<NumberInput aria-label="Zoom, in percent" value={zoom} onChange={setZoom} min={25} max={400} step={25} unit="%" />
+`}><SliderDemo client:visible variant="paired" /></Demo>
 
 ### Disabled
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><SliderDemo client:visible variant="disabled" /></div>
-</figure>
+<Demo html={`
+<div class="b-field">
+<div class="b-field__head">
+<label class="b-field__label" for="quality-off">Image quality</label>
+<output class="b-field__value" for="quality-off" aria-hidden="true">80%</output>
+</div>
+<input class="b-slider" id="quality-off" type="range" min="0" max="100" value="80" aria-valuetext="80%" style="--b-slider-value: 0.8" disabled />
+</div>
+`} preact={`
+<Slider label="Image quality" value={80} onChange={setQuality} format={(v) => \`\${v}%\`} disabled />
+`}><SliderDemo client:visible variant="disabled" /></Demo>
 
 ## How it behaves
 
@@ -71,6 +111,8 @@ The fill reads `--b-slider-value`, the value as a share of the range (0 to 1): C
   <input class="b-slider" id="quality" type="range" min="0" max="100" value="80" aria-valuetext="80%" style="--b-slider-value: 0.8"
     oninput="this.style.setProperty('--b-slider-value', (this.value - this.min) / (this.max - this.min))" />
 </div>
+`} preact={`
+<Slider label="Image quality" value={quality} onChange={setQuality} format={(v) => \`\${v}%\`} />
 `} />
 
 | Markup | Effect |

@@ -17,6 +17,9 @@ export const components = { pre: Pre };
 <Demo html={`
 <button class="b-btn" data-variant="primary" type="button">Upload 3 files</button>
 <button class="b-btn" data-variant="secondary" type="button">Cancel</button>
+`} preact={`
+<Button variant="primary">Upload 3 files</Button>
+<Button>Cancel</Button>
 `} />
 
 ## When to use it
@@ -38,6 +41,11 @@ For an action on this page: save, upload, delete, open a modal.
 <button class="b-btn" data-variant="secondary" type="button">Export all</button>
 <button class="b-btn" data-variant="quiet" type="button">Clear</button>
 <button class="b-btn" data-variant="danger" type="button">Delete</button>
+`} preact={`
+<Button variant="primary">Upload 3 files</Button>
+<Button>Export all</Button>
+<Button variant="quiet">Clear</Button>
+<Button variant="danger">Delete</Button>
 `} />
 
 ### Link
@@ -46,6 +54,10 @@ A text action with no box: underlined ink text, as tall as the line it sits in. 
 
 <Demo html={`
 <p style="margin:0">3 files selected. <button class="b-btn" data-variant="link" type="button">Select all</button> · <button class="b-btn" data-variant="link" type="button">Clear</button></p>
+`} preact={`
+<p>
+  3 files selected. <Button variant="link">Select all</Button> · <Button variant="link">Clear</Button>
+</p>
 `} />
 
 ### With an icon
@@ -60,6 +72,14 @@ An icon before the label gets a slightly smaller inset, so it looks as evenly pa
 <button class="b-btn" data-variant="secondary" data-icon type="button" aria-label="Settings">
   <svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
 </button>
+`} preact={`
+<Button>
+  <svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true">…</svg>
+  Filters
+</Button>
+<Button iconOnly aria-label="Settings">
+  <svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true">…</svg>
+</Button>
 `} />
 
 ### Disabled and pending
@@ -74,13 +94,22 @@ Two different states, two different looks.
 <button class="b-btn" data-variant="secondary" type="button" disabled>Undo</button>
 <button class="b-btn" data-variant="primary" type="button" aria-disabled="true" data-pending>Save</button>
 <button class="b-btn" data-variant="secondary" type="button" aria-disabled="true" data-pending>Export all</button>
+`} preact={`
+<Button variant="primary" disabled>Save</Button>
+<Button disabled>Undo</Button>
+<Button variant="primary" pending>Save</Button>
+<Button pending>Export all</Button>
 `} />
 
 Try it: the save below takes two seconds.
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><PendingDemo client:visible /></div>
-</figure>
+<Demo preact={`
+const [saving, setSaving] = useState(false);
+
+<Button variant="primary" pending={saving} onClick={save}>Save</Button>
+`} html={`
+<button class="b-btn" data-variant="primary" type="button" aria-disabled="true" data-pending>Save</button>
+`}><PendingDemo client:visible /></Demo>
 
 ### Saying why
 

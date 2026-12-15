@@ -14,9 +14,22 @@ export const components = { pre: Pre };
 
 <p class="docs-lead">News about something that just happened, in a corner of the screen. It leaves on its own, and a screen reader announces it. Also called a toast.</p>
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><NotificationDemo client:visible /></div>
-</figure>
+<Demo preact={`
+// Once, in the app's root.
+<Notifications />
+
+<Button onClick={copyLink}>Copy link</Button>
+
+function copyLink() {
+  notify({ message: 'Link copied' });
+}
+`} html={`
+<section class="b-notifications" popover="manual" data-placement="bottom-end" aria-label="Notifications">
+<ol class="b-notifications__list" tabindex="-1"></ol>
+<div class="b-notifications__announce" role="status"></div>
+<div class="b-notifications__announce" role="alert"></div>
+</section>
+`}><NotificationDemo client:visible /></Demo>
 
 ## When to use it
 
@@ -32,7 +45,9 @@ To confirm or report the result of something the user did, when that result is n
 
 No tone: the ink tint over the raised ground, so the box stays opaque over the page.
 
-<Demo html={`
+<Demo preact={`
+notify({ message: 'Link copied' });
+`} html={`
 <ol class="b-notifications__list">
   <li class="b-notification">
     <div class="b-alert">
@@ -50,7 +65,12 @@ No tone: the ink tint over the raised ground, so the box stays opaque over the p
 
 One action, to undo or to see the result. The notification leaves like the others, so what the action does must also be possible elsewhere in the app.
 
-<Demo html={`
+<Demo preact={`
+notify({
+  message: 'Contract.pdf moved to the bin',
+  actions: (close) => <Button onClick={() => { restore(); close(); }}>Undo</Button>,
+});
+`} html={`
 <ol class="b-notifications__list">
   <li class="b-notification">
     <div class="b-alert">
@@ -69,7 +89,13 @@ One action, to undo or to see the result. The notification leaves like the other
 
 `tone: 'danger'`: the alert's red. A screen reader hears it at once.
 
-<Demo html={`
+<Demo preact={`
+notify({
+  tone: 'danger',
+  title: 'Couldn’t upload Logo.svg',
+  message: 'The file is over the 2 GB limit.',
+});
+`} html={`
 <ol class="b-notifications__list">
   <li class="b-notification">
     <div class="b-alert" data-tone="danger">
@@ -88,7 +114,13 @@ One action, to undo or to see the result. The notification leaves like the other
 
 `tone: 'warning'`: the alert's yellow.
 
-<Demo html={`
+<Demo preact={`
+notify({
+  tone: 'warning',
+  title: 'Storage almost full',
+  message: '95 GB of 100 GB used.',
+});
+`} html={`
 <ol class="b-notifications__list">
   <li class="b-notification">
     <div class="b-alert" data-tone="warning">

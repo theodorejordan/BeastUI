@@ -14,9 +14,26 @@ export const components = { pre: Pre };
 
 <p class="docs-lead">Pick one of 2–5 options, shown side by side. The outline slides to the picked one.</p>
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><SegmentedDemo client:visible /></div>
-</figure>
+<Demo preact={`
+const [sort, setSort] = useState('name');
+
+<SegmentedControl
+  label="Sort files"
+  options={[
+    { value: 'name', label: 'Name' },
+    { value: 'date', label: 'Date added' },
+    { value: 'size', label: 'Size' },
+  ]}
+  value={sort}
+  onChange={setSort}
+/>
+`} html={`
+<div class="b-seg" role="radiogroup" aria-label="Sort files">
+<label><input type="radio" name="sort" value="name" checked /><span>Name</span></label>
+<label><input type="radio" name="sort" value="date" /><span>Date added</span></label>
+<label><input type="radio" name="sort" value="size" /><span>Size</span></label>
+</div>
+`}><SegmentedDemo client:visible /></Demo>
 
 ## When to use it
 
@@ -32,7 +49,20 @@ For a short, exclusive choice whose effect shows at once: a sort order, a view, 
 
 `data-size="small"` is one size step under a button, the height of a button in a table row. It fits a list header or a toolbar line, where the normal height is too tall.
 
-<Demo html={`
+<Demo preact={`
+const [order, setOrder] = useState('alpha');
+
+<SegmentedControl
+  label="Order"
+  size="small"
+  options={[
+    { value: 'alpha', label: 'A–Z' },
+    { value: 'recent', label: 'Recent' },
+  ]}
+  value={order}
+  onChange={setOrder}
+/>
+`} html={`
 <div class="b-seg" data-size="small" role="radiogroup" aria-label="Order">
   <label><input type="radio" name="order" value="alpha" checked /><span>A–Z</span></label>
   <label><input type="radio" name="order" value="recent" /><span>Recent</span></label>
@@ -43,7 +73,19 @@ For a short, exclusive choice whose effect shows at once: a sort order, a view, 
 
 An option that can't be picked right now fades and is skipped by the arrow keys.
 
-<Demo html={`
+<Demo preact={`
+const [version, setVersion] = useState('draft');
+
+<SegmentedControl
+  label="Version"
+  options={[
+    { value: 'draft', label: 'Draft' },
+    { value: 'published', label: 'Published', disabled: true },
+  ]}
+  value={version}
+  onChange={setVersion}
+/>
+`} html={`
 <div class="b-seg" role="radiogroup" aria-label="Version">
   <label><input type="radio" name="version" value="draft" checked /><span>Draft</span></label>
   <label><input type="radio" name="version" value="published" disabled /><span>Published</span></label>

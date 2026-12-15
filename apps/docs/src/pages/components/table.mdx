@@ -15,9 +15,61 @@ export const components = { pre: Pre };
 
 <p class="docs-lead">Rows of things with the same fields: sort them, select some, act on them.</p>
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><TableDemo client:visible /></div>
-</figure>
+<Demo
+  preact={`
+const sort = useSort(files, {
+  name: (a, b) => compareText(a.name, b.name),
+  size: (a, b) => a.bytes - b.bytes,
+});
+const selection = useSelection(sort.rows.map((f) => f.id));
+
+<table class="b-table">
+  <thead>
+    <tr>
+      <th data-select><Checkbox aria-label="Select all files" {...selection.allCheckbox()} /></th>
+      <SortHeader column="name" sort={sort} grow>Name</SortHeader>
+      <SortHeader column="size" sort={sort} align="end">Size</SortHeader>
+    </tr>
+  </thead>
+  <tbody>
+    {sort.rows.map((f) => (
+      <tr key={f.id} {...selection.row(f.id, () => open(f))}>
+        <td data-select><Checkbox aria-label={\`Select \${f.name}\`} {...selection.checkbox(f.id)} /></td>
+        <td data-grow>{f.name}</td>
+        <td data-align="end">{f.size}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+`}
+  html={`
+<table class="b-table">
+  <thead>
+    <tr>
+      <th data-select><input class="b-checkbox" type="checkbox" aria-label="Select all files" /></th>
+      <th data-grow aria-sort="ascending">
+        <button type="button" class="b-table-sort">Name</button>
+      </th>
+      <th data-align="end">
+        <button type="button" class="b-table-sort">Size</button>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-select><input class="b-checkbox" type="checkbox" aria-label="Select Budget 2027.xlsx" /></td>
+      <td data-grow>Budget 2027.xlsx</td>
+      <td data-align="end">84 kB</td>
+    </tr>
+    <tr data-selected>
+      <td data-select><input class="b-checkbox" type="checkbox" aria-label="Select Contract.pdf" checked /></td>
+      <td data-grow>Contract.pdf</td>
+      <td data-align="end">312 kB</td>
+    </tr>
+  </tbody>
+</table>
+`}
+><TableDemo client:visible /></Demo>
 
 ## When to use it
 
@@ -32,9 +84,74 @@ For a list people compare or scan by column: files, orders, users.
 
 More about one row, without leaving the table: its details, a preview, a short form. A click on the row opens a second row under it, which takes the full width and can hold anything. Cmd+click and Shift+click still select.
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><TableDetailDemo client:visible /></div>
-</figure>
+<Demo
+  preact={`
+const selection = useSelection(files.map((f) => f.id));
+const detail = useDetail();
+
+<table class="b-table">
+  <thead>
+    <tr>
+      <th data-select><Checkbox aria-label="Select all files" {...selection.allCheckbox()} /></th>
+      <th data-grow>Name</th>
+      <th data-align="end">Size</th>
+    </tr>
+  </thead>
+  <tbody>
+    {files.map((f) => (
+      <Fragment key={f.id}>
+        <tr {...detail.row(f.id)} {...selection.row(f.id, () => detail.toggle(f.id))}>
+          <td data-select><Checkbox aria-label={\`Select \${f.name}\`} {...selection.checkbox(f.id)} /></td>
+          <td data-grow>
+            <button class="b-table-open" {...detail.button(f.id)}>{f.name}</button>
+          </td>
+          <td data-align="end">{f.size}</td>
+        </tr>
+        {detail.isOpen(f.id) && (
+          <tr {...detail.detail(f.id)}>
+            <td colSpan={3}>
+              <div class="b-table-reveal"><div>Spreadsheet, in Finance, owned by Sam.</div></div>
+            </td>
+          </tr>
+        )}
+      </Fragment>
+    ))}
+  </tbody>
+</table>
+`}
+  html={`
+<table class="b-table">
+  <thead>
+    <tr>
+      <th data-select><input class="b-checkbox" type="checkbox" aria-label="Select all files" /></th>
+      <th data-grow>Name</th>
+      <th data-align="end">Size</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr data-open>
+      <td data-select><input class="b-checkbox" type="checkbox" aria-label="Select Budget 2027.xlsx" /></td>
+      <td data-grow>
+        <button class="b-table-open" type="button" aria-expanded="true" aria-controls="detail-1">Budget 2027.xlsx</button>
+      </td>
+      <td data-align="end">84 kB</td>
+    </tr>
+    <tr data-detail id="detail-1">
+      <td colspan="3">
+        <div class="b-table-reveal"><div>Spreadsheet, in Finance, owned by Sam.</div></div>
+      </td>
+    </tr>
+    <tr>
+      <td data-select><input class="b-checkbox" type="checkbox" aria-label="Select Contract.pdf" /></td>
+      <td data-grow>
+        <button class="b-table-open" type="button" aria-expanded="false" aria-controls="detail-2">Contract.pdf</button>
+      </td>
+      <td data-align="end">312 kB</td>
+    </tr>
+  </tbody>
+</table>
+`}
+><TableDetailDemo client:visible /></Demo>
 
 The row is the target. Its name is a `<button class="b-table-open">`, so the keyboard reaches it and a screen reader hears "collapsed" or "expanded". A chevron before the name shows the state: it points at the end when closed and turns down when open. `useDetail` keeps the open rows and wires the rest: `data-open` on the open row, `aria-expanded` and `aria-controls` on its button, `data-detail` and the matching id on the row under it.
 

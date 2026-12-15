@@ -14,9 +14,48 @@ export const components = { pre: Pre };
 
 <p class="docs-lead">Pick several values from a list, in a form. The box is the select's; the list has a check box on each row and stays open while you pick.</p>
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><MultiSelectDemo client:visible /></div>
-</figure>
+<Demo html={`
+<div class="b-field">
+<label class="b-field__label" id="f-label" for="f">Export as</label>
+<button class="b-select" type="button" id="f" aria-haspopup="listbox" aria-expanded="false" aria-controls="f-list" aria-labelledby="f-label f-value" popovertarget="f-list">
+<span id="f-value" hidden>PDF, CSV, Excel workbook</span>
+<span class="b-select__text" aria-hidden="true"><span class="b-select__value">PDF, CSV</span><span class="b-select__more">+1</span></span>
+</button>
+<div class="b-listbox" id="f-list" role="listbox" aria-multiselectable="true" aria-labelledby="f-label" popover="auto">
+<div class="b-listbox-group" role="group" aria-labelledby="f-docs">
+<div class="b-listbox-label" id="f-docs">Documents</div>
+<div class="b-listbox-option" role="option" tabindex="-1" aria-selected="true"><span class="b-listbox-check" aria-hidden="true"></span>PDF</div>
+<div class="b-listbox-option" role="option" tabindex="-1" aria-selected="false"><span class="b-listbox-check" aria-hidden="true"></span>Word document</div>
+</div>
+<div class="b-listbox-group" role="group" aria-labelledby="f-data">
+<div class="b-listbox-label" id="f-data">Data</div>
+<div class="b-listbox-option" role="option" tabindex="-1" aria-selected="true"><span class="b-listbox-check" aria-hidden="true"></span>CSV</div>
+<div class="b-listbox-option" role="option" tabindex="-1" aria-selected="true"><span class="b-listbox-check" aria-hidden="true"></span>Excel workbook</div>
+<div class="b-listbox-option" role="option" tabindex="-1" aria-selected="false" aria-disabled="true"><span class="b-listbox-check" aria-hidden="true"></span>JSON</div>
+</div>
+</div>
+<p class="b-field__hint" id="f-hint">3 files per export.</p>
+</div>
+`} preact={`
+<Field label="Export as" hint="3 files per export.">
+  <MultiSelect
+    value={formats}
+    onChange={setFormats}
+    placeholder="Choose formats"
+    options={[
+      { label: 'Documents', options: [
+        { value: 'pdf', label: 'PDF' },
+        { value: 'docx', label: 'Word document' },
+      ] },
+      { label: 'Data', options: [
+        { value: 'csv', label: 'CSV' },
+        { value: 'xlsx', label: 'Excel workbook' },
+        { value: 'json', label: 'JSON', disabled: true },
+      ] },
+    ]}
+  />
+</Field>
+`}><MultiSelectDemo client:visible /></Demo>
 
 ## When to use it
 
@@ -30,9 +69,33 @@ For several values out of a known list too long to show at once: export formats,
 
 ### Error
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><MultiSelectErrorDemo client:visible /></div>
-</figure>
+<Demo html={`
+<div class="b-field">
+<label class="b-field__label" id="t-label" for="t">File types</label>
+<button class="b-select" type="button" id="t" aria-haspopup="listbox" aria-expanded="false" aria-controls="t-list" aria-labelledby="t-label" aria-invalid="true" aria-describedby="t-error" popovertarget="t-list">
+<span class="b-select__text"><span class="b-select__placeholder">Choose file types</span></span>
+</button>
+<div class="b-listbox" id="t-list" role="listbox" aria-multiselectable="true" aria-labelledby="t-label" popover="auto">
+<div class="b-listbox-option" role="option" tabindex="-1" aria-selected="false"><span class="b-listbox-check" aria-hidden="true"></span>Images</div>
+<div class="b-listbox-option" role="option" tabindex="-1" aria-selected="false"><span class="b-listbox-check" aria-hidden="true"></span>Videos</div>
+<div class="b-listbox-option" role="option" tabindex="-1" aria-selected="false"><span class="b-listbox-check" aria-hidden="true"></span>Audio</div>
+</div>
+<p class="b-field__error" id="t-error">Choose at least one file type.</p>
+</div>
+`} preact={`
+<Field label="File types" error="Choose at least one file type.">
+  <MultiSelect
+    value={types}
+    onChange={setTypes}
+    placeholder="Choose file types"
+    options={[
+      { value: 'image', label: 'Images' },
+      { value: 'video', label: 'Videos' },
+      { value: 'audio', label: 'Audio' },
+    ]}
+  />
+</Field>
+`}><MultiSelectErrorDemo client:visible /></Demo>
 
 The `Field`'s `error` marks the box invalid. It stays written out under the box, and goes as soon as the value is valid.
 
@@ -47,6 +110,18 @@ The `Field`'s `error` marks the box invalid. It stays written out under the box,
     <span class="b-select__text" aria-hidden="true"><span class="b-select__value">English, French</span></span>
   </button>
 </div>
+`} preact={`
+<Field label="Languages">
+  <MultiSelect
+    value={['en', 'fr']}
+    onChange={setLangs}
+    options={[
+      { value: 'en', label: 'English' },
+      { value: 'fr', label: 'French' },
+    ]}
+    disabled
+  />
+</Field>
 `} />
 
 ## How it behaves

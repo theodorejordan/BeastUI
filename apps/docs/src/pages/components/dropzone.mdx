@@ -15,9 +15,24 @@ export const components = { pre: Pre };
 
 <p class="docs-lead">A place to drop files, with a button that opens the file picker. Also called a file upload or a file drop.</p>
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><DropzoneDemo client:visible /></div>
-</figure>
+<Demo preact={`
+<Dropzone
+  accept="application/pdf,image/*"
+  maxSize={20 * 1024 * 1024}
+  description="PDF or image, up to 20 MB."
+  status={status}
+  invalid={invalid}
+  onFiles={upload}
+/>
+`} html={`
+<div class="b-dropzone">
+<div class="b-dropzone__media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></div>
+<p class="b-dropzone__title">Drop a file here</p>
+<p class="b-dropzone__description">PDF or image, up to 20 MB.</p>
+<div class="b-dropzone__actions"><button class="b-btn" data-variant="secondary" type="button">Choose file</button></div>
+<p class="b-dropzone__status" role="status"></p>
+</div>
+`}><DropzoneDemo client:visible /></Demo>
 
 ## When to use it
 
@@ -59,7 +74,15 @@ When the user brings files from their computer: a document to attach, a recordin
 
 `data-invalid`: the last files were refused. The border and the status line turn red, and the line says which file and why.
 
-<Demo html={`
+<Demo preact={`
+<Dropzone
+  accept="application/pdf,image/*"
+  description="PDF or image, up to 20 MB."
+  status="Budget 2027.xlsx isn’t a PDF or an image."
+  invalid
+  onFiles={upload}
+/>
+`} html={`
 <div class="b-dropzone" data-invalid>
   <div class="b-dropzone__media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></div>
   <p class="b-dropzone__title">Drop a file here</p>
@@ -73,7 +96,15 @@ When the user brings files from their computer: a document to attach, a recordin
 
 While the app reads the file, the status line says so, and `data-disabled` stops a second drop. The tile and the button fade; the text stays readable, since it says why.
 
-<Demo html={`
+<Demo preact={`
+<Dropzone
+  accept="application/pdf,image/*"
+  description="PDF or image, up to 20 MB."
+  status="Checking Contract.pdf…"
+  disabled
+  onFiles={upload}
+/>
+`} html={`
 <div class="b-dropzone" data-disabled>
   <div class="b-dropzone__media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></div>
   <p class="b-dropzone__title">Drop a file here</p>
@@ -87,7 +118,9 @@ While the app reads the file, the status line says so, and `data-disabled` stops
 
 In a narrow panel, the title and the button are enough: leave out the icon and the description.
 
-<Demo html={`
+<Demo preact={`
+<Dropzone icon={false} title="Drop the new version here" onFiles={replace} />
+`} html={`
 <div class="b-dropzone">
   <p class="b-dropzone__title">Drop the new version here</p>
   <div class="b-dropzone__actions"><button class="b-btn" data-variant="secondary" type="button">Choose file</button></div>
@@ -98,9 +131,44 @@ In a narrow panel, the title and the button are enough: leave out the icon and t
 
 `useFileDrop` turns any element into a drop target: a list, a panel, the main area. With `class="b-dropzone-target"`, nothing shows until files are held over it; then a dashed ink outline appears inside its edge, with a tint over its content. Drop files on the list below.
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><DropzoneTargetDemo client:visible /></div>
-</figure>
+<Demo preact={`
+const drop = useFileDrop({ multiple: true, onFiles: add });
+
+<section class="b-dropzone-target" aria-label="Projects" {...drop.props}>
+  <table class="b-table">
+    <thead>
+      <tr>
+        <th data-grow>Projects</th>
+      </tr>
+    </thead>
+    <tbody>
+      {files.map((name) => (
+        <tr key={name}>
+          <td data-grow>{name}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</section>
+`} html={`
+<section class="b-dropzone-target" aria-label="Projects">
+<table class="b-table">
+<thead>
+<tr>
+<th data-grow>Projects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-grow>Budget 2027.xlsx</td>
+</tr>
+<tr>
+<td data-grow>Contract.pdf</td>
+</tr>
+</tbody>
+</table>
+</section>
+`}><DropzoneTargetDemo client:visible /></Demo>
 
 A region has no button of its own: the same action must be somewhere in the app, such as an Upload button in the toolbar.
 

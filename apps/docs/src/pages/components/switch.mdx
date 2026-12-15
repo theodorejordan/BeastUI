@@ -14,9 +14,23 @@ export const components = { pre: Pre };
 
 <p class="docs-lead">Turn a setting on or off, applied at once.</p>
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><SwitchDemo client:visible /></div>
-</figure>
+<Demo html={`
+<label class="b-check">
+<input class="b-switch" type="checkbox" role="switch" />
+<span>Show hidden files</span>
+</label>
+<label class="b-check">
+<input class="b-switch" type="checkbox" role="switch" checked />
+<span>Sync over mobile data</span>
+</label>
+`} preact={`
+<Switch checked={hidden} onChange={setHidden}>
+  Show hidden files
+</Switch>
+<Switch checked={mobile} onChange={setMobile}>
+  Sync over mobile data
+</Switch>
+`}><SwitchDemo client:visible /></Demo>
 
 ## When to use it
 
@@ -36,6 +50,10 @@ The whole label is the target, as for the checkbox. A long label wraps; the swit
   <input class="b-switch" type="checkbox" role="switch" checked />
   <span>Sync over mobile data (large files wait for Wi-Fi)</span>
 </label>
+`} preact={`
+<Switch checked={mobile} onChange={setMobile}>
+  Sync over mobile data (large files wait for Wi-Fi)
+</Switch>
 `} />
 
 ### Alone
@@ -45,6 +63,9 @@ Without a visible label, the switch needs `aria-label`.
 <Demo html={`
 <input class="b-switch" type="checkbox" role="switch" aria-label="Share Report.pdf" />
 <input class="b-switch" type="checkbox" role="switch" aria-label="Share Budget.xlsx" checked />
+`} preact={`
+<Switch aria-label="Share Report.pdf" checked={false} onChange={shareReport} />
+<Switch aria-label="Share Budget.xlsx" checked onChange={shareBudget} />
 `} />
 
 ### Disabled
@@ -54,6 +75,10 @@ Without a visible label, the switch needs `aria-label`.
   <input class="b-switch" type="checkbox" role="switch" disabled />
   <span>Show hidden files</span>
 </label>
+`} preact={`
+<Switch checked={false} onChange={setHidden} disabled>
+  Show hidden files
+</Switch>
 `} />
 
 ## Accessibility

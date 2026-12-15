@@ -16,9 +16,37 @@ export const components = { pre: Pre };
 
 The first box shows a dash when some files are picked but not all.
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><CheckboxDemo client:visible /></div>
-</figure>
+<Demo html={`
+<label class="b-check">
+<input class="b-checkbox" type="checkbox" />
+<span>All files</span>
+</label>
+<label class="b-check">
+<input class="b-checkbox" type="checkbox" />
+<span>Report.pdf</span>
+</label>
+<label class="b-check">
+<input class="b-checkbox" type="checkbox" checked />
+<span>Budget.xlsx</span>
+</label>
+<label class="b-check">
+<input class="b-checkbox" type="checkbox" />
+<span>Slides.pdf</span>
+</label>
+`} preact={`
+<Checkbox
+  checked={picked.size === files.length}
+  indeterminate={picked.size > 0 && picked.size < files.length}
+  onChange={pickAll}
+>
+  All files
+</Checkbox>
+{files.map((file) => (
+  <Checkbox key={file} checked={picked.has(file)} onChange={(on) => toggle(file, on)}>
+    {file}
+  </Checkbox>
+))}
+`}><CheckboxDemo client:visible /></Demo>
 
 ## When to use it
 
@@ -38,6 +66,10 @@ The whole label is the target. A long label wraps; the box stays on the first li
   <input class="b-checkbox" type="checkbox" checked />
   <span>Email me when someone comments on a file I shared (at most once a day)</span>
 </label>
+`} preact={`
+<Checkbox checked={notify} onChange={setNotify}>
+  Email me when someone comments on a file I shared (at most once a day)
+</Checkbox>
 `} />
 
 ### Alone, in a table
@@ -47,6 +79,9 @@ Without a visible label, the box needs `aria-label`.
 <Demo html={`
 <input class="b-checkbox" type="checkbox" aria-label="Select Report.pdf" />
 <input class="b-checkbox" type="checkbox" aria-label="Select Budget.xlsx" checked />
+`} preact={`
+<Checkbox aria-label="Select Report.pdf" checked={false} onChange={pickReport} />
+<Checkbox aria-label="Select Budget.xlsx" checked onChange={pickBudget} />
 `} />
 
 ### Disabled
@@ -56,6 +91,10 @@ Without a visible label, the box needs `aria-label`.
   <input class="b-checkbox" type="checkbox" disabled />
   <span>Keep the original files</span>
 </label>
+`} preact={`
+<Checkbox checked={false} onChange={setKeep} disabled>
+  Keep the original files
+</Checkbox>
 `} />
 
 ## Accessibility

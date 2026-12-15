@@ -4,6 +4,7 @@ group: Overlays
 title: Popover
 description: "A floating box of any content, from a button."
 ---
+import Demo from '../../components/Demo.astro';
 import PopoverDemo from '../../components/PopoverDemo';
 import Pre from '../../components/Pre.astro';
 
@@ -13,9 +14,26 @@ export const components = { pre: Pre };
 
 <p class="docs-lead">A floating box with any content, opened by a button: a small filter, a detail, a short form.</p>
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><PopoverDemo client:visible /></div>
-</figure>
+<Demo preact={`
+const [open, setOpen] = useState(false);
+
+<Popover trigger={<Button>Filter</Button>} label="Filter files" open={open} onOpenChange={setOpen}>
+  <Checkbox checked={documents} onChange={setDocuments}>Documents</Checkbox>
+  <Checkbox checked={spreadsheets} onChange={setSpreadsheets}>Spreadsheets</Checkbox>
+  <Checkbox checked={images} onChange={setImages}>Images</Checkbox>
+  <Button variant="quiet" onClick={close}>Cancel</Button>
+  <Button variant="primary" onClick={apply}>Apply</Button>
+</Popover>
+`} html={`
+<button class="b-btn" aria-expanded="false" aria-controls="p-1" popovertarget="p-1">Filter</button>
+<div class="b-popover" id="p-1" role="dialog" aria-label="Filter files" popover="auto">
+<label class="b-check"><input class="b-checkbox" type="checkbox" checked /><span>Documents</span></label>
+<label class="b-check"><input class="b-checkbox" type="checkbox" checked /><span>Spreadsheets</span></label>
+<label class="b-check"><input class="b-checkbox" type="checkbox" checked /><span>Images</span></label>
+<button class="b-btn" data-variant="quiet" type="button">Cancel</button>
+<button class="b-btn" data-variant="primary" type="button">Apply</button>
+</div>
+`}><PopoverDemo client:visible /></Demo>
 
 ## When to use it
 

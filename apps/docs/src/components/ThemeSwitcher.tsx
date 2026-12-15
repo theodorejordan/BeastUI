@@ -26,6 +26,15 @@ const STORAGE_KEY = 'beastui-docs';
 // The demos, and the home's mosaic tiles (data-demo-stage), which are demos without code.
 const STAGES = '.docs-demo__stage, [data-demo-stage]';
 
+/** A demo block and its tabs take the demo theme's roundness (the rest of their frame stays
+ * core): read from its stage, which carries the theme. Same as the inline script in Docs.astro. */
+function roundDemos(): void {
+  for (const demo of document.querySelectorAll<HTMLElement>('.docs-demo')) {
+    const stage = demo.querySelector('.docs-demo__stage');
+    if (stage) demo.style.setProperty('--docs-demo-r', getComputedStyle(stage).getPropertyValue('--b-radius-3'));
+  }
+}
+
 function saved(): { theme?: Theme; mode?: Mode } {
   try {
     return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') ?? {};
@@ -41,6 +50,7 @@ function apply(theme: Theme, mode: Mode): void {
     if (theme === 'core') delete stage.dataset.theme;
     else stage.dataset.theme = theme;
   }
+  roundDemos();
   if (mode === 'system') delete root.dataset.mode;
   else root.dataset.mode = mode;
 }

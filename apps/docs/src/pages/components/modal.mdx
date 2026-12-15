@@ -15,9 +15,44 @@ export const components = { pre: Pre };
 
 <p class="docs-lead">A box in front of the page, for a short task or a question. The page waits behind it.</p>
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><ModalDemo client:visible /></div>
-</figure>
+<Demo preact={`
+const [open, setOpen] = useState(false);
+
+<Button onClick={show}>Rename Contract.pdf</Button>
+<Modal open={open} onClose={close}>
+  <ModalHeader>Rename file</ModalHeader>
+  <ModalBody>
+    <form id="rename-file" onSubmit={rename}>
+      <Field label="Name">
+        <Input value={name} autofocus onInput={edit} />
+      </Field>
+    </form>
+  </ModalBody>
+  <ModalFooter>
+    <Button onClick={close}>Cancel</Button>
+    <Button variant="primary" type="submit" form="rename-file">Rename</Button>
+  </ModalFooter>
+</Modal>
+`} html={`
+<dialog class="b-modal" aria-labelledby="rename-title">
+<header class="b-modal-head">
+<h2 class="b-modal-title" id="rename-title">Rename file</h2>
+<button class="b-btn b-modal-close" data-variant="quiet" data-icon type="button" aria-label="Close"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</header>
+<div class="b-modal-body">
+<form id="rename-file">
+<div class="b-field">
+<label class="b-field__label" for="name">Name</label>
+<input class="b-input" id="name" value="Contract.pdf" />
+</div>
+</form>
+</div>
+<footer class="b-modal-foot">
+<button class="b-btn" type="button">Cancel</button>
+<button class="b-btn" data-variant="primary" type="submit" form="rename-file">Rename</button>
+</footer>
+</dialog>
+`}><ModalDemo client:visible /></Demo>
 
 ## When to use it
 
@@ -32,7 +67,22 @@ For something the user must finish or answer before going on: rename a file, con
 
 `divided` draws a line between the header, the body and the footer, one inset on each side of it. Worth it when the body scrolls: the lines show where the content slides under.
 
-<Demo still html={`
+<Demo still preact={`
+const [open, setOpen] = useState(false);
+
+<Modal open={open} onClose={close} divided>
+  <ModalHeader>Export</ModalHeader>
+  <ModalBody>
+    <p>Choose what the file holds. Pages are kept in their order, and the layout stays as it is on screen.</p>
+    <p>Every page of the contract is included: the cover, the terms, the schedule and the annexes.</p>
+    <p>The export is saved in the folder you opened the file from.</p>
+  </ModalBody>
+  <ModalFooter>
+    <Button onClick={close}>Cancel</Button>
+    <Button variant="primary" onClick={exportFile}>Export</Button>
+  </ModalFooter>
+</Modal>
+`} html={`
 <div class="b-modal" data-divided>
   <header class="b-modal-head">
     <h3 class="b-modal-title">Export</h3>
@@ -54,7 +104,17 @@ For something the user must finish or answer before going on: rename a file, con
 
 A question needs no title: a body and a footer are enough. With no header there is no close button either, so the footer must offer the way out. Name the modal with `aria-label`.
 
-<Demo still html={`
+<Demo still preact={`
+const [open, setOpen] = useState(false);
+
+<Modal open={open} onClose={close} aria-label="Delete files">
+  <ModalBody>Delete 3 files? They stay in the bin for 30 days.</ModalBody>
+  <ModalFooter>
+    <Button onClick={close}>Cancel</Button>
+    <Button variant="danger" onClick={remove}>Delete</Button>
+  </ModalFooter>
+</Modal>
+`} html={`
 <div class="b-modal" aria-label="Delete files">
   <div class="b-modal-body">Delete 3 files? They stay in the bin for 30 days.</div>
   <footer class="b-modal-foot">
@@ -68,7 +128,14 @@ A question needs no title: a body and a footer are enough. With no header there 
 
 No parts at all: the box pads and scrolls its content itself. For a layout of your own.
 
-<Demo still html={`
+<Demo still preact={`
+const [open, setOpen] = useState(false);
+
+<Modal open={open} onClose={close} aria-label="Export finished">
+  <p>Export finished. 3 files are in your folder.</p>
+  <Button variant="primary" onClick={openFolder}>Open the folder</Button>
+</Modal>
+`} html={`
 <div class="b-modal" aria-label="Export finished">
   <p>Export finished. 3 files are in your folder.</p>
   <button class="b-btn" data-variant="primary" type="button">Open the folder</button>
@@ -79,9 +146,26 @@ No parts at all: the box pads and scrolls its content itself. For a layout of yo
 
 `dismissible={false}`: no close button, and Escape and the backdrop do nothing. Only the app closes it, by setting `open` to false, here when the last file is read. For a state the app knows will end on its own: a library being read, a sync, another app holding the files.
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><BlockingModalDemo client:visible /></div>
-</figure>
+<Demo preact={`
+const [read, setRead] = useState<number | null>(null);
+
+<Button onClick={start}>Read the library again</Button>
+<Modal open={read !== null} dismissible={false}>
+  <ModalHeader>Reading the library</ModalHeader>
+  <ModalBody>
+    <Progress value={read ?? 0} max={12} valueText={\`\${read ?? 0} of 12 files\`} aria-label="Files read" />
+  </ModalBody>
+</Modal>
+`} html={`
+<dialog class="b-modal" aria-labelledby="reading-title">
+<header class="b-modal-head">
+<h2 class="b-modal-title" id="reading-title">Reading the library</h2>
+</header>
+<div class="b-modal-body">
+<div class="b-progress" role="progressbar" aria-label="Files read" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" aria-valuetext="0 of 12 files" style="--b-progress-value: 0"></div>
+</div>
+</dialog>
+`}><BlockingModalDemo client:visible /></Demo>
 
 ```tsx
 <Modal open={reading} dismissible={false}>

@@ -16,9 +16,30 @@ export const components = { pre: Pre };
 
 Type a value above 8 in the second field to see the error.
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><FieldDemo client:visible /></div>
-</figure>
+<Demo html={`
+<div class="b-field">
+<label class="b-field__label" for="limit">Upload limit</label>
+<span class="b-input">
+<input id="limit" type="number" step="5" value="25" aria-describedby="limit-unit limit-hint" />
+<span class="b-input__unit" id="limit-unit">MB</span>
+</span>
+<p class="b-field__hint" id="limit-hint">Larger files are refused.</p>
+</div>
+<div class="b-field">
+<label class="b-field__label" for="idle">Sign out after this long without activity</label>
+<span class="b-input">
+<input id="idle" type="number" step="5" value="15" aria-describedby="idle-unit" />
+<span class="b-input__unit" id="idle-unit">min</span>
+</span>
+</div>
+`} preact={`
+<Field label="Upload limit" hint="Larger files are refused.">
+  <Input type="number" step={5} defaultValue={25} unit="MB" />
+</Field>
+<Field label="Sign out after this long without activity" error={error}>
+  <Input type="number" step={5} value={timeout} unit="min" onInput={changeTimeout} />
+</Field>
+`}><FieldDemo client:visible /></Demo>
 
 ## When to use it
 
@@ -38,6 +59,10 @@ For a value the user types: a name, a number, a path. The label stays visible ab
   <label class="b-field__label" for="project">Project name</label>
   <input class="b-input" id="project" placeholder="Spring launch" />
 </div>
+`} preact={`
+<Field label="Project name">
+  <Input placeholder="Spring launch" />
+</Field>
 `} />
 
 ### Number with a unit
@@ -53,6 +78,10 @@ The box is narrower for a number, the figures are tabular, and the spin buttons 
   </span>
   <p class="b-field__hint" id="limit-hint">Larger files are refused.</p>
 </div>
+`} preact={`
+<Field label="Upload limit" hint="Larger files are refused.">
+  <Input type="number" step={5} unit="MB" value={limit} onInput={changeLimit} />
+</Field>
 `} />
 
 ### Error
@@ -66,6 +95,10 @@ The box is narrower for a number, the figures are tabular, and the spin buttons 
   </span>
   <p class="b-field__error" id="timeout-error">Between 5 and 60 min.</p>
 </div>
+`} preact={`
+<Field label="Session timeout" error="Between 5 and 60 min.">
+  <Input type="number" unit="min" value={timeout} onInput={changeTimeout} />
+</Field>
 `} />
 
 ### Disabled
@@ -75,6 +108,10 @@ The box is narrower for a number, the figures are tabular, and the spin buttons 
   <label class="b-field__label" for="backup">Backups</label>
   <input class="b-input" id="backup" value="~/Documents/Backups" disabled />
 </div>
+`} preact={`
+<Field label="Backups">
+  <Input value="~/Documents/Backups" disabled />
+</Field>
 `} />
 
 ## Accessibility

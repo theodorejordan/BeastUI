@@ -4,6 +4,7 @@ group: Overlays
 title: Drawer
 description: "A modal on a screen edge, for longer content."
 ---
+import Demo from '../../components/Demo.astro';
 import DrawerDemo from '../../components/DrawerDemo';
 import Pre from '../../components/Pre.astro';
 
@@ -13,9 +14,47 @@ export const components = { pre: Pre };
 
 <p class="docs-lead">A modal on an edge of the screen, for longer content beside the page's context.</p>
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><DrawerDemo client:visible /></div>
-</figure>
+<Demo preact={`
+const [open, setOpen] = useState(false);
+
+<Button onClick={show}>Details</Button>
+<Drawer open={open} onClose={close} divided>
+  <ModalHeader>Contract.pdf</ModalHeader>
+  <ModalBody>
+    <dl>
+      <dt>Kind</dt><dd>PDF document</dd>
+      <dt>Size</dt><dd>2.4 MB</dd>
+      <dt>Folder</dt><dd>Projects/Website</dd>
+      <dt>Modified</dt><dd>Yesterday, 18:02</dd>
+      <dt>Shared with</dt><dd>3 people</dd>
+    </dl>
+  </ModalBody>
+  <ModalFooter>
+    <Button onClick={close}>Close</Button>
+    <Button variant="primary">Download</Button>
+  </ModalFooter>
+</Drawer>
+`} html={`
+<dialog class="b-modal b-drawer" data-divided aria-labelledby="file-title">
+<header class="b-modal-head">
+<h2 class="b-modal-title" id="file-title">Contract.pdf</h2>
+<button class="b-btn b-modal-close" data-variant="quiet" data-icon type="button" aria-label="Close"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</header>
+<div class="b-modal-body">
+<dl>
+<dt>Kind</dt><dd>PDF document</dd>
+<dt>Size</dt><dd>2.4 MB</dd>
+<dt>Folder</dt><dd>Projects/Website</dd>
+<dt>Modified</dt><dd>Yesterday, 18:02</dd>
+<dt>Shared with</dt><dd>3 people</dd>
+</dl>
+</div>
+<footer class="b-modal-foot">
+<button class="b-btn" type="button">Close</button>
+<button class="b-btn" data-variant="primary" type="button">Download</button>
+</footer>
+</dialog>
+`}><DrawerDemo client:visible /></Demo>
 
 ## When to use it
 

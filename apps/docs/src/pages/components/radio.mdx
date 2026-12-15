@@ -14,9 +14,55 @@ export const components = { pre: Pre };
 
 <p class="docs-lead">One choice out of a few, all visible, in a form.</p>
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><RadioDemo client:visible /></div>
-</figure>
+<Demo html={`
+<fieldset class="b-radio-group">
+<legend class="b-field__label">Export as</legend>
+<label class="b-check">
+<input class="b-radio" type="radio" name="format" value="pdf" checked />
+<span>PDF, one page per sheet</span>
+</label>
+<label class="b-check">
+<input class="b-radio" type="radio" name="format" value="csv" />
+<span>CSV, the first sheet only</span>
+</label>
+<label class="b-check">
+<input class="b-radio" type="radio" name="format" value="xlsx" />
+<span>Excel workbook</span>
+</label>
+</fieldset>
+<fieldset class="b-radio-group" data-orientation="horizontal">
+<legend class="b-field__label">Page size</legend>
+<label class="b-check">
+<input class="b-radio" type="radio" name="size" value="a4" checked />
+<span>A4</span>
+</label>
+<label class="b-check">
+<input class="b-radio" type="radio" name="size" value="letter" />
+<span>Letter</span>
+</label>
+</fieldset>
+`} preact={`
+<RadioGroup
+  label="Export as"
+  value={format}
+  onChange={setFormat}
+  options={[
+    { value: 'pdf', label: 'PDF, one page per sheet' },
+    { value: 'csv', label: 'CSV, the first sheet only' },
+    { value: 'xlsx', label: 'Excel workbook' },
+  ]}
+/>
+<RadioGroup
+  label="Page size"
+  orientation="horizontal"
+  value={size}
+  onChange={setSize}
+  options={[
+    { value: 'a4', label: 'A4' },
+    { value: 'letter', label: 'Letter' },
+  ]}
+/>
+`}><RadioDemo client:visible /></Demo>
 
 ## When to use it
 
@@ -44,6 +90,16 @@ The default. A long label wraps; the circle stays on the first line.
     <span>Anyone with the link, including people outside your team who were sent it</span>
   </label>
 </fieldset>
+`} preact={`
+<RadioGroup
+  label="Who can open the link"
+  value={access}
+  onChange={setAccess}
+  options={[
+    { value: 'team', label: 'People in your team' },
+    { value: 'anyone', label: 'Anyone with the link, including people outside your team who were sent it' },
+  ]}
+/>
 `} />
 
 ### Side by side
@@ -62,6 +118,17 @@ For two or three short options.
     <span>Letter</span>
   </label>
 </fieldset>
+`} preact={`
+<RadioGroup
+  label="Page size"
+  orientation="horizontal"
+  value={size}
+  onChange={setSize}
+  options={[
+    { value: 'a4', label: 'A4' },
+    { value: 'letter', label: 'Letter' },
+  ]}
+/>
 `} />
 
 ### Disabled
@@ -80,6 +147,17 @@ For two or three short options.
     <span>CSV</span>
   </label>
 </fieldset>
+`} preact={`
+<RadioGroup
+  label="Export as"
+  value={format}
+  onChange={setFormat}
+  options={[
+    { value: 'pdf', label: 'PDF' },
+    { value: 'csv', label: 'CSV' },
+  ]}
+  disabled
+/>
 `} />
 
 ## Accessibility

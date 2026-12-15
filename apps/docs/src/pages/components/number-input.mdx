@@ -14,9 +14,38 @@ export const components = { pre: Pre };
 
 <p class="docs-lead">A number to type, with − and + to step it.</p>
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><NumberInputDemo client:visible /></div>
-</figure>
+<Demo html={`
+<div class="b-field">
+<label class="b-field__label" for="copies">Copies</label>
+<span class="b-input b-number">
+<input id="copies" type="text" inputmode="numeric" autocomplete="off" value="2" aria-describedby="copies-hint" />
+<span class="b-number__steps">
+<button class="b-number__step" data-step="down" type="button" tabindex="-1" aria-label="Decrease" aria-controls="copies"></button>
+<button class="b-number__step" data-step="up" type="button" tabindex="-1" aria-label="Increase" aria-controls="copies"></button>
+</span>
+</span>
+<p class="b-field__hint" id="copies-hint">From 1 to 20.</p>
+</div>
+<div class="b-field">
+<label class="b-field__label" for="limit">Upload limit</label>
+<span class="b-input b-number">
+<input id="limit" type="text" inputmode="numeric" autocomplete="off" value="25" aria-describedby="limit-unit limit-hint" />
+<span class="b-input__unit" id="limit-unit">MB</span>
+<span class="b-number__steps">
+<button class="b-number__step" data-step="down" type="button" tabindex="-1" aria-label="Decrease" aria-controls="limit"></button>
+<button class="b-number__step" data-step="up" type="button" tabindex="-1" aria-label="Increase" aria-controls="limit"></button>
+</span>
+</span>
+<p class="b-field__hint" id="limit-hint">Up to 1024 MB.</p>
+</div>
+`} preact={`
+<Field label="Copies" hint="From 1 to 20.">
+  <NumberInput value={copies} onChange={setCopies} min={1} max={20} />
+</Field>
+<Field label="Upload limit" hint="Up to 1024 MB.">
+  <NumberInput value={limit} onChange={setLimit} min={0} max={1024} step={5} unit="MB" />
+</Field>
+`}><NumberInputDemo client:visible /></Demo>
 
 ## When to use it
 
@@ -32,15 +61,42 @@ For a number that is usually near where it is, and often nudged: copies, retries
 
 The step's decimals are the value's: a step of `0.1` writes `1.5`, and the reader's decimal mark (`1,5` in French) is written and read. The comma and the point are both taken.
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><NumberInputDemo client:visible variant="decimal" /></div>
-</figure>
+<Demo html={`
+<div class="b-field">
+<label class="b-field__label" for="spacing">Line spacing</label>
+<span class="b-input b-number">
+<input id="spacing" type="text" inputmode="decimal" autocomplete="off" value="1.5" aria-describedby="spacing-hint" />
+<span class="b-number__steps">
+<button class="b-number__step" data-step="down" type="button" tabindex="-1" aria-label="Decrease" aria-controls="spacing"></button>
+<button class="b-number__step" data-step="up" type="button" tabindex="-1" aria-label="Increase" aria-controls="spacing"></button>
+</span>
+</span>
+<p class="b-field__hint" id="spacing-hint">From 1 to 3.</p>
+</div>
+`} preact={`
+<Field label="Line spacing" hint="From 1 to 3.">
+  <NumberInput value={ratio} onChange={setRatio} min={1} max={3} step={0.1} />
+</Field>
+`}><NumberInputDemo client:visible variant="decimal" /></Demo>
 
 ### Disabled
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><NumberInputDemo client:visible variant="disabled" /></div>
-</figure>
+<Demo html={`
+<div class="b-field">
+<label class="b-field__label" for="copies-off">Copies</label>
+<span class="b-input b-number">
+<input id="copies-off" type="text" inputmode="numeric" autocomplete="off" value="2" disabled />
+<span class="b-number__steps">
+<button class="b-number__step" data-step="down" type="button" tabindex="-1" aria-label="Decrease" aria-controls="copies-off" disabled></button>
+<button class="b-number__step" data-step="up" type="button" tabindex="-1" aria-label="Increase" aria-controls="copies-off" disabled></button>
+</span>
+</span>
+</div>
+`} preact={`
+<Field label="Copies">
+  <NumberInput value={2} onChange={setCopies} disabled />
+</Field>
+`}><NumberInputDemo client:visible variant="disabled" /></Demo>
 
 ## How it behaves
 

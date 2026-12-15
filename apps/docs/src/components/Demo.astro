@@ -1,28 +1,161 @@
 ---
 /**
- * A live example and its source, from one string: they can't drift apart.
- * The HTML is plain @beastui/css markup, so every demo also documents the CSS-only path.
+ * A live example and its code, behind tabs: Preview, Preact, HTML (a tab only when its code is
+ * given). The tabs sit above the block's right end, like a browser's: the picked one takes the
+ * block's fill and runs into it with no line between.
+ *
+ * Static demo: `html` is both the preview and the HTML tab, from one string, so they can't
+ * drift apart; the HTML is plain @beastui/css markup.
+ * Island demo (a Preact component in the slot): the slot is the preview, and `html`, when given,
+ * is only shown as code.
+ * `preact` is written by hand: nothing checks it against the API, keep it short.
  */
 interface Props {
-  html: string;
+  html?: string;
+  preact?: string;
   /** Shows the example on a .docs-panel (for components with no edge of their own). The panel
    * is the docs' staging, so it stays out of the code. */
   panel?: boolean;
   /** Draws a floating part (modal, drawer) flat in the page, not open. Staging only: not in the code. */
   still?: boolean;
 }
-const html = Astro.props.html.trim();
+import { indentHtml } from '../data/indent';
+
+const html = Astro.props.html?.trim();
+const preact = Astro.props.preact?.trim();
+const island = Astro.slots.has('default');
+const tabs = [
+  { key: 'preview', label: 'Preview' },
+  ...(preact ? [{ key: 'preact', label: 'Preact', code: preact }] : []),
+  ...(html ? [{ key: 'html', label: 'HTML', code: indentHtml(html) }] : []),
+];
+// Ties each tab to its panel. Unique within the page, which is all ARIA asks.
+const id = `demo-${crypto.randomUUID().slice(0, 8)}`;
 ---
 
-<figure class="docs-demo">
+<figure class="docs-demo" data-test-demo>
   {
-    Astro.props.panel ? (
-      <div class="docs-demo__stage">
-        <div class="docs-panel" set:html={html} />
+    tabs.length > 1 && (
+      <div class="docs-demo__tabs" role="tablist" aria-label="Example">
+        {tabs.map((t, i) => (
+          <button
+            class="docs-demo__tab"
+            type="button"
+            role="tab"
+            id={`${id}-${t.key}-tab`}
+            aria-controls={`${id}-${t.key}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? undefined : -1}
+            data-test-demo-tab={t.key}
+          >
+            {t.label}
+          </button>
+        ))}
+        <span class="docs-demo__mark" aria-hidden="true" />
       </div>
-    ) : (
-      <div class="docs-demo__stage" data-still-stage={Astro.props.still ? '' : undefined} set:html={html} />
     )
   }
-  <pre tabindex="0"><code>{html}</code></pre>
+  <div class="docs-demo__body">
+    <div
+      role={tabs.length > 1 ? 'tabpanel' : undefined}
+      id={`${id}-preview`}
+      aria-labelledby={tabs.length > 1 ? `${id}-preview-tab` : undefined}
+      data-test-demo-panel="preview"
+    >
+      {
+        island ? (
+          <div class="docs-demo__stage">
+            <slot />
+          </div>
+        ) : Astro.props.panel ? (
+          <div class="docs-demo__stage">
+            <div class="docs-panel" set:html={html} />
+          </div>
+        ) : (
+          <div class="docs-demo__stage" data-still-stage={Astro.props.still ? '' : undefined} set:html={html} />
+        )
+      }
+    </div>
+    {
+      tabs.slice(1).map((t) => (
+        <div role="tabpanel" id={`${id}-${t.key}`} aria-labelledby={`${id}-${t.key}-tab`} data-test-demo-panel={t.key} hidden>
+          <pre tabindex="0"><code>{t.code}</code></pre>
+        </div>
+      ))
+    }
+  </div>
 </figure>
+
+<script>
+  // The tabs (WAI-ARIA APG, tabs with automatic activation): a click or an arrow key picks a tab
+  // and shows its panel; Home and End go to the ends; the list is one Tab stop. One listener on
+  // the document serves every demo of the page.
+  // The switch moves: the mark slides to the picked tab (docs.css) and the block to the new
+  // panel's height, on the tokens' durations and easing. Not under "reduce motion".
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  // A duration token in milliseconds, whatever its unit: ".24s" once minified, "240ms" in dev.
+  const ms = (el: Element, token: string): number => {
+    const value = getComputedStyle(el).getPropertyValue(token).trim();
+    return (parseFloat(value) || 0) * (value.endsWith('ms') ? 1 : 1000);
+  };
+  // The mark (the picked tab's fill and feet) under the picked tab: its offset and width.
+  const place = (list: HTMLElement): void => {
+    const tab = list.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!tab) return;
+    list.style.setProperty('--docs-demo-mark-x', `${tab.offsetLeft}px`);
+    list.style.setProperty('--docs-demo-mark-w', `${tab.offsetWidth}px`);
+  };
+  // On load the mark takes over from the picked tab, in place; it follows if the tabs change
+  // width (the font arriving, the theme's text size).
+  const lists = document.querySelectorAll<HTMLElement>('.docs-demo__tabs');
+  const resized = new ResizeObserver((entries) => {
+    for (const e of entries) place(e.target as HTMLElement);
+  });
+  for (const list of lists) {
+    place(list);
+    list.dataset.mark = '';
+    resized.observe(list);
+  }
+  const pick = (tab: HTMLElement, focus: boolean): void => {
+    const list = tab.closest('[role="tablist"]');
+    const body = list?.nextElementSibling as HTMLElement | null;
+    if (!list || !body || tab.getAttribute('aria-selected') === 'true') {
+      if (focus) tab.focus();
+      return;
+    }
+    const from = body.offsetHeight;
+    for (const t of list.querySelectorAll<HTMLElement>('[role="tab"]')) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      if (on) t.removeAttribute('tabindex');
+      else t.tabIndex = -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
+      if (panel) panel.hidden = !on;
+    }
+    if (focus) tab.focus();
+    // The last tab picked: the block's top right corner squares off under it (docs.css).
+    list.parentElement?.toggleAttribute('data-end', tab === list.lastElementChild?.previousElementSibling);
+    (list as HTMLElement).dataset.mark = 'moving';
+    place(list as HTMLElement);
+    if (still.matches) return;
+    const to = body.offsetHeight;
+    const easing = getComputedStyle(body).getPropertyValue('--b-easing-move') || 'ease';
+    if (from !== to) {
+      body.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: ms(body, '--b-duration-3'), easing });
+    }
+  };
+  document.addEventListener('click', (e) => {
+    const tab = (e.target as Element).closest<HTMLElement>('.docs-demo__tab');
+    if (tab) pick(tab, false);
+  });
+  document.addEventListener('keydown', (e) => {
+    const tab = (e.target as Element).closest<HTMLElement>('.docs-demo__tab');
+    if (!tab) return;
+    const all = [...tab.parentElement!.querySelectorAll<HTMLElement>('[role="tab"]')];
+    const at = all.indexOf(tab);
+    const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: all.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    pick(all[(to + all.length) % all.length]!, true);
+  });
+</script>

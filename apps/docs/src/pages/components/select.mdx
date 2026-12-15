@@ -14,9 +14,33 @@ export const components = { pre: Pre };
 
 <p class="docs-lead">Pick one value from a list, in a form.</p>
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><SelectDemo client:visible /></div>
-</figure>
+<Demo html={`
+<div class="b-field">
+<label class="b-field__label" for="format">Export as</label>
+<span class="b-select">
+<select id="format" aria-invalid="true" aria-describedby="format-error">
+<option value="" disabled selected hidden>Choose a format</option>
+<option value="pdf">PDF</option>
+<option value="csv">CSV</option>
+<option value="xlsx">Excel workbook</option>
+</select>
+</span>
+<p class="b-field__error" id="format-error">Choose a format to export.</p>
+</div>
+`} preact={`
+<Field label="Export as" hint={hint} error={error}>
+  <Select
+    value={format}
+    onChange={setFormat}
+    placeholder="Choose a format"
+    options={[
+      { value: 'pdf', label: 'PDF' },
+      { value: 'csv', label: 'CSV' },
+      { value: 'xlsx', label: 'Excel workbook' },
+    ]}
+  />
+</Field>
+`}><SelectDemo client:visible /></Demo>
 
 ## When to use it
 
@@ -47,6 +71,19 @@ A native `<select>`. In Chrome and Edge (135 and later) the open list is drawn l
     </select>
   </span>
 </div>
+`} preact={`
+<Field label="Time zone">
+  <Select
+    value={zone}
+    onChange={setZone}
+    options={[
+      { value: 'london', label: 'London' },
+      { value: 'paris', label: 'Paris' },
+      { value: 'new-york', label: 'New York' },
+      { value: 'sao-paulo', label: 'São Paulo' },
+    ]}
+  />
+</Field>
 `} />
 
 ### Error
@@ -63,6 +100,18 @@ A native `<select>`. In Chrome and Edge (135 and later) the open list is drawn l
   </span>
   <p class="b-field__error" id="lang-error">Choose a language.</p>
 </div>
+`} preact={`
+<Field label="Language" error="Choose a language.">
+  <Select
+    value=""
+    onChange={setLanguage}
+    placeholder="Choose a language"
+    options={[
+      { value: 'en', label: 'English' },
+      { value: 'fr', label: 'French' },
+    ]}
+  />
+</Field>
 `} />
 
 ### Disabled
@@ -76,6 +125,10 @@ A native `<select>`. In Chrome and Edge (135 and later) the open list is drawn l
     </select>
   </span>
 </div>
+`} preact={`
+<Field label="Plan">
+  <Select value="team" onChange={setPlan} options={[{ value: 'team', label: 'Team' }]} disabled />
+</Field>
 `} />
 
 ## Accessibility

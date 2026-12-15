@@ -4,6 +4,7 @@ group: Data display
 title: Tabs
 description: "Panels of content that share one place."
 ---
+import Demo from '../../components/Demo.astro';
 import TabsDemo from '../../components/TabsDemo';
 import Pre from '../../components/Pre.astro';
 
@@ -13,9 +14,27 @@ export const components = { pre: Pre };
 
 <p class="docs-lead">Switch between panels of content that share one place. A mark slides under the selected tab.</p>
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><TabsDemo client:visible /></div>
-</figure>
+<Demo preact={`
+<Tabs defaultValue="files">
+  <TabList label="Project">
+    <Tab value="files">Files</Tab>
+    <Tab value="activity">Activity</Tab>
+    <Tab value="settings">Settings</Tab>
+  </TabList>
+  <TabPanel value="files">12 files: Budget 2027.xlsx, Contract.pdf and 10 more.</TabPanel>
+  <TabPanel value="activity">Contract.pdf was uploaded 2 hours ago.</TabPanel>
+  <TabPanel value="settings">Shared with 3 people. Files are kept for 30 days after deletion.</TabPanel>
+</Tabs>
+`} html={`
+<div class="b-tabs" role="tablist" aria-label="Project">
+<button class="b-tab" type="button" role="tab" id="t-files" aria-controls="p-files" aria-selected="true">Files</button>
+<button class="b-tab" type="button" role="tab" id="t-activity" aria-controls="p-activity" aria-selected="false" tabindex="-1">Activity</button>
+<button class="b-tab" type="button" role="tab" id="t-settings" aria-controls="p-settings" aria-selected="false" tabindex="-1">Settings</button>
+</div>
+<div role="tabpanel" id="p-files" aria-labelledby="t-files" tabindex="0">12 files: Budget 2027.xlsx, Contract.pdf and 10 more.</div>
+<div role="tabpanel" id="p-activity" aria-labelledby="t-activity" tabindex="0" hidden>Contract.pdf was uploaded 2 hours ago.</div>
+<div role="tabpanel" id="p-settings" aria-labelledby="t-settings" tabindex="0" hidden>Shared with 3 people. Files are kept for 30 days after deletion.</div>
+`}><TabsDemo client:visible /></Demo>
 
 ## When to use it
 
@@ -31,17 +50,55 @@ For a few views of one thing that the user reads one at a time: a project's file
 
 A tab that can't be opened right now fades and is skipped by the arrow keys.
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><TabsDemo variant="disabled" client:visible /></div>
-</figure>
+<Demo preact={`
+<Tabs defaultValue="CSV">
+  <TabList label="Export">
+    <Tab value="CSV">CSV</Tab>
+    <Tab value="PDF" disabled>PDF</Tab>
+  </TabList>
+  <TabPanel value="CSV">One row per file, comma separated.</TabPanel>
+  <TabPanel value="PDF"></TabPanel>
+</Tabs>
+`} html={`
+<div class="b-tabs" role="tablist" aria-label="Export">
+<button class="b-tab" type="button" role="tab" id="t-csv" aria-controls="p-csv" aria-selected="true">CSV</button>
+<button class="b-tab" type="button" role="tab" id="t-pdf" aria-controls="p-pdf" aria-selected="false" tabindex="-1" disabled>PDF</button>
+</div>
+<div role="tabpanel" id="p-csv" aria-labelledby="t-csv" tabindex="0">One row per file, comma separated.</div>
+<div role="tabpanel" id="p-pdf" aria-labelledby="t-pdf" tabindex="0" hidden></div>
+`}><TabsDemo variant="disabled" client:visible /></Demo>
 
 ### Many tabs
 
 When the tabs don't fit, the list scrolls sideways (swipe or trackpad) and keeps the selected tab in view: pick 2025, then press End. Keep tabs few and their labels short: past five or six, a select or a side menu reads better.
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><TabsDemo variant="many" client:visible /></div>
-</figure>
+<Demo preact={`
+<Tabs defaultValue="2027">
+  <TabList label="Year">
+    {years.map((year) => (
+      <Tab value={year}>{year}</Tab>
+    ))}
+  </TabList>
+  {years.map((year) => (
+    <TabPanel value={year}>Files added in {year}.</TabPanel>
+  ))}
+</Tabs>
+`} html={`
+<div class="b-tabs" role="tablist" aria-label="Year">
+<button class="b-tab" type="button" role="tab" id="t-2027" aria-controls="p-2027" aria-selected="true">2027</button>
+<button class="b-tab" type="button" role="tab" id="t-2026" aria-controls="p-2026" aria-selected="false" tabindex="-1">2026</button>
+<button class="b-tab" type="button" role="tab" id="t-2025" aria-controls="p-2025" aria-selected="false" tabindex="-1">2025</button>
+<button class="b-tab" type="button" role="tab" id="t-2024" aria-controls="p-2024" aria-selected="false" tabindex="-1">2024</button>
+<button class="b-tab" type="button" role="tab" id="t-2023" aria-controls="p-2023" aria-selected="false" tabindex="-1">2023</button>
+<button class="b-tab" type="button" role="tab" id="t-2022" aria-controls="p-2022" aria-selected="false" tabindex="-1">2022</button>
+</div>
+<div role="tabpanel" id="p-2027" aria-labelledby="t-2027" tabindex="0">Files added in 2027.</div>
+<div role="tabpanel" id="p-2026" aria-labelledby="t-2026" tabindex="0" hidden>Files added in 2026.</div>
+<div role="tabpanel" id="p-2025" aria-labelledby="t-2025" tabindex="0" hidden>Files added in 2025.</div>
+<div role="tabpanel" id="p-2024" aria-labelledby="t-2024" tabindex="0" hidden>Files added in 2024.</div>
+<div role="tabpanel" id="p-2023" aria-labelledby="t-2023" tabindex="0" hidden>Files added in 2023.</div>
+<div role="tabpanel" id="p-2022" aria-labelledby="t-2022" tabindex="0" hidden>Files added in 2022.</div>
+`}><TabsDemo variant="many" client:visible /></Demo>
 
 ## How it behaves
 

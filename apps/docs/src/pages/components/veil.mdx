@@ -4,6 +4,7 @@ group: Feedback
 title: Veil
 description: "A busy region fades behind a card that says why."
 ---
+import Demo from '../../components/Demo.astro';
 import VeilDemo from '../../components/VeilDemo';
 import Pre from '../../components/Pre.astro';
 
@@ -13,9 +14,66 @@ export const components = { pre: Pre };
 
 <p class="docs-lead">One region of the page is busy. Its content fades back behind a card that says what is happening; the rest of the page stays usable.</p>
 
-<figure class="docs-demo">
-  <div class="docs-demo__stage"><VeilDemo client:visible /></div>
-</figure>
+<Demo preact={`
+<Button onClick={cancel}>Cancel export</Button>
+<Veil
+  busy={busy}
+  delay
+  title="Exporting"
+  content={
+    <>
+      <Progress aria-label="Exporting" value={done} max={7} valueText={\`\${done} of 7 files\`} />
+      <p>{done} of 7 · {current}</p>
+    </>
+  }
+  actions={<Button onClick={cancel}>Cancel</Button>}
+>
+  <table class="b-table">
+    <thead>
+      <tr><th data-grow>Name</th><th>Owner</th></tr>
+    </thead>
+    <tbody>
+      <tr><td data-grow>Budget 2027.xlsx</td><td>Alex</td></tr>
+      <tr><td data-grow>Contract.pdf</td><td>Alex</td></tr>
+      …
+    </tbody>
+  </table>
+</Veil>
+`} html={`
+<div class="b-veil-region">
+<div class="b-veil-content" inert aria-busy="true">
+<table class="b-table">
+<thead>
+<tr><th data-grow>Name</th><th>Owner</th></tr>
+</thead>
+<tbody>
+<tr><td data-grow>Budget 2027.xlsx</td><td>Alex</td></tr>
+<tr><td data-grow>Contract.pdf</td><td>Alex</td></tr>
+<tr><td data-grow>Logo.svg</td><td>Alex</td></tr>
+<tr><td data-grow>Invoices.csv</td><td>Alex</td></tr>
+<tr><td data-grow>Team photo.jpg</td><td>Alex</td></tr>
+<tr><td data-grow>Notes.md</td><td>Alex</td></tr>
+<tr><td data-grow>Brand guidelines.pdf</td><td>Alex</td></tr>
+</tbody>
+</table>
+</div>
+<div class="b-veil" data-delay>
+<div class="b-veil-frame">
+<div class="b-veil-card" tabindex="-1">
+<p class="b-veil-title">Exporting</p>
+<div class="b-veil-body">
+<div class="b-progress" role="progressbar" aria-label="Exporting" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" aria-valuetext="0 of 7 files" style="--b-progress-value: 0"></div>
+<p>0 of 7 · Budget 2027.xlsx</p>
+</div>
+<div class="b-veil-actions">
+<button class="b-btn" type="button">Cancel</button>
+</div>
+</div>
+</div>
+</div>
+<p class="b-veil-status" role="status">Exporting</p>
+</div>
+`}><VeilDemo client:visible /></Demo>
 
 ## When to use it
 
