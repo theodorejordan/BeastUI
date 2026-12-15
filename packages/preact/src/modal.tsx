@@ -22,14 +22,30 @@ type NativeProps = Omit<
   'class' | 'className' | 'open' | 'onClose' | 'title' | 'closedby'
 >;
 
-export type ModalProps = NativeProps & {
+/**
+ * Who closes it. By default the user can (Escape, the backdrop, the close button), and `onClose`
+ * tells the app. With `dismissible={false}`, only the app can, by setting `open` to false: for a
+ * state the app knows will end on its own.
+ */
+type Dismissal =
+  | {
+      dismissible?: true;
+      /**
+       * The user asked to close: Escape, a click on the backdrop or the close button. Set `open`
+       * to false here. Escape has already closed the dialog by then: the browser does it.
+       */
+      onClose: () => void;
+    }
+  | {
+      /** Nothing the user does closes it: no close button, Escape and the backdrop do nothing. */
+      dismissible: false;
+      onClose?: () => void;
+    };
+
+export type ModalProps = NativeProps &
+  Dismissal & {
   /** Shown or not. The app owns this state. */
   open: boolean;
-  /**
-   * The user asked to close: Escape, a click on the backdrop or the close button. Set `open`
-   * to false here. Escape has already closed the dialog by then: the browser does it.
-   */
-  onClose: () => void;
   /** A hairline between the parts (header, body, footer). */
   divided?: boolean;
   /**
@@ -60,12 +76,12 @@ export type DrawerProps = ModalProps & {
 };
 
 /** The state ↔ showModal() bridge, the backdrop click and the focus return. */
-function useModalDialog(open: boolean, onClose: () => void) {
+function useModalDialog(open: boolean, onClose: (() => void) | undefined, dismissible: boolean) {
   const ref = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   // Latest props for the native event handlers, without re-binding them.
-  const latest = useRef({ open, onClose });
-  latest.current = { open, onClose };
+  const latest = useRef({ open, onClose, dismissible });
+  latest.current = { open, onClose, dismissible };
   // Did the press start on the backdrop? A text selection dragged out of the box ends with a
   // click on the dialog too, outside its box: that one must not close it.
   const pressedOutside = useRef(false);
@@ -85,17 +101,30 @@ function useModalDialog(open: boolean, onClose: () => void) {
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
+    // Escape first sends 'cancel': not dismissible, it is refused.
+    const onCancel = (e: Event): void => {
+      if (!latest.current.dismissible) e.preventDefault();
+    };
     // 'close' fires however it closed: our close() above, Escape, a <form method="dialog">.
     const onNativeClose = (): void => {
+      // Not dismissible and the app still says open: the browser closed it anyway. Chrome lets
+      // Escape close a dialog without a cancellable 'cancel' when the user has not interacted
+      // with the page yet (MDN, cancel event). It goes straight back.
+      if (latest.current.open && !latest.current.dismissible) {
+        if (dialog.isConnected) dialog.showModal();
+        return;
+      }
       // Safety net: if the browser left the focus nowhere, give it back to the opener.
       const lost = document.activeElement === null || document.activeElement === document.body;
       if (lost && opener.current?.isConnected) opener.current.focus();
       opener.current = null;
       // Closed by the browser while the app still says open: tell the app.
-      if (latest.current.open) latest.current.onClose();
+      if (latest.current.open) latest.current.onClose?.();
     };
+    dialog.addEventListener('cancel', onCancel);
     dialog.addEventListener('close', onNativeClose);
     return () => {
+      dialog.removeEventListener('cancel', onCancel);
       dialog.removeEventListener('close', onNativeClose);
       // Unmounted while open: the page must not stay inert.
       if (dialog.open) dialog.close();
@@ -114,7 +143,8 @@ function useModalDialog(open: boolean, onClose: () => void) {
       pressedOutside.current = ref.current !== null && outside(ref.current, e);
     },
     onClick: (e: MouseEvent) => {
-      if (pressedOutside.current && ref.current && outside(ref.current, e)) latest.current.onClose();
+      const dismiss = pressedOutside.current && ref.current && outside(ref.current, e);
+      if (dismiss && latest.current.dismissible) latest.current.onClose?.();
       pressedOutside.current = false;
     },
   };
@@ -127,19 +157,22 @@ const CloseIcon = (): JSX.Element => (
 );
 
 /** What the parts need from their modal: the title's id, which names it, and how to close. */
-const ModalContext = createContext<{ titleId: string; onClose: () => void } | null>(null);
+const ModalContext = createContext<{ titleId: string; onClose?: () => void; dismissible: boolean } | null>(
+  null,
+);
 
 const join = (...names: (string | undefined)[]): string => names.filter(Boolean).join(' ');
 
 function Frame({
   open,
   onClose,
+  dismissible = true,
   divided,
   children,
   classes,
   ...rest
 }: Omit<ModalProps, 'class' | 'className'> & { classes: string }): JSX.Element {
-  const dialog = useModalDialog(open, onClose);
+  const dialog = useModalDialog(open, onClose, dismissible);
   const titleId = useId();
   // Named by the header's title, unless the app names it itself.
   const labelledBy = rest['aria-labelledby'] ?? (rest['aria-label'] === undefined ? titleId : undefined);
@@ -151,12 +184,12 @@ function Frame({
       data-divided={divided ? '' : undefined}
       aria-labelledby={labelledBy}
     >
-      <ModalContext.Provider value={{ titleId, onClose }}>{children}</ModalContext.Provider>
+      <ModalContext.Provider value={{ titleId, onClose, dismissible }}>{children}</ModalContext.Provider>
     </dialog>
   );
 }
 
-/** The title, which names the modal, and the close button. */
+/** The title, which names the modal, and the close button (none when it is not dismissible). */
 export function ModalHeader({
   closeLabel = 'Close',
   children,
@@ -170,9 +203,11 @@ export function ModalHeader({
       <h2 class="b-modal-title" id={modal?.titleId}>
         {children}
       </h2>
-      <Button class="b-modal-close" variant="quiet" iconOnly aria-label={closeLabel} onClick={modal?.onClose}>
-        <CloseIcon />
-      </Button>
+      {modal?.dismissible !== false && (
+        <Button class="b-modal-close" variant="quiet" iconOnly aria-label={closeLabel} onClick={modal?.onClose}>
+          <CloseIcon />
+        </Button>
+      )}
     </header>
   );
 }

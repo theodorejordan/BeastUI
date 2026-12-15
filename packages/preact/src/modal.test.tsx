@@ -161,4 +161,59 @@ describe('Modal and Drawer', () => {
     render(null, root);
     expect(document.querySelector(':modal')).toBe(null);
   });
+  describe('not dismissible', () => {
+    /** A blocking state the app ends on its own, as a long task. */
+    function Blocking(props: { onClose?: () => void }) {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button type="button" onClick={() => setOpen(true)}>
+            Start
+          </button>
+          <button type="button" onClick={() => setOpen(false)} data-test-app-done>
+            Done
+          </button>
+          <Modal open={open} dismissible={false} onClose={props.onClose}>
+            <ModalHeader>Reading the library</ModalHeader>
+            <ModalBody>Back in a moment.</ModalBody>
+          </Modal>
+        </>
+      );
+    }
+
+    it('has no close button, and Escape and the backdrop do nothing', async () => {
+      const onClose = vi.fn();
+      render(<Blocking onClose={onClose} />, root);
+      await userEvent.click(button('Start'));
+      expect(page.getByRole('dialog', { name: 'Reading the library' }).element()).toBe(dialog());
+      expect(page.getByRole('button', { name: 'Close' }).query()).toBe(null);
+      await userEvent.keyboard('{Escape}');
+      await tick();
+      expect(dialog().open).toBe(true);
+      // Centred: above the box is backdrop.
+      await userEvent.click(dialog(), { position: { x: 20, y: -10 } });
+      await tick();
+      expect(dialog().open).toBe(true);
+      expect(onClose).not.toHaveBeenCalled();
+    });
+
+    it('goes straight back when the browser closes it anyway', async () => {
+      render(<Blocking />, root);
+      await userEvent.click(button('Start'));
+      // What Chrome does on Escape before any user activation: close with no cancel to refuse.
+      dialog().close();
+      expect(dialog().open).toBe(false);
+      await expect.poll(() => dialog().open).toBe(true);
+      expect(dialog().matches(':modal')).toBe(true);
+    });
+
+    it('closes when the app says so', async () => {
+      render(<Blocking />, root);
+      await userEvent.click(button('Start'));
+      // The page behind is inert: the app ends the state from its own code, not a click.
+      (document.querySelector('[data-test-app-done]') as HTMLElement).click();
+      await tick();
+      expect(dialog().open).toBe(false);
+    });
+  });
 });

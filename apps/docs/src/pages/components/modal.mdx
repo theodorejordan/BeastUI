@@ -5,6 +5,7 @@ title: Modal
 description: "A box in front of the page, for a short task."
 ---
 import ModalDemo from '../../components/ModalDemo';
+import BlockingModalDemo from '../../components/BlockingModalDemo';
 import Demo from '../../components/Demo.astro';
 import Pre from '../../components/Pre.astro';
 
@@ -74,6 +75,21 @@ No parts at all: the box pads and scrolls its content itself. For a layout of yo
 </div>
 `} />
 
+### Blocking
+
+`dismissible={false}`: no close button, and Escape and the backdrop do nothing. Only the app closes it, by setting `open` to false, here when the last file is read. For a state the app knows will end on its own: a library being read, a sync, another app holding the files.
+
+<figure class="docs-demo">
+  <div class="docs-demo__stage"><BlockingModalDemo client:visible /></div>
+</figure>
+
+```tsx
+<Modal open={reading} dismissible={false}>
+  <ModalHeader>Reading the library</ModalHeader>
+  <ModalBody><Progress value={read} max={12} aria-label="Files read" /></ModalBody>
+</Modal>
+```
+
 ## How it behaves
 
 A click on the backdrop closes it, like Escape and the close button. Only the body scrolls: the title and the actions stay in view.
@@ -85,6 +101,7 @@ The header, the body and the footer are each optional, and share one inset on ev
 - A native `<dialog>` opened with `showModal()`: a screen reader says "dialog", and only its content can be reached ([MDN, dialog](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog)).
 - The header's title names it (`aria-labelledby`), so the name is read as the focus lands inside. Without a header, give it an `aria-label`.
 - The close button is an icon: its name is `closeLabel`, "Close" by default. Translate it with the page.
+- A modal that can't be dismissed holds the user with no way out. Use it only while the app is sure the state ends on its own, and say what is happening and, when you can, how far along it is.
 - The focus goes back to what opened it. If that button is gone (a deleted row, for instance), move the focus yourself to something nearby.
 
 ## In HTML
@@ -110,6 +127,14 @@ closeButton.addEventListener('click', () => dialog.close());
 ```
 
 The click on the backdrop is not native in every browser yet (`closedby`, not in Safari): the Preact component adds it.
+
+A blocking modal has no close button and refuses Escape:
+
+```js
+dialog.addEventListener('cancel', (e) => e.preventDefault());
+```
+
+Chrome still closes it on Escape before the user has interacted with the page, with no `cancel` to refuse ([MDN, cancel event](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/cancel_event)). The Preact component opens it again at once.
 
 ## In Preact
 
@@ -137,7 +162,8 @@ const [open, setOpen] = useState(false);
 | Prop | Type | Default | |
 |---|---|---|---|
 | `open` | `boolean` | required | Shown or not. The app owns this state. |
-| `onClose` | `() => void` | required | The user asked to close (Escape, backdrop, close button). Set `open` to false. |
+| `onClose` | `() => void` | required, unless not dismissible | The user asked to close (Escape, backdrop, close button). Set `open` to false. |
+| `dismissible` | `boolean` | `true` | `false`: no close button, Escape and the backdrop do nothing. Only the app closes it. |
 | `divided` | `boolean` | `false` | A line between the parts. |
 
 | Part | | |
@@ -146,4 +172,4 @@ const [open, setOpen] = useState(false);
 | `ModalBody` | The content. The only part that scrolls. | |
 | `ModalFooter` | The actions, at the end of the row, kept in view. | |
 
-Escape is the browser's: the modal is already closed when `onClose` runs, so it can't be kept open from there. To protect unsaved work, ask before the user can lose it, not on close.
+Escape is the browser's: the modal is already closed when `onClose` runs, so it can't be kept open from there. To protect unsaved work, ask before the user can lose it, not on close. To keep it open whatever the user does, use `dismissible={false}`.

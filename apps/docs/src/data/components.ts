@@ -9,7 +9,10 @@ const pages = Object.values(import.meta.glob<Page>('../pages/components/*.mdx', 
 // BASE_URL is "/" locally but "/BeastUI" (no slash) on Pages: end it with one.
 const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
-export const families = FAMILIES.map((title) => {
+// A function, called when a page renders: the pages import the layout, which imports this file,
+// which imports the pages. At load time a page's frontmatter may not be there yet (astro dev,
+// when the first page asked for is a component page).
+export const getFamilies = () => FAMILIES.map((title) => {
   const slug = title.toLowerCase().replace(/\s+/g, '-');
   return {
     title,

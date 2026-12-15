@@ -1,7 +1,9 @@
 ---
 import Docs from '../../layouts/Docs.astro';
 import ComponentCards from '../../components/ComponentCards.astro';
-import { families } from '../../data/components';
+import { getFamilies } from '../../data/components';
+
+const families = getFamilies();
 
 // Every component, by family, each family's title a link to its own page.
 const count = families.reduce((n, f) => n + f.links.length, 0);
