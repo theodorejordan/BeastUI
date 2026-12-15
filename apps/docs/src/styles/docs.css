@@ -52,10 +52,22 @@
     font: 300 24px / 32px 'Outfit', system-ui, sans-serif;
     text-decoration: none;
   }
-  /* The version, an outlined button: a way to the changelog page, not part of the mark (which
-     goes home). */
+  /* The mark and the version side by side. */
+  .docs-brand {
+    display: flex;
+    align-items: baseline;
+    gap: var(--b-space-2);
+  }
+  /* The version, muted text beside the mark: a link to the changelog page (the mark goes home),
+     in ink when hovered or focused. */
   .docs-version {
+    color: var(--b-color-text-muted);
     text-decoration: none;
+    transition: color var(--b-duration-1) var(--b-easing-move);
+    &:hover,
+    &:focus-visible {
+      color: var(--b-color-text);
+    }
   }
   /* The sections, drawn as BeastUI's tabs: medium weight, muted, ink when hovered or current,
      and the bold mark in the signal colour on the bar's bottom line. They are links to pages, not
