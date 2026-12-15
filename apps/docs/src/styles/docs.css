@@ -903,6 +903,29 @@
       }
     }
   }
+  /* A release opens and closes with a short slide and fade, at the chevron's pace. The content
+     of a <details> is ::details-content: it goes from height 0 to auto (interpolate-size allows
+     animating to auto) and content-visibility, a discrete property, waits for the end on the way
+     out. A browser without ::details-content just opens at once. Waits for [data-motion] so the
+     page's first render and a search opening many releases don't replay it. MDN, ::details-content. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-motion] .docs-changelog__list details {
+      interpolate-size: allow-keywords;
+      &::details-content {
+        block-size: 0;
+        opacity: 0;
+        overflow: clip;
+        transition:
+          block-size var(--b-duration-2) var(--b-easing-move),
+          opacity var(--b-duration-2) var(--b-easing-move),
+          content-visibility var(--b-duration-2) allow-discrete;
+      }
+      &[open]::details-content {
+        block-size: auto;
+        opacity: 1;
+      }
+    }
+  }
   /* The chevron turns with the details, as with aria-expanded elsewhere. */
   .docs-changelog__list details[open] > summary > .b-chevron {
     rotate: 90deg;
