@@ -3,8 +3,9 @@
  * in core, so the reading doesn't move and only what is compared changes.
  * The mode is the page's: data-mode on <html>, as an app would set it.
  * The choice is remembered in localStorage; inline scripts in the layout apply it before the
- * first paint, so the page never flashes the default theme. The controls are rendered in the
- * browser only, so they open on the saved choice too.
+ * first paint, so the page never flashes the default theme. The controls are rendered on the
+ * server too, on the defaults, so they are in the bar from the first frame; an inline script puts
+ * the saved choice on them before that frame, and the islands take over once loaded.
  */
 import { SegmentedControl, Select } from '@beastui/preact';
 import type { JSX } from 'preact';
@@ -53,8 +54,9 @@ function store(theme: Theme, mode: Mode): void {
 }
 
 function useChoice(): [Theme, Mode, (next: { theme?: Theme; mode?: Mode }) => void] {
-  // Rendered in the browser only (client:only): the first render already has the saved choice,
-  // so the control never starts on the default and slides to the real one.
+  // On the server there is no storage (saved() gives {}): the HTML has the defaults, which the
+  // layout's inline script corrects before the first paint. In the browser the first render
+  // already has the saved choice, the same as the DOM, so the control never slides to it.
   const [choice, setChoice] = useState(() => {
     const s = saved();
     return {
