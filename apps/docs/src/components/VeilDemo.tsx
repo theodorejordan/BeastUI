@@ -5,7 +5,48 @@ import { useEffect, useState } from 'preact/hooks';
 
 const FILES = ['Budget 2027.xlsx', 'Contract.pdf', 'Logo.svg', 'Invoices.csv', 'Team photo.jpg', 'Notes.md', 'Brand guidelines.pdf'];
 
-export default function VeilDemo(): JSX.Element {
+function UnknownLength(): JSX.Element {
+  // A job with no way to say how far it is: the card holds a title and nothing else.
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (!busy) return;
+    const t = setTimeout(() => setBusy(false), 3000);
+    return () => clearTimeout(t);
+  }, [busy]);
+  return (
+    <div style={{ width: '100%', display: 'grid', gap: 'var(--b-gap-field)' }}>
+      <div>
+        <Button onClick={() => setBusy(true)} disabled={busy}>
+          Sync
+        </Button>
+      </div>
+      <Veil busy={busy} delay title="Syncing the list…">
+        <table class="b-table">
+          <thead>
+            <tr>
+              <th data-grow>Name</th>
+              <th>Owner</th>
+            </tr>
+          </thead>
+          <tbody>
+            {FILES.slice(0, 4).map((name) => (
+              <tr key={name}>
+                <td data-grow>{name}</td>
+                <td>Alex</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Veil>
+    </div>
+  );
+}
+
+export default function VeilDemo({ variant }: { variant?: 'unknown' }): JSX.Element {
+  return variant === 'unknown' ? <UnknownLength /> : <ExportDemo />;
+}
+
+function ExportDemo(): JSX.Element {
   // null = no job; otherwise how many files are done.
   const [done, setDone] = useState<number | null>(null);
   const [last, setLast] = useState<string | null>(null);

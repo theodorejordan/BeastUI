@@ -67,7 +67,43 @@ For content that takes room and relates to the page: a file's details, settings,
 
 ### Side
 
-`end` by default: the right in a left-to-right page, the left in a right-to-left one. `start` for the other edge.
+`end` by default: the right in a left-to-right page, the left in a right-to-left one. `start` for the other edge, the usual place for a navigation.
+
+<Demo preact={`
+const [open, setOpen] = useState(false);
+
+<Button onClick={show}>Menu</Button>
+<Drawer open={open} side="start" onClose={close}>
+  <ModalHeader>Files</ModalHeader>
+  <ModalBody>
+    <nav aria-label="Folders">
+      <ul>
+        <li><Button variant="quiet" onClick={close}>All files</Button></li>
+        <li><Button variant="quiet" onClick={close}>Shared with me</Button></li>
+        <li><Button variant="quiet" onClick={close}>Recent</Button></li>
+        <li><Button variant="quiet" onClick={close}>Trash</Button></li>
+      </ul>
+    </nav>
+  </ModalBody>
+</Drawer>
+`} html={`
+<dialog class="b-modal b-drawer" data-side="start" aria-labelledby="nav-title">
+<header class="b-modal-head">
+<h2 class="b-modal-title" id="nav-title">Files</h2>
+<button class="b-btn b-modal-close" data-variant="quiet" data-icon type="button" aria-label="Close"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</header>
+<div class="b-modal-body">
+<nav aria-label="Folders">
+<ul>
+<li><button class="b-btn" data-variant="quiet" type="button">All files</button></li>
+<li><button class="b-btn" data-variant="quiet" type="button">Shared with me</button></li>
+<li><button class="b-btn" data-variant="quiet" type="button">Recent</button></li>
+<li><button class="b-btn" data-variant="quiet" type="button">Trash</button></li>
+</ul>
+</nav>
+</div>
+</dialog>
+`}><DrawerDemo client:visible variant="start" /></Demo>
 
 ## How it behaves
 

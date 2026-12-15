@@ -11,7 +11,38 @@ const details: [string, string][] = [
   ['Shared with', '3 people'],
 ];
 
-export default function DrawerDemo(): JSX.Element {
+const folders = ['All files', 'Shared with me', 'Recent', 'Trash'];
+
+export default function DrawerDemo({ variant }: { variant?: 'start' }): JSX.Element {
+  return variant === 'start' ? <NavDrawer /> : <DetailsDrawer />;
+}
+
+function NavDrawer(): JSX.Element {
+  const [menuOpen, setMenuOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setMenuOpen(true)}>Menu</Button>
+      <Drawer open={menuOpen} side="start" onClose={() => setMenuOpen(false)}>
+        <ModalHeader>Files</ModalHeader>
+        <ModalBody>
+          <nav aria-label="Folders">
+            <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 'var(--b-gap-inline)' }}>
+              {folders.map((name) => (
+                <li key={name}>
+                  <Button variant="quiet" onClick={() => setMenuOpen(false)}>
+                    {name}
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </ModalBody>
+      </Drawer>
+    </>
+  );
+}
+
+function DetailsDrawer(): JSX.Element {
   // The side is kept after closing, so a drawer slides out the way it came in.
   const [open, setOpen] = useState(false);
   const [side, setSide] = useState<'start' | 'end'>('end');

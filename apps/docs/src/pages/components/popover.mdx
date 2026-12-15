@@ -43,6 +43,52 @@ For a few controls that belong to one button and are not worth a place on the pa
 - A short text on hover, with nothing to click: use a tooltip.
 - The user must answer before going on, or the content is long: use a modal.
 
+## Examples
+
+### Alignment
+
+`start` lines the box up with the button's left edge (the right one in a right-to-left page). On a button at the right end of a bar, `end` makes the box grow back into the page instead of out of it. `center` puts it under the middle.
+
+<Demo preact={`
+<div class="bar">
+  <span>Budget 2027.xlsx</span>
+  <Popover trigger={<Button>Share</Button>} label="Share file" align="end">
+    <p>Shared with 3 people. Anyone with the link can view it.</p>
+  </Popover>
+</div>
+`} html={`
+<button class="b-btn" aria-expanded="false" aria-controls="p-2" popovertarget="p-2">Share</button>
+<div class="b-popover" id="p-2" role="dialog" aria-label="Share file" popover="auto">
+<p>Shared with 3 people. Anyone with the link can view it.</p>
+</div>
+`}><PopoverDemo client:visible variant="align" /></Demo>
+
+### Behind a count
+
+A [tag](../tag/#clickable) that says “+3” hides names. Make it a button and open the list from it. Its `aria-label` says what it opens, as the number alone does not.
+
+<Demo preact={`
+<Popover
+  trigger={<button class="b-tag" type="button" aria-label="3 more tags">+3</button>}
+  label="More tags"
+>
+  <ul>
+    <li>Legal</li>
+    <li>Photos</li>
+    <li>Drafts</li>
+  </ul>
+</Popover>
+`} html={`
+<button class="b-tag" type="button" aria-label="3 more tags" aria-expanded="false" aria-controls="p-3" popovertarget="p-3">+3</button>
+<div class="b-popover" id="p-3" role="dialog" aria-label="More tags" popover="auto">
+<ul>
+<li>Legal</li>
+<li>Photos</li>
+<li>Drafts</li>
+</ul>
+</div>
+`}><PopoverDemo client:visible variant="count" /></Demo>
+
 ## How it behaves
 
 Focus stays on the button. Tab goes into the box, then on to the rest of the page: the box comes right after the button.

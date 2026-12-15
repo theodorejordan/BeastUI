@@ -83,6 +83,52 @@ For a job that runs on content the user can already see: a folder being exported
 - Nothing to show yet, on a first load: a skeleton, not a veil.
 - A job on one button, a second or two: the button's `pending` state.
 
+## Examples
+
+### Unknown length
+
+When the job can't say how far it is, give the card a title and nothing else: no bar stuck at zero, no made-up percent. The title says what is happening, and the card goes when the job ends.
+
+<Demo preact={`
+<Button onClick={sync} disabled={busy}>Sync</Button>
+<Veil busy={busy} delay title="Syncing the list…">
+  <table class="b-table">
+    <thead>
+      <tr><th data-grow>Name</th><th>Owner</th></tr>
+    </thead>
+    <tbody>
+      <tr><td data-grow>Budget 2027.xlsx</td><td>Alex</td></tr>
+      <tr><td data-grow>Contract.pdf</td><td>Alex</td></tr>
+      …
+    </tbody>
+  </table>
+</Veil>
+`} html={`
+<div class="b-veil-region">
+<div class="b-veil-content" inert aria-busy="true">
+<table class="b-table">
+<thead>
+<tr><th data-grow>Name</th><th>Owner</th></tr>
+</thead>
+<tbody>
+<tr><td data-grow>Budget 2027.xlsx</td><td>Alex</td></tr>
+<tr><td data-grow>Contract.pdf</td><td>Alex</td></tr>
+<tr><td data-grow>Logo.svg</td><td>Alex</td></tr>
+<tr><td data-grow>Invoices.csv</td><td>Alex</td></tr>
+</tbody>
+</table>
+</div>
+<div class="b-veil" data-delay>
+<div class="b-veil-frame">
+<div class="b-veil-card" tabindex="-1">
+<p class="b-veil-title">Syncing the list…</p>
+</div>
+</div>
+</div>
+<p class="b-veil-status" role="status">Syncing the list…</p>
+</div>
+`}><VeilDemo client:visible variant="unknown" /></Demo>
+
 ## How it behaves
 
 - The rest of the page is untouched, and the focus stays where it is. If it was inside the region, it lands on the card, then goes back when the job ends.
