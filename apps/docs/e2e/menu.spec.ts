@@ -39,16 +39,24 @@ test('small: a click beside the drawer closes it', async ({ page }) => {
   await expect(drawer).toBeHidden();
 });
 
-test('wide: the menu opens with the current page in the middle of the column', async ({ page }) => {
+test('wide: a page opened from a link shows its row in the menu', async ({ page }) => {
   await page.setViewportSize({ width: 1400, height: 500 });
   await page.goto('/components/veil/');
   const menu = page.getByRole('navigation', { name: 'Docs' });
-  const link = menu.getByRole('link', { name: 'Veil', exact: true });
-  const [box, at] = await Promise.all([menu.boundingBox(), link.boundingBox()]);
   expect(await menu.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
-  expect(Math.abs(at!.y + at!.height / 2 - (box!.y + box!.height / 2))).toBeLessThan(40);
+  await expect(menu.getByRole('link', { name: 'Veil', exact: true })).toBeInViewport();
   // The page itself stays at the top.
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test('wide: a click in the menu leaves it where it was', async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 760 });
+  await page.goto('/components/');
+  const menu = page.getByRole('navigation', { name: 'Docs' });
+  await menu.evaluate((el) => (el.scrollTop = 60));
+  await menu.getByRole('link', { name: 'Textarea', exact: true }).click();
+  await expect(page).toHaveURL(/\/components\/textarea\/$/);
+  expect(await menu.evaluate((el) => el.scrollTop)).toBe(60);
 });
 
 test('small: the drawer opens on the current page', async ({ page }) => {

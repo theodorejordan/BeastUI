@@ -419,13 +419,25 @@
       font-weight: var(--b-font-weight-medium);
     }
   }
-  /* The group title starts where the rows' text does; a family's is a row, a link to its page. */
+  /* The group title starts where the rows' text does; a family's is a row, a link to its page. A
+     group with a page of its own (Components) is a row too, in the title's ink. */
   :is(.docs-nav, .docs-nav__list) .docs-nav__title {
     padding-inline: var(--b-space-3);
+
+    &:has(> a) {
+      padding-inline: 0;
+    }
+    & > a {
+      color: var(--b-color-text);
+    }
   }
-  /* A hairline between chapters, short of both edges: a pseudo-element, so the rows keep the
-     column's full width. */
-  :is(.docs-nav, .docs-nav__list) :is(.docs-nav__group + .docs-nav__group, .docs-nav__family + .docs-nav__family)::before {
+  /* A family's pages sit a step in from its title: a little relief, the rows' fill keeps its edge. */
+  :is(.docs-nav, .docs-nav__list) .docs-nav__family ul a {
+    padding-inline-start: calc(var(--b-space-3) + var(--b-space-2));
+  }
+  /* A hairline above every chapter, the first family too (after the group title), short of both edges: a
+     pseudo-element, so the rows keep the column's full width. */
+  :is(.docs-nav, .docs-nav__list) :is(.docs-nav__group + .docs-nav__group, :is(.docs-nav__title, .docs-nav__family) + .docs-nav__family)::before {
     content: '';
     display: block;
     margin: 0 var(--b-space-3) var(--b-space-2);

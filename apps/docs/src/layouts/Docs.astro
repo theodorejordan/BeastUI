@@ -51,7 +51,7 @@ const menu = [
       { title: 'Accessibility', url: `${home}start/accessibility/` },
     ],
   },
-  { title: 'Components', links: [{ title: 'Overview', url: `${home}components/` }], families },
+  { title: 'Components', url: `${home}components/`, links: [], families },
 ];
 // The sections, as tabs in the bar.
 const tabs = [
@@ -124,9 +124,8 @@ const side = menu.filter((g) => (tabs[1]!.on ? g.title === 'Components' : g.titl
       </nav>
       )}
       <script is:inline>
-        // The menu opens on the current page: its link in the middle of the column.
-        // Inline, so it runs before the first paint and the column doesn't jump. The column's
-        // own scroll only: scrollIntoView would scroll the page too.
+        // The drawer opens on the current page: its link in the middle of the drawer. The
+        // drawer's own scroll only: scrollIntoView would scroll the page too.
         window.docsCenter = (scroller) => {
           const link = scroller?.querySelector('[aria-current="page"]');
           if (!link) return;
@@ -134,7 +133,23 @@ const side = menu.filter((g) => (tabs[1]!.on ? g.title === 'Components' : g.titl
           const at = link.getBoundingClientRect();
           scroller.scrollTop += at.top + at.height / 2 - (box.top + scroller.clientHeight / 2);
         };
-        window.docsCenter(document.querySelector('.docs-nav'));
+        // The left column keeps its scroll from page to page, so a click in it moves nothing.
+        // Only when the current page is out of view (a page opened from a link) does it scroll,
+        // just enough to show it. Inline, so it runs before the first paint and nothing jumps.
+        // One position per section: the two menus differ.
+        (() => {
+          const nav = document.querySelector('.docs-nav');
+          if (!nav) return;
+          const key = 'docs-nav:' + nav.querySelector('.docs-nav__title')?.textContent;
+          nav.scrollTop = Number(sessionStorage.getItem(key)) || 0;
+          addEventListener('pagehide', () => sessionStorage.setItem(key, String(nav.scrollTop)));
+          const link = nav.querySelector('[aria-current="page"]');
+          if (!link) return;
+          const box = nav.getBoundingClientRect();
+          const at = link.getBoundingClientRect();
+          if (at.top < box.top) nav.scrollTop -= box.top - at.top;
+          else if (at.bottom > box.bottom) nav.scrollTop += at.bottom - box.bottom;
+        })();
       </script>
       <main class="docs-main">
         <slot />

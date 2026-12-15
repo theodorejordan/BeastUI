@@ -35,7 +35,7 @@ test('the Components tab and the home link lead to the index', async ({ page }) 
   await page.getByRole('link', { name: 'Browse components' }).click();
   await expect(page).toHaveURL(/\/components\/$/);
   await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Components' })).toHaveAttribute('aria-current', 'page');
-  await expect(page.getByRole('navigation', { name: 'Docs' }).getByRole('link', { name: 'Overview' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('navigation', { name: 'Docs' }).getByRole('link', { name: 'Components' })).toHaveAttribute('aria-current', 'page');
 });
 
 // A family's chapter in the menu is a link to its own page, which holds only its components.
