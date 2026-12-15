@@ -5,6 +5,7 @@ title: Modal
 description: "A box in front of the page, for a short task."
 ---
 import ModalDemo from '../../components/ModalDemo';
+import Demo from '../../components/Demo.astro';
 import Pre from '../../components/Pre.astro';
 
 export const components = { pre: Pre };
@@ -23,6 +24,55 @@ For something the user must finish or answer before going on: rename a file, con
 
 - Longer content, read beside the page's context (a file's details, settings): use a [drawer](../drawer/).
 - Something that only informs: a message in the page, not a modal. A modal stops the user.
+
+## Examples
+
+### With lines
+
+`divided` draws a line between the header, the body and the footer, one inset on each side of it. Worth it when the body scrolls: the lines show where the content slides under.
+
+<Demo still html={`
+<div class="b-modal" data-divided>
+  <header class="b-modal-head">
+    <h3 class="b-modal-title">Export</h3>
+    <button class="b-btn b-modal-close" data-variant="quiet" data-icon aria-label="Close" type="button"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </header>
+  <div class="b-modal-body">
+    <p>Choose what the file holds. Pages are kept in their order, and the layout stays as it is on screen.</p>
+    <p>Every page of the contract is included: the cover, the terms, the schedule and the annexes.</p>
+    <p>The export is saved in the folder you opened the file from.</p>
+  </div>
+  <footer class="b-modal-foot">
+    <button class="b-btn" type="button">Cancel</button>
+    <button class="b-btn" data-variant="primary" type="button">Export</button>
+  </footer>
+</div>
+`} />
+
+### Without a header
+
+A question needs no title: a body and a footer are enough. With no header there is no close button either, so the footer must offer the way out. Name the modal with `aria-label`.
+
+<Demo still html={`
+<div class="b-modal" aria-label="Delete files">
+  <div class="b-modal-body">Delete 3 files? They stay in the bin for 30 days.</div>
+  <footer class="b-modal-foot">
+    <button class="b-btn" type="button">Cancel</button>
+    <button class="b-btn" data-variant="danger" type="button">Delete</button>
+  </footer>
+</div>
+`} />
+
+### Content straight in
+
+No parts at all: the box pads and scrolls its content itself. For a layout of your own.
+
+<Demo still html={`
+<div class="b-modal" aria-label="Export finished">
+  <p>Export finished. 3 files are in your folder.</p>
+  <button class="b-btn" data-variant="primary" type="button">Open the folder</button>
+</div>
+`} />
 
 ## How it behaves
 

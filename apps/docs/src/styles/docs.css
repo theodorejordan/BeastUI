@@ -811,6 +811,17 @@
     }
   }
 
+  /* A modal drawn flat in an example: the stage of a Demo with `still`. Not open, not placed. */
+  .docs-demo__stage[data-still-stage] > .b-modal {
+    position: static;
+    inset: auto;
+    display: flex;
+    opacity: 1;
+    translate: none;
+    margin: 0 auto;
+    max-block-size: 18rem;
+  }
+
   /* ---------- Code ---------- */
   code {
     font-family: var(--b-font-family-mono);

@@ -107,6 +107,18 @@
     margin-inline-end: calc(-1 * var(--b-modal-glyph-inset));
   }
 
+  /* The inset is the whole space around the content: a paragraph's own margin at the edge would
+     add to it. */
+  .b-modal-body > :first-child,
+  .b-modal:not(:has(> :is(.b-modal-head, .b-modal-body, .b-modal-foot))) > :first-child {
+    margin-block-start: 0;
+  }
+
+  .b-modal-body > :last-child,
+  .b-modal:not(:has(> :is(.b-modal-head, .b-modal-body, .b-modal-foot))) > :last-child {
+    margin-block-end: 0;
+  }
+
   /* The only part that scrolls, so the head and foot stay in view. */
   .b-modal-body {
     flex: 1 1 auto;
