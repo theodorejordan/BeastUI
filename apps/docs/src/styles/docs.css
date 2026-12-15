@@ -59,14 +59,13 @@
     gap: var(--b-space-2);
   }
   /* The version, muted text beside the mark: a link to the changelog page (the mark goes home),
-     in ink when hovered or focused. */
+     underlined when hovered or focused. */
   .docs-version {
-    color: var(--b-color-text-muted);
+    color: color-mix(in srgb, var(--b-color-text-muted) 50%, var(--b-color-surface));
     text-decoration: none;
-    transition: color var(--b-duration-1) var(--b-easing-move);
     &:hover,
     &:focus-visible {
-      color: var(--b-color-text);
+      text-decoration: underline;
     }
   }
   /* The sections, drawn as BeastUI's tabs: medium weight, muted, ink when hovered or current,
