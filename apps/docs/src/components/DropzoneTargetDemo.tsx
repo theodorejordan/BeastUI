@@ -10,7 +10,7 @@ export default function DropzoneTargetDemo(): JSX.Element {
     onFiles: (accepted) => setFiles((names) => [...names, ...accepted.map((file) => file.name)]),
   });
   return (
-    <section class="b-dropzone-target" aria-label="Projects" {...drop.props} style={{ inlineSize: '100%', padding: 'var(--b-space-4)' }}>
+    <section class="b-dropzone-target" data-test-dropzone-region aria-label="Projects" {...drop.props} style={{ inlineSize: '100%', padding: 'var(--b-space-4)' }}>
       <table class="b-table">
         <thead>
           <tr>

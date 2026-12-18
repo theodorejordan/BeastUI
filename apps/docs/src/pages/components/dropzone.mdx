@@ -31,6 +31,7 @@ export const components = { pre: Pre };
 <p class="b-dropzone__description">PDF or image, up to 20 MB.</p>
 <div class="b-dropzone__actions"><button class="b-btn" data-variant="secondary" type="button">Choose file</button></div>
 <p class="b-dropzone__status" role="status"></p>
+<input class="b-dropzone__input" type="file" tabindex="-1" aria-hidden="true">
 </div>
 `}><DropzoneDemo client:visible /></Demo>
 
@@ -54,6 +55,7 @@ When the user brings files from their computer: a document to attach, a recordin
   <p class="b-dropzone__title">Drop a file here</p>
   <p class="b-dropzone__description"><span class="b-keep">PDF</span> or image, up to 20 <span class="b-keep">MB</span>.</p>
   <div class="b-dropzone__actions"><button class="b-btn" data-variant="secondary" type="button">Choose file</button></div>
+  <input class="b-dropzone__input" type="file" tabindex="-1" aria-hidden="true">
 </div>
 `} />
 
@@ -67,6 +69,7 @@ When the user brings files from their computer: a document to attach, a recordin
   <p class="b-dropzone__title">Drop a file here</p>
   <p class="b-dropzone__description"><span class="b-keep">PDF</span> or image, up to 20 <span class="b-keep">MB</span>.</p>
   <div class="b-dropzone__actions"><button class="b-btn" data-variant="secondary" type="button">Choose file</button></div>
+  <input class="b-dropzone__input" type="file" tabindex="-1" aria-hidden="true">
 </div>
 `} />
 
@@ -89,6 +92,7 @@ When the user brings files from their computer: a document to attach, a recordin
   <p class="b-dropzone__description"><span class="b-keep">PDF</span> or image, up to 20 <span class="b-keep">MB</span>.</p>
   <div class="b-dropzone__actions"><button class="b-btn" data-variant="secondary" type="button">Choose file</button></div>
   <p class="b-dropzone__status" role="status">Budget 2027.xlsx isn’t a PDF or an image.</p>
+  <input class="b-dropzone__input" type="file" tabindex="-1" aria-hidden="true">
 </div>
 `} />
 
@@ -111,6 +115,7 @@ While the app reads the file, the status line says so, and `data-disabled` stops
   <p class="b-dropzone__description"><span class="b-keep">PDF</span> or image, up to 20 <span class="b-keep">MB</span>.</p>
   <div class="b-dropzone__actions"><button class="b-btn" data-variant="secondary" type="button" disabled>Choose file</button></div>
   <p class="b-dropzone__status" role="status">Checking Contract.pdf…</p>
+  <input class="b-dropzone__input" type="file" tabindex="-1" aria-hidden="true" disabled>
 </div>
 `} />
 
@@ -124,6 +129,7 @@ In a narrow panel, the title and the button are enough: leave out the icon and t
 <div class="b-dropzone">
   <p class="b-dropzone__title">Drop the new version here</p>
   <div class="b-dropzone__actions"><button class="b-btn" data-variant="secondary" type="button">Choose file</button></div>
+  <input class="b-dropzone__input" type="file" tabindex="-1" aria-hidden="true">
 </div>
 `} />
 

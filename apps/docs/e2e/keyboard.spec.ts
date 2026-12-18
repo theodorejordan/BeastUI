@@ -3,9 +3,9 @@ import { hydrated, open } from './themes';
 
 test('disabled buttons leave the tab order; pending ones stay in it', async ({ page }) => {
   await open(page, '/components/button/', 'core', 'light');
-  const stage = page.locator('.docs-demo__stage', { has: page.locator('[data-pending]') });
-  const buttons = stage.locator('.b-btn');
-  await buttons.nth(0).evaluate((b) => (b.closest('.docs-demo') as HTMLElement).scrollIntoView());
+  const stage = page.locator('[data-test-demo-stage]', { has: page.locator('[data-pending]') });
+  const buttons = stage.getByRole('button');
+  await buttons.nth(0).evaluate((b) => (b.closest('[data-test-demo]') as HTMLElement).scrollIntoView());
   // Start from the demo's picked tab, the stop just before its preview, then Tab through it.
   await page
     .locator('[data-test-demo]', { has: page.locator('[data-pending]') })
@@ -20,7 +20,7 @@ test('disabled buttons leave the tab order; pending ones stay in it', async ({ p
 
 test('pending: Enter starts the save, further presses are refused, focus stays', async ({ page }) => {
   await open(page, '/components/button/', 'core', 'light');
-  const save = page.locator('astro-island .b-btn', { hasText: 'Save' }).last();
+  const save = page.locator('astro-island').getByRole('button', { name: 'Save' }).last();
   await hydrated(page, '[aria-live]');
   await save.focus();
   await page.keyboard.press('Enter');
@@ -38,9 +38,9 @@ test('the demo theme select works from the keyboard and is remembered', async ({
   const theme = page.getByRole('combobox', { name: 'Demo theme' });
   await theme.focus();
   await theme.selectOption('tool');
-  await expect(page.locator('.docs-demo__stage').first()).toHaveAttribute('data-theme', 'tool');
+  await expect(page.locator('[data-test-demo-stage]').first()).toHaveAttribute('data-theme', 'tool');
   await page.reload();
-  await expect(page.locator('.docs-demo__stage').first()).toHaveAttribute('data-theme', 'tool');
+  await expect(page.locator('[data-test-demo-stage]').first()).toHaveAttribute('data-theme', 'tool');
   // After the reload the select starts on the saved choice.
   await hydrated(page, '[data-test-docs-bar-theme]');
   await expect(theme).toHaveValue('tool');

@@ -64,15 +64,15 @@ const id = `demo-${crypto.randomUUID().slice(0, 8)}`;
     >
       {
         island ? (
-          <div class="docs-demo__stage">
+          <div class="docs-demo__stage" data-test-demo-stage>
             <slot />
           </div>
         ) : Astro.props.panel ? (
-          <div class="docs-demo__stage">
+          <div class="docs-demo__stage" data-test-demo-stage>
             <div class="docs-panel" set:html={html} />
           </div>
         ) : (
-          <div class="docs-demo__stage" data-still-stage={Astro.props.still ? '' : undefined} set:html={html} />
+          <div class="docs-demo__stage" data-test-demo-stage data-still-stage={Astro.props.still ? '' : undefined} set:html={html} />
         )
       }
     </div>

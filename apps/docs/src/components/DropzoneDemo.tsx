@@ -16,6 +16,7 @@ export default function DropzoneDemo(): JSX.Element {
   return (
     <div style={{ inlineSize: '100%' }}>
       <Dropzone
+        data-test-dropzone
         accept="application/pdf,image/*"
         maxSize={20 * 1024 * 1024}
         description="PDF or image, up to 20 MB."

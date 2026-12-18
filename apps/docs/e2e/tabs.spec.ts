@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('the arrow keys switch the panel and the mark follows', async ({ page }) => {
-  const demo = page.locator('.docs-demo').first();
+  const demo = page.locator('[data-test-demo]').first();
   const list = demo.getByRole('tablist', { name: 'Project' });
   await demo.getByRole('tab', { name: 'Files' }).focus();
   await page.keyboard.press('ArrowRight');
@@ -25,7 +25,7 @@ test('the arrow keys switch the panel and the mark follows', async ({ page }) =>
 });
 
 test('a click picks a tab', async ({ page }) => {
-  const demo = page.locator('.docs-demo').first();
+  const demo = page.locator('[data-test-demo]').first();
   await demo.getByRole('tab', { name: 'Settings' }).click();
   await expect(demo.getByRole('tabpanel', { name: 'Settings' })).toContainText('Shared with 3 people');
 });

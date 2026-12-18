@@ -85,7 +85,7 @@ for (const theme of THEMES) {
       await expect(tip).toBeVisible();
       await expect(tip).toHaveCSS('opacity', '1');
       const { violations } = await new AxeBuilder({ page })
-        .include('.docs-demo')
+        .include('[data-test-demo]')
         .include('.b-tooltip')
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
         .analyze();
@@ -109,7 +109,7 @@ for (const theme of THEMES) {
       await expect(menu).toHaveCSS('opacity', '1');
       await expect(page.getByRole('menuitem', { name: 'Rename' })).toBeFocused();
       const { violations } = await new AxeBuilder({ page })
-        .include('.docs-demo')
+        .include('[data-test-demo]')
         .include('.b-menu')
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
         .analyze();
@@ -130,7 +130,7 @@ for (const theme of THEMES) {
       await expect(list).toHaveCSS('opacity', '1');
       await expect(page.getByRole('option', { name: 'PDF' })).toBeFocused();
       const { violations } = await new AxeBuilder({ page })
-        .include('.docs-demo')
+        .include('[data-test-demo]')
         .include('.b-listbox')
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
         .analyze();
@@ -148,7 +148,7 @@ for (const theme of THEMES) {
       await expect(box).toBeVisible();
       await expect(box).toHaveCSS('opacity', '1');
       const { violations } = await new AxeBuilder({ page })
-        .include('.docs-demo')
+        .include('[data-test-demo]')
         .include('.b-popover')
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
         .analyze();

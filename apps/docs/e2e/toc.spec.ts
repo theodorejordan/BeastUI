@@ -14,7 +14,7 @@ test('the menu lists the chapters and jumps to them', async ({ page }) => {
     const heading = page.getByRole('heading', { name, exact: true });
     await expect(heading).toBeInViewport();
     // Not hidden under the sticky bar.
-    const bar = await page.locator('.docs-bar').boundingBox();
+    const bar = await page.locator('[data-test-docs-bar]').boundingBox();
     const top = (await heading.boundingBox())!.y;
     expect(top).toBeGreaterThanOrEqual(bar!.y + bar!.height);
     await expect(menu.getByRole('link', { name, exact: true })).toHaveAttribute('aria-current', 'location');

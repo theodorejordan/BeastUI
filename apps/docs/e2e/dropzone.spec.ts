@@ -17,11 +17,11 @@ async function drop(page: Page, target: Locator, files: FakeFile[]): Promise<voi
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/components/dropzone/');
-  await hydrated(page, '.b-dropzone');
+  await hydrated(page, '[data-test-dropzone]');
 });
 
 test('takes a file, refuses another with its reason', async ({ page }) => {
-  const box = page.locator('.docs-demo').first().locator('.b-dropzone');
+  const box = page.locator('[data-test-dropzone]');
   const status = box.getByRole('status');
   await drop(page, box, [{ name: 'Budget 2027.xlsx', type: 'application/vnd.ms-excel' }]);
   await expect(status).toHaveText('Budget 2027.xlsx isn’t a PDF or an image.');
@@ -37,7 +37,7 @@ test('takes a file, refuses another with its reason', async ({ page }) => {
 });
 
 test('the button opens the picker, and a picked file is sorted the same way', async ({ page }) => {
-  const box = page.locator('.docs-demo').first().locator('.b-dropzone');
+  const box = page.locator('[data-test-dropzone]');
   const chooser = page.waitForEvent('filechooser');
   await box.getByRole('button', { name: 'Choose file' }).press('Enter');
   await (await chooser).setFiles({ name: 'Scan.png', mimeType: 'image/png', buffer: Buffer.from('x') });
@@ -45,8 +45,8 @@ test('the button opens the picker, and a picked file is sorted the same way', as
 });
 
 test('a region lights up only while files are held, and takes them', async ({ page }) => {
-  const region = page.locator('.b-dropzone-target');
-  await hydrated(page, '.b-dropzone-target');
+  const region = page.locator('[data-test-dropzone-region]');
+  await hydrated(page, '[data-test-dropzone-region]');
   await expect(region).not.toHaveAttribute('data-dragging');
   await drop(page, region.locator('tbody td').first(), [{ name: 'Logo.svg', type: 'image/svg+xml' }]);
   await expect(region.getByRole('cell', { name: 'Logo.svg' })).toBeVisible();

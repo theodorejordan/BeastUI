@@ -63,8 +63,8 @@ test('veil unknown length: a title and no progress bar, then it goes', async ({ 
   await open(page, '/components/veil/', 'core', 'light');
   await hydrated(page, 'button:has-text("Sync")');
   await page.getByRole('button', { name: 'Sync' }).click();
-  const card = page.locator('.b-veil-card', { hasText: 'Syncing the list…' });
+  const card = page.getByRole('paragraph').filter({ hasText: 'Syncing the list…' });
   await expect(card).toBeVisible();
-  await expect(card.getByRole('progressbar')).toHaveCount(0);
+  await expect(page.getByRole('progressbar')).toHaveCount(0);
   await expect(card).toBeHidden({ timeout: 6000 });
 });

@@ -29,7 +29,7 @@ for (const path of PAGES.filter((p) => p.startsWith('/components/') && p !== '/c
     // The component is shown before the first chapter.
     const before = await main.evaluate((el) => {
       const first = el.querySelector('h2:not([class])');
-      return [...el.querySelectorAll('.docs-demo')].some(
+      return [...el.querySelectorAll('[data-test-demo]')].some(
         (demo) => first && demo.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING,
       );
     });

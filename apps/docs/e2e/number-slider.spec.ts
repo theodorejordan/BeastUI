@@ -5,7 +5,7 @@ import { hydrated } from './themes';
 test('the number input steps with + and keeps the focus in its box', async ({ page }) => {
   await page.goto('/components/number-input/');
   await hydrated(page, ':text("Upload limit")');
-  const demo = page.locator('.docs-demo').first();
+  const demo = page.locator('[data-test-demo]').first();
   const box = demo.getByRole('textbox', { name: 'Copies' });
   await demo.getByRole('button', { name: 'Increase' }).first().click();
   await expect(box).toHaveValue('3');
