@@ -14,12 +14,18 @@
  * Uncontrolled by default. To close it from inside (an Apply button), control it with `open`
  * and `onOpenChange`.
  */
-import type { ComponentChildren, JSX, VNode } from 'preact';
+import type { ComponentChildren, HTMLAttributes, JSX, VNode } from 'preact';
 import { cloneElement } from 'preact';
 import { useId, useLayoutEffect } from 'preact/hooks';
 import { hide, useFloating, type Align, type Side } from './floating';
 
-export type PopoverProps = {
+/** Passed through to the box: data-*, aria-*, and an `id` of your own. */
+type PopoverNative = Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'class' | 'className' | 'role' | 'children' | 'popover' | 'aria-label' | 'aria-labelledby'
+>;
+
+export type PopoverProps = PopoverNative & {
   /** One button. It keeps its own handlers. */
   trigger: VNode<any>;
   /** The content: text, a form, buttons. */
@@ -44,11 +50,13 @@ export function Popover({
   align = 'start',
   open: wanted,
   onOpenChange,
+  id,
+  ...rest
 }: PopoverProps): JSX.Element {
   const props = trigger.props as Record<string, any>;
   const auto = useId();
   const triggerId: string = props.id ?? `${auto}-trigger`;
-  const boxId = `${auto}-popover`;
+  const boxId = id ?? `${auto}-popover`;
   const { box, open } = useFloating(triggerId, side, align, (isOpen) => onOpenChange?.(isOpen));
 
   // Controlled: the app's state opens and closes the box.
@@ -71,6 +79,7 @@ export function Popover({
     <>
       {button}
       <div
+        {...rest}
         ref={box}
         id={boxId}
         class="b-popover"

@@ -3,13 +3,13 @@
  * leave on its own), not an empty state (the region has content; this is said about it).
  *
  * <div class="b-alert" data-tone="danger | warning">                       no tone = neutral
- *   <span class="b-alert__icon"><svg class="b-icon" …>…</svg></span>          optional
- *   <div class="b-alert__content">
- *     <p class="b-alert__title">Couldn’t sync 2 files</p>                     optional
- *     <div class="b-alert__description">Contract.pdf and Logo.svg are too large.</div>
- *     <div class="b-alert__actions"><button class="b-btn" …>Review</button></div>   optional
+ *   <span class="b-alert-icon"><svg class="b-icon" …>…</svg></span>          optional
+ *   <div class="b-alert-content">
+ *     <p class="b-alert-title">Couldn’t sync 2 files</p>                     optional
+ *     <div class="b-alert-description">Contract.pdf and Logo.svg are too large.</div>
+ *     <div class="b-alert-actions"><button class="b-btn" …>Review</button></div>   optional
  *   </div>
- *   <button class="b-btn b-alert__close" data-variant="quiet" data-icon aria-label="Dismiss">…</button>
+ *   <button class="b-btn b-alert-close" data-variant="quiet" data-icon aria-label="Dismiss">…</button>
  * </div>
  *
  * Named Alert, as in Mantine, shadcn/ui and MUI (Radix Themes says Callout). The name is not
@@ -73,7 +73,7 @@
     }
   }
 
-  .b-alert__icon {
+  .b-alert-icon {
     display: grid;
     flex: none;
     place-items: center;
@@ -82,30 +82,30 @@
     color: var(--b-alert-accent);
   }
 
-  .b-alert__content {
+  .b-alert-content {
     flex: 1;
     min-inline-size: 0;
   }
 
-  .b-alert__title {
+  .b-alert-title {
     margin: 0;
     color: var(--b-alert-accent);
     font-weight: var(--b-font-weight-medium);
   }
 
-  .b-alert__description {
+  .b-alert-description {
     margin: 0;
 
     & p {
       margin: 0;
     }
 
-    .b-alert__title + & {
+    .b-alert-title + & {
       margin-block-start: var(--b-gap-hint);
     }
   }
 
-  .b-alert__actions {
+  .b-alert-actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
@@ -114,7 +114,7 @@
   }
 
   /* Centred on the first line, its X on the padding edge. */
-  .b-alert__close {
+  .b-alert-close {
     flex: none;
     margin-block: calc((var(--b-font-line-height-2) - var(--b-size-control)) / 2);
     margin-inline-end: calc(-1 * var(--b-alert-glyph-inset));

@@ -46,7 +46,6 @@ try {
 import { fileURLToPath } from 'node:url';
 import { PERMUTATIONS } from '@beastui/tokens';
 import { Button } from '@beastui/preact';
-import { Button as ButtonOnly } from '@beastui/preact/button';
 
 const css = ['@beastui/tokens/tokens.css', '@beastui/css/beastui.css', '@beastui/css/tokens.css',
   '@beastui/css/base.css', '@beastui/css/components/button.css', '@beastui/css/components/icon.css'];
@@ -55,7 +54,6 @@ for (const entry of css) {
   if (!existsSync(file)) throw new Error(entry + ' resolves to a missing file');
 }
 if (Object.keys(PERMUTATIONS).length !== 6) throw new Error('@beastui/tokens: expected 6 permutations');
-if (Button !== ButtonOnly) throw new Error('@beastui/preact: two different Buttons');
 const vnode = Button({ children: 'Save' });
 if (vnode.props.class !== 'b-btn' || vnode.props.type !== 'button') throw new Error('Button renders the wrong props');
 console.log('ok: ' + css.length + ' CSS entries, tokens, Button');

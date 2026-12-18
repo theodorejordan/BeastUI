@@ -5,13 +5,13 @@
  * The same box as the alert (class="b-alert" and its parts), with another life:
  *
  * <section class="b-notifications" popover="manual" data-placement="bottom-end" aria-label="Notifications">
- *   <ol class="b-notifications__list" tabindex="-1">
+ *   <ol class="b-notifications-list" tabindex="-1">
  *     <li class="b-notification">
  *       <div class="b-alert" data-tone="danger">…the alert's parts, with a Dismiss button…</div>
  *     </li>
  *   </ol>
- *   <div class="b-notifications__announce" role="status"></div>       a copy of each text, out of sight
- *   <div class="b-notifications__announce" role="alert"></div>        the same, for errors
+ *   <div class="b-notifications-announce" role="status"></div>       a copy of each text, out of sight
+ *   <div class="b-notifications-announce" role="alert"></div>        the same, for errors
  * </section>
  *
  * The region is a popover in the top layer: above the page, with no z-index to manage. A modal
@@ -71,7 +71,7 @@
      The 8px between two notifications is each one's own margin, on the side away from the edge
      (the list pulls the first one back): a leaving notification takes its space with it, so the
      others close the gap smoothly. A flex gap would jump when the element goes. */
-  .b-notifications__list {
+  .b-notifications-list {
     display: flex;
     flex-direction: column;
     margin: calc(-1 * var(--b-gap-inline)) 0 0;
@@ -109,7 +109,7 @@
   }
 
   /* Out of sight, still read: the usual visually-hidden recipe. */
-  .b-notifications__announce {
+  .b-notifications-announce {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;

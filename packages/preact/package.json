@@ -23,7 +23,6 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
-    "./button": "./src/button.tsx",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -32,10 +31,6 @@
       ".": {
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
-      },
-      "./button": {
-        "types": "./dist/button.d.ts",
-        "default": "./dist/button.js"
       },
       "./package.json": "./package.json"
     }

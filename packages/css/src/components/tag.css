@@ -2,7 +2,7 @@
  * Tag: a short label on a thing (a status, a category, a count). A <span> is read only.
  *
  * <span class="b-tag">Draft</span>
- * <span class="b-tag" data-variant="warn">Expired</span>
+ * <span class="b-tag" data-tone="warning">Expired</span>
  * <span class="b-tag" title="Design, Finance, Legal">+3</span>
  * <button class="b-tag" type="button" aria-haspopup="dialog">+3</button>      clickable
  * <button class="b-tag" data-variant="quiet" type="button">2 crates</button>      clickable, lighter
@@ -35,14 +35,14 @@
 
     /* Something to look at, not an error: a solid yellow, far from the danger red. Solid, not a
        tint: yellow over the dark ground turns olive. The word carries the meaning. */
-    &[data-variant='warn'] {
+    &[data-tone='warning'] {
       background: var(--b-color-warning);
       color: var(--b-color-on-warning);
     }
 
     /* Clickable: the same tag, outlined (the border is the control stroke, so the padding gives
-       it back and the size doesn't move). Placed after warn on purpose: a clickable tag is
-       neutral, so it resets that variant's fill and ink. */
+       it back and the size doesn't move). Placed after the warning tone on purpose: a clickable tag is
+       neutral, so it resets that tone's fill and ink. */
     &:is(button, a) {
       padding-inline: calc(var(--b-space-2) - var(--b-line-stroke));
       border: var(--b-line-stroke) solid var(--b-color-border-strong);

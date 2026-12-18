@@ -13,13 +13,13 @@ export const components = { pre: Pre };
 
 <p class="docs-lead">A short label on a thing: a status, a category, a count.</p>
 
-Neutral by default; `data-variant="warn"` for a state that needs care.
+Neutral by default; `data-tone="warning"` for a state that needs care.
 
 <Demo html={`
 <span class="b-tag">Design</span>
 <span class="b-tag">Finance</span>
 <span class="b-tag" title="Legal, Photos, Drafts">+3</span>
-<span class="b-tag" data-variant="warn">Expired</span>
+<span class="b-tag" data-tone="warning">Expired</span>
 `} />
 
 ## When to use it
@@ -40,15 +40,15 @@ The tint is of the ink over whatever is under it: a tag stays visible on a hover
 <Demo html={`
 <div style="display:grid;width:100%">
   <div style="display:flex;gap:6px;align-items:center;height:36px;padding:0 12px">Logo.svg <span class="b-tag">Design</span> <span class="b-tag">+3</span></div>
-  <div style="display:flex;gap:6px;align-items:center;height:36px;padding:0 12px;background:var(--b-color-hover)">Contract.pdf <span class="b-tag">Legal</span> <span class="b-tag" data-variant="warn">Expired</span></div>
-  <div style="display:flex;gap:6px;align-items:center;height:36px;padding:0 12px">Brand guidelines.pdf <span class="b-tag">Design</span> <span class="b-tag" data-variant="warn">Unsynced</span></div>
+  <div style="display:flex;gap:6px;align-items:center;height:36px;padding:0 12px;background:var(--b-color-hover)">Contract.pdf <span class="b-tag">Legal</span> <span class="b-tag" data-tone="warning">Expired</span></div>
+  <div style="display:flex;gap:6px;align-items:center;height:36px;padding:0 12px">Brand guidelines.pdf <span class="b-tag">Design</span> <span class="b-tag" data-tone="warning">Unsynced</span></div>
   <div style="display:flex;gap:6px;align-items:center;height:36px;padding:0 12px;background:var(--b-color-hover)">Invoices.csv <span class="b-tag">Finance</span></div>
 </div>
 `} />
 
 ### Clickable
 
-A `<button class="b-tag">` has the same size, radius and figures, outlined instead of filled. Pair it with a [popover](../popover/) to list what the count hides. It is neutral only: there is no clickable `warn`.
+A `<button class="b-tag">` has the same size, radius and figures, outlined instead of filled. Pair it with a [popover](../popover/) to list what the count hides. It is neutral only: there is no clickable `warning` tone.
 
 <Demo html={`
 <button class="b-tag" type="button" aria-haspopup="dialog">+3</button>
@@ -75,6 +75,6 @@ No Preact component: a tag has no behaviour.
 | Markup | Effect |
 |---|---|
 | `<span class="b-tag">` | An ink tint, ink text, 20px high. |
-| `data-variant="warn"` | A solid yellow (`--b-color-warning`), dark text (`--b-color-on-warning`). |
+| `data-tone="warning"` | A solid yellow (`--b-color-warning`), dark text (`--b-color-on-warning`). |
 | `<button class="b-tag" type="button">` | Clickable: outlined, with the hover of a small control. Neutral only. |
 | `data-variant="quiet"` on a clickable tag | Lighter: the subtle border and the muted ink. |

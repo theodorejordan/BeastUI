@@ -26,7 +26,7 @@ export default function TableDetailDemo(): JSX.Element {
       <table class="b-table">
         <thead>
           <tr>
-            <th data-select>
+            <th data-selection>
               <Checkbox aria-label="Select all files" {...selection.allCheckbox()} />
             </th>
             <th data-grow>Name</th>
@@ -39,7 +39,7 @@ export default function TableDetailDemo(): JSX.Element {
             return (
               <Fragment key={f.id}>
                 <tr {...detail.row(f.id)} {...selection.row(f.id, () => detail.toggle(f.id))}>
-                  <td data-select>
+                  <td data-selection>
                     <Checkbox aria-label={`Select ${f.name}`} {...selection.checkbox(f.id)} />
                   </td>
                   <td data-grow title={f.name}>

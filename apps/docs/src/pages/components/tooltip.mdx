@@ -137,5 +137,6 @@ import { Button, Tooltip } from '@beastui/preact';
 | `mode` | `'description' \| 'label'` | `'description'` | `label`: the tooltip is the control's name (icon-only buttons). `description`: read after the name. |
 | `side` | `'top' \| 'bottom'` | `'top'` | The preferred side. It flips when there is no room. |
 | `children` | one element | required | The control. It gets the handlers and the ARIA attribute; its own handlers still run. |
+| `...rest` | | | Any other native attribute lands on the tooltip's box, not the control. An `id` of your own names the box: `id`, `data-*` (a `data-test-*` for your tests), `aria-*`. What the component sets itself (role, ids it needs) wins. |
 
 No wrapper is added around the control, so it keeps its place in a toolbar, a flex row or a table cell.

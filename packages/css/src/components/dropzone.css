@@ -2,14 +2,14 @@
  * Dropzone: a place to drop files, with a button that opens the file picker.
  *
  * <div class="b-dropzone">
- *   <div class="b-dropzone__media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true">…</svg></div>
- *   <p class="b-dropzone__title" id="drop-title">Drop a file here</p>
- *   <p class="b-dropzone__description" id="drop-desc">PDF or image, up to 20 MB.</p>
- *   <div class="b-dropzone__actions">
+ *   <div class="b-dropzone-media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true">…</svg></div>
+ *   <p class="b-dropzone-title" id="drop-title">Drop a file here</p>
+ *   <p class="b-dropzone-description" id="drop-desc">PDF or image, up to 20 MB.</p>
+ *   <div class="b-dropzone-actions">
  *     <button class="b-btn" type="button" aria-describedby="drop-title drop-desc">Choose file</button>
  *   </div>
- *   <p class="b-dropzone__status" role="status"></p>
- *   <input class="b-dropzone__input" type="file" tabindex="-1" aria-hidden="true" />
+ *   <p class="b-dropzone-status" role="status"></p>
+ *   <input class="b-dropzone-input" type="file" tabindex="-1" aria-hidden="true" />
  * </div>
  *
  * The button is the way in for the keyboard and for voice control: a hidden native input
@@ -21,7 +21,7 @@
  *   field's focus, and the box takes the hover tint.
  * - data-reject: what is held over it will be refused (wrong type, too many). The same, in red.
  * - data-invalid: the last files were refused. The border and the status line turn red.
- * - data-disabled: nothing can be dropped or chosen. The tile and the button fade, the text
+ * - aria-disabled="true": nothing can be dropped or chosen. The tile and the button fade, the text
  *   does not.
  *
  * .b-dropzone-target turns any region (a list, a whole panel) into a drop target that shows
@@ -56,7 +56,7 @@
       border-color var(--b-duration-1) var(--b-easing-move),
       background-color var(--b-duration-1) var(--b-easing-move);
 
-    &:hover:not([data-disabled]) {
+    &:hover:not([aria-disabled='true']) {
       --b-dropzone-ground: var(--b-color-hover);
     }
 
@@ -77,16 +77,16 @@
 
     /* Only the tile fades (the button fades on its own): the text stays readable, because
        a disabled box often says why, such as "Checking Contract.pdf…". */
-    &[data-disabled] {
+    &[aria-disabled='true'] {
       cursor: not-allowed;
 
-      & > .b-dropzone__media {
+      & > .b-dropzone-media {
         opacity: var(--b-opacity-disabled);
       }
     }
   }
 
-  .b-dropzone__media {
+  .b-dropzone-media {
     display: grid;
     place-items: center;
     inline-size: calc(var(--b-size-glyph) + 2 * var(--b-space-3));
@@ -96,30 +96,30 @@
     background: color-mix(in srgb, currentColor 8%, transparent);
   }
 
-  .b-dropzone__title,
-  .b-dropzone__description,
-  .b-dropzone__status {
+  .b-dropzone-title,
+  .b-dropzone-description,
+  .b-dropzone-status {
     margin: 0;
     max-inline-size: 40ch;
     text-wrap: balance;
   }
 
-  .b-dropzone__title {
+  .b-dropzone-title {
     font: var(--b-font-weight-medium) var(--b-font-size-2) / var(--b-font-line-height-2) var(--b-font-family-ui);
   }
 
-  .b-dropzone__description,
-  .b-dropzone__status {
+  .b-dropzone-description,
+  .b-dropzone-status {
     font: var(--b-font-weight-regular) var(--b-font-size-1) / var(--b-font-line-height-1) var(--b-font-family-ui);
     text-wrap: pretty;
   }
 
-  .b-dropzone__description {
+  .b-dropzone-description {
     margin-block-start: var(--b-space-1);
     color: var(--b-color-text-muted);
   }
 
-  .b-dropzone__actions {
+  .b-dropzone-actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -129,7 +129,7 @@
 
   /* Always in the page, so a screen reader hears what is written into it later. Empty, it
      takes no room. File names are the user's: never lowercased by the voice. */
-  .b-dropzone__status {
+  .b-dropzone-status {
     text-transform: none;
 
     &:not(:empty) {
@@ -142,7 +142,7 @@
   }
 
   /* Out of sight and out of reach: the button opens it. */
-  .b-dropzone__input {
+  .b-dropzone-input {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;

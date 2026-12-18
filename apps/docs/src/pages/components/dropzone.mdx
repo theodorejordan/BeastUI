@@ -26,12 +26,12 @@ export const components = { pre: Pre };
 />
 `} html={`
 <div class="b-dropzone">
-<div class="b-dropzone__media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></div>
-<p class="b-dropzone__title">Drop a file here</p>
-<p class="b-dropzone__description">PDF or image, up to 20 MB.</p>
-<div class="b-dropzone__actions"><button class="b-btn" data-variant="secondary" type="button">Choose file</button></div>
-<p class="b-dropzone__status" role="status"></p>
-<input class="b-dropzone__input" type="file" tabindex="-1" aria-hidden="true">
+<div class="b-dropzone-media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></div>
+<p class="b-dropzone-title">Drop a file here</p>
+<p class="b-dropzone-description">PDF or image, up to 20 MB.</p>
+<div class="b-dropzone-actions"><button class="b-btn" data-variant="secondary" type="button">Choose file</button></div>
+<p class="b-dropzone-status" role="status"></p>
+<input class="b-dropzone-input" type="file" tabindex="-1" aria-hidden="true">
 </div>
 `}><DropzoneDemo client:visible /></Demo>
 
@@ -51,11 +51,11 @@ When the user brings files from their computer: a document to attach, a recordin
 
 <Demo html={`
 <div class="b-dropzone" data-dragging>
-  <div class="b-dropzone__media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></div>
-  <p class="b-dropzone__title">Drop a file here</p>
-  <p class="b-dropzone__description"><span class="b-keep">PDF</span> or image, up to 20 <span class="b-keep">MB</span>.</p>
-  <div class="b-dropzone__actions"><button class="b-btn" data-variant="secondary" type="button">Choose file</button></div>
-  <input class="b-dropzone__input" type="file" tabindex="-1" aria-hidden="true">
+  <div class="b-dropzone-media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></div>
+  <p class="b-dropzone-title">Drop a file here</p>
+  <p class="b-dropzone-description"><span class="b-keep">PDF</span> or image, up to 20 <span class="b-keep">MB</span>.</p>
+  <div class="b-dropzone-actions"><button class="b-btn" data-variant="secondary" type="button">Choose file</button></div>
+  <input class="b-dropzone-input" type="file" tabindex="-1" aria-hidden="true">
 </div>
 `} />
 
@@ -65,11 +65,11 @@ When the user brings files from their computer: a document to attach, a recordin
 
 <Demo html={`
 <div class="b-dropzone" data-dragging data-reject>
-  <div class="b-dropzone__media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></div>
-  <p class="b-dropzone__title">Drop a file here</p>
-  <p class="b-dropzone__description"><span class="b-keep">PDF</span> or image, up to 20 <span class="b-keep">MB</span>.</p>
-  <div class="b-dropzone__actions"><button class="b-btn" data-variant="secondary" type="button">Choose file</button></div>
-  <input class="b-dropzone__input" type="file" tabindex="-1" aria-hidden="true">
+  <div class="b-dropzone-media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></div>
+  <p class="b-dropzone-title">Drop a file here</p>
+  <p class="b-dropzone-description"><span class="b-keep">PDF</span> or image, up to 20 <span class="b-keep">MB</span>.</p>
+  <div class="b-dropzone-actions"><button class="b-btn" data-variant="secondary" type="button">Choose file</button></div>
+  <input class="b-dropzone-input" type="file" tabindex="-1" aria-hidden="true">
 </div>
 `} />
 
@@ -87,18 +87,18 @@ When the user brings files from their computer: a document to attach, a recordin
 />
 `} html={`
 <div class="b-dropzone" data-invalid>
-  <div class="b-dropzone__media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></div>
-  <p class="b-dropzone__title">Drop a file here</p>
-  <p class="b-dropzone__description"><span class="b-keep">PDF</span> or image, up to 20 <span class="b-keep">MB</span>.</p>
-  <div class="b-dropzone__actions"><button class="b-btn" data-variant="secondary" type="button">Choose file</button></div>
-  <p class="b-dropzone__status" role="status">Budget 2027.xlsx isn’t a PDF or an image.</p>
-  <input class="b-dropzone__input" type="file" tabindex="-1" aria-hidden="true">
+  <div class="b-dropzone-media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></div>
+  <p class="b-dropzone-title">Drop a file here</p>
+  <p class="b-dropzone-description"><span class="b-keep">PDF</span> or image, up to 20 <span class="b-keep">MB</span>.</p>
+  <div class="b-dropzone-actions"><button class="b-btn" data-variant="secondary" type="button">Choose file</button></div>
+  <p class="b-dropzone-status" role="status">Budget 2027.xlsx isn’t a PDF or an image.</p>
+  <input class="b-dropzone-input" type="file" tabindex="-1" aria-hidden="true">
 </div>
 `} />
 
 ### Checking
 
-While the app reads the file, the status line says so, and `data-disabled` stops a second drop. The tile and the button fade; the text stays readable, since it says why.
+While the app reads the file, the status line says so, and `aria-disabled="true"` stops a second drop. The tile and the button fade; the text stays readable, since it says why.
 
 <Demo preact={`
 <Dropzone
@@ -109,13 +109,13 @@ While the app reads the file, the status line says so, and `data-disabled` stops
   onFiles={upload}
 />
 `} html={`
-<div class="b-dropzone" data-disabled>
-  <div class="b-dropzone__media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></div>
-  <p class="b-dropzone__title">Drop a file here</p>
-  <p class="b-dropzone__description"><span class="b-keep">PDF</span> or image, up to 20 <span class="b-keep">MB</span>.</p>
-  <div class="b-dropzone__actions"><button class="b-btn" data-variant="secondary" type="button" disabled>Choose file</button></div>
-  <p class="b-dropzone__status" role="status">Checking Contract.pdf…</p>
-  <input class="b-dropzone__input" type="file" tabindex="-1" aria-hidden="true" disabled>
+<div class="b-dropzone" aria-disabled="true">
+  <div class="b-dropzone-media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg></div>
+  <p class="b-dropzone-title">Drop a file here</p>
+  <p class="b-dropzone-description"><span class="b-keep">PDF</span> or image, up to 20 <span class="b-keep">MB</span>.</p>
+  <div class="b-dropzone-actions"><button class="b-btn" data-variant="secondary" type="button" disabled>Choose file</button></div>
+  <p class="b-dropzone-status" role="status">Checking Contract.pdf…</p>
+  <input class="b-dropzone-input" type="file" tabindex="-1" aria-hidden="true" disabled>
 </div>
 `} />
 
@@ -127,9 +127,9 @@ In a narrow panel, the title and the button are enough: leave out the icon and t
 <Dropzone icon={false} title="Drop the new version here" onFiles={replace} />
 `} html={`
 <div class="b-dropzone">
-  <p class="b-dropzone__title">Drop the new version here</p>
-  <div class="b-dropzone__actions"><button class="b-btn" data-variant="secondary" type="button">Choose file</button></div>
-  <input class="b-dropzone__input" type="file" tabindex="-1" aria-hidden="true">
+  <p class="b-dropzone-title">Drop the new version here</p>
+  <div class="b-dropzone-actions"><button class="b-btn" data-variant="secondary" type="button">Choose file</button></div>
+  <input class="b-dropzone-input" type="file" tabindex="-1" aria-hidden="true">
 </div>
 `} />
 
@@ -208,16 +208,16 @@ A region has no button of its own: the same action must be somewhere in the app,
 | Markup | Effect |
 |---|---|
 | `<div class="b-dropzone">` | The box: dashed outline, radius 3, centred column. |
-| `.b-dropzone__media` | The 40px tile, for one `.b-icon`. |
-| `.b-dropzone__title` | Step 2, medium. |
-| `.b-dropzone__description` | Step 1, muted, 40 characters wide at most. |
-| `.b-dropzone__actions` | The button, 16px under the text. |
-| `.b-dropzone__status` | Step 1, ink; red with `data-invalid`. Takes no room while empty. |
-| `.b-dropzone__input` | The native input, hidden; the button opens it. |
+| `.b-dropzone-media` | The 40px tile, for one `.b-icon`. |
+| `.b-dropzone-title` | Step 2, medium. |
+| `.b-dropzone-description` | Step 1, muted, 40 characters wide at most. |
+| `.b-dropzone-actions` | The button, 16px under the text. |
+| `.b-dropzone-status` | Step 1, ink; red with `data-invalid`. Takes no room while empty. |
+| `.b-dropzone-input` | The native input, hidden; the button opens it. |
 | `data-dragging` | Files are held over the box. |
 | `data-reject` | What is held will be refused. |
 | `data-invalid` | The last files were refused. |
-| `data-disabled` | Nothing can be dropped or chosen. The tile and the button fade, the text stays. |
+| `aria-disabled="true"` | Nothing can be dropped or chosen. The tile and the button fade, the text stays. |
 | `class="b-dropzone-target"` | Any region; with `data-dragging` and `data-reject`, the same states drawn inside its edge. |
 
 The Dropzone needs a script: the browser fires the drag events and the button's click, and something has to sort the files and set the attributes. Use the Preact component, or write your own with the same classes.

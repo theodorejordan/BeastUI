@@ -18,9 +18,9 @@ Type past 280 characters to see the error.
 
 <Demo html={`
 <div class="b-field">
-<label class="b-field__label" for="note">Note for the people you share with</label>
+<label class="b-field-label" for="note">Note for the people you share with</label>
 <textarea class="b-input" id="note" aria-describedby="note-hint"></textarea>
-<p class="b-field__hint" id="note-hint">0 / 280</p>
+<p class="b-field-hint" id="note-hint">0 / 280</p>
 </div>
 `} preact={`
 <Field label="Note for the people you share with" hint={hint} error={error}>
@@ -42,9 +42,9 @@ Three lines high before you type. In Chrome and Edge it grows with its text up t
 
 <Demo html={`
 <div class="b-field" style="width: min(100%, 400px)">
-  <label class="b-field__label" for="note">Description</label>
+  <label class="b-field-label" for="note">Description</label>
   <textarea class="b-input" id="note" aria-describedby="note-hint"></textarea>
-  <p class="b-field__hint" id="note-hint">Shown under the file name.</p>
+  <p class="b-field-hint" id="note-hint">Shown under the file name.</p>
 </div>
 `} preact={`
 <Field label="Description" hint="Shown under the file name.">
@@ -56,9 +56,9 @@ Three lines high before you type. In Chrome and Edge it grows with its text up t
 
 <Demo html={`
 <div class="b-field" style="width: min(100%, 400px)">
-  <label class="b-field__label" for="msg">Message</label>
+  <label class="b-field-label" for="msg">Message</label>
   <textarea class="b-input" id="msg" aria-invalid="true" aria-describedby="msg-error">Hi</textarea>
-  <p class="b-field__error" id="msg-error">At least 10 characters.</p>
+  <p class="b-field-error" id="msg-error">At least 10 characters.</p>
 </div>
 `} preact={`
 <Field label="Message" error="At least 10 characters.">
@@ -70,7 +70,7 @@ Three lines high before you type. In Chrome and Edge it grows with its text up t
 
 <Demo html={`
 <div class="b-field" style="width: min(100%, 400px)">
-  <label class="b-field__label" for="old">Archived note</label>
+  <label class="b-field-label" for="old">Archived note</label>
   <textarea class="b-input" id="old" disabled>Sent last year.</textarea>
 </div>
 `} preact={`

@@ -17,10 +17,10 @@ The tile, a title, a line that says what to do, and the action that does it.
 
 <Demo html={`
 <div class="b-empty">
-  <div class="b-empty__media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div>
-  <p class="b-empty__title">No results</p>
-  <p class="b-empty__description">Nothing matches “budg”. Check the spelling or clear the filter.</p>
-  <div class="b-empty__actions"><button class="b-btn" data-variant="secondary" type="button">Clear filter</button></div>
+  <div class="b-empty-media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div>
+  <p class="b-empty-title">No results</p>
+  <p class="b-empty-description">Nothing matches “budg”. Check the spelling or clear the filter.</p>
+  <div class="b-empty-actions"><button class="b-btn" data-variant="secondary" type="button">Clear filter</button></div>
 </div>
 `} />
 
@@ -39,10 +39,10 @@ A list, a table or a panel with no content: no items yet, no search results, a r
 
 <Demo html={`
 <div class="b-empty" data-frame="dashed">
-  <div class="b-empty__media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></div>
-  <p class="b-empty__title">No files yet</p>
-  <p class="b-empty__description">Upload a file, or drop it here.</p>
-  <div class="b-empty__actions">
+  <div class="b-empty-media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></div>
+  <p class="b-empty-title">No files yet</p>
+  <p class="b-empty-description">Upload a file, or drop it here.</p>
+  <div class="b-empty-actions">
     <button class="b-btn" data-variant="primary" type="button">Upload</button>
     <button class="b-btn" data-variant="quiet" type="button">New folder</button>
   </div>
@@ -55,10 +55,10 @@ A list, a table or a panel with no content: no items yet, no search results, a r
 
 <Demo html={`
 <div class="b-empty" data-tone="danger">
-  <div class="b-empty__media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></div>
-  <p class="b-empty__title">Couldn’t load Projects</p>
-  <p class="b-empty__description">The server didn’t answer. Your files are safe.</p>
-  <div class="b-empty__actions"><button class="b-btn" data-variant="secondary" type="button">Try again</button></div>
+  <div class="b-empty-media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></div>
+  <p class="b-empty-title">Couldn’t load Projects</p>
+  <p class="b-empty-description">The server didn’t answer. Your files are safe.</p>
+  <div class="b-empty-actions"><button class="b-btn" data-variant="secondary" type="button">Try again</button></div>
 </div>
 `} />
 
@@ -68,7 +68,7 @@ Every part but the title is optional. In a small panel, a title alone is enough.
 
 <Demo html={`
 <div class="b-empty">
-  <p class="b-empty__title">No comments</p>
+  <p class="b-empty-title">No comments</p>
 </div>
 `} />
 
@@ -81,8 +81,8 @@ One cell across all the columns. The header stays, so the user still sees what t
   <thead><tr><th data-grow>Name</th><th>Owner</th><th data-align="end">Size</th></tr></thead>
   <tbody><tr><td colspan="3">
     <div class="b-empty">
-      <p class="b-empty__title">No files in this folder</p>
-      <p class="b-empty__description">Files you add show up here.</p>
+      <p class="b-empty-title">No files in this folder</p>
+      <p class="b-empty-description">Files you add show up here.</p>
     </div>
   </td></tr></tbody>
 </table>
@@ -106,10 +106,10 @@ One cell across all the columns. The header stays, so the user still sees what t
 | Markup | Effect |
 |---|---|
 | `<div class="b-empty">` | Centred column, 48px above and below. |
-| `.b-empty__media` | The 40px tile, for one `.b-icon`. |
-| `.b-empty__title` | Step 2, medium. Required. |
-| `.b-empty__description` | Step 1, muted, 40 characters wide at most. |
-| `.b-empty__actions` | A row of buttons, 24px under the text. |
+| `.b-empty-media` | The 40px tile, for one `.b-icon`. |
+| `.b-empty-title` | Step 2, medium. Required. |
+| `.b-empty-description` | Step 1, muted, 40 characters wide at most. |
+| `.b-empty-actions` | A row of buttons, 24px under the text. |
 | `data-tone="danger"` | Red tile and title: the region failed to load. |
 | `data-frame="dashed"` | A dashed outline: a place to fill. |
 

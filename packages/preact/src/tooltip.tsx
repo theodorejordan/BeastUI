@@ -14,7 +14,7 @@
  * tooltip is rendered right after it, so it inherits a data-theme set on an ancestor; the popover
  * attribute lifts it to the top layer, so no overflow clips it.
  */
-import type { ComponentChildren, JSX, VNode } from 'preact';
+import type { ComponentChildren, HTMLAttributes, JSX, VNode } from 'preact';
 import { cloneElement } from 'preact';
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { place, type Side } from './position';
@@ -55,7 +55,13 @@ function takeEscape(): void {
   setTimeout(() => (swallowCancel = false), 0);
 }
 
-export type TooltipProps = {
+/** Passed through to the tooltip's box: data-*, aria-*, and an `id` of your own. */
+type TooltipNative = Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'class' | 'className' | 'role' | 'children' | 'popover' | 'onPointerEnter' | 'onPointerLeave'
+>;
+
+export type TooltipProps = TooltipNative & {
   /** The text. Short and plain: no button, no link (that is a popover). */
   content: ComponentChildren;
   /**
@@ -79,8 +85,16 @@ const chain =
     ours(event);
   };
 
-export function Tooltip({ content, mode = 'description', side = 'top', children }: TooltipProps): JSX.Element {
-  const id = useId();
+export function Tooltip({
+  content,
+  mode = 'description',
+  side = 'top',
+  children,
+  id: ownId,
+  ...rest
+}: TooltipProps): JSX.Element {
+  const auto = useId();
+  const id = ownId ?? auto;
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const anchor = useRef<Element | null>(null);
@@ -169,6 +183,7 @@ export function Tooltip({ content, mode = 'description', side = 'top', children 
     <>
       {trigger}
       <div
+        {...rest}
         ref={box}
         id={id}
         class="b-tooltip"

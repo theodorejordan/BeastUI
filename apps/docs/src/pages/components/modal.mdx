@@ -42,7 +42,7 @@ const [open, setOpen] = useState(false);
 <div class="b-modal-body">
 <form id="rename-file">
 <div class="b-field">
-<label class="b-field__label" for="name">Name</label>
+<label class="b-field-label" for="name">Name</label>
 <input class="b-input" id="name" value="Contract.pdf" />
 </div>
 </form>
@@ -111,7 +111,7 @@ const [open, setOpen] = useState(false);
   <ModalBody>Delete 3 files? They stay in the bin for 30 days.</ModalBody>
   <ModalFooter>
     <Button onClick={close}>Cancel</Button>
-    <Button variant="danger" onClick={remove}>Delete</Button>
+    <Button tone="danger" onClick={remove}>Delete</Button>
   </ModalFooter>
 </Modal>
 `} html={`
@@ -119,7 +119,7 @@ const [open, setOpen] = useState(false);
   <div class="b-modal-body">Delete 3 files? They stay in the bin for 30 days.</div>
   <footer class="b-modal-foot">
     <button class="b-btn" type="button">Cancel</button>
-    <button class="b-btn" data-variant="danger" type="button">Delete</button>
+    <button class="b-btn" data-tone="danger" type="button">Delete</button>
   </footer>
 </div>
 `} />

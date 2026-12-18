@@ -34,7 +34,6 @@ export type RadioGroupProps<T extends string> = {
   name?: string;
   /** Extra classes, after `b-radio-group`. */
   class?: string;
-  className?: string;
 };
 
 export function RadioGroup<T extends string>({
@@ -46,18 +45,17 @@ export function RadioGroup<T extends string>({
   disabled,
   name,
   class: extraClass,
-  className,
 }: RadioGroupProps<T>): JSX.Element {
   const ownName = useId();
   return (
     <fieldset
-      class={cx('b-radio-group', extraClass, className)}
+      class={cx('b-radio-group', extraClass)}
       data-orientation={orientation === 'horizontal' ? 'horizontal' : undefined}
       disabled={disabled}
     >
-      <legend class="b-field__label">{label}</legend>
+      <legend class="b-field-label">{label}</legend>
       {options.map((option) => (
-        <label key={option.value} class="b-check">
+        <label key={option.value} class="b-choice">
           <input
             class="b-radio"
             type="radio"

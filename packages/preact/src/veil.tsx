@@ -28,7 +28,6 @@ export type VeilProps = NativeProps & {
   /** The region itself: what gets veiled. */
   children?: ComponentChildren;
   class?: string;
-  className?: string;
 };
 
 export function Veil({
@@ -39,7 +38,6 @@ export function Veil({
   delay = false,
   children,
   class: extraClass,
-  className,
   ...rest
 }: VeilProps): JSX.Element {
   const inner = useRef<HTMLDivElement>(null);
@@ -70,7 +68,7 @@ export function Veil({
   }, [busy]);
 
   return (
-    <div {...rest} class={cx('b-veil-region', extraClass, className)}>
+    <div {...rest} class={cx('b-veil-region', extraClass)}>
       {/* aria-busy here, not on the region: a busy element may silence the live regions inside it. */}
       <div class="b-veil-content" ref={inner} aria-busy={busy || undefined}>
         {children}

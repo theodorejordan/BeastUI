@@ -15,8 +15,8 @@ describe('Alert', () => {
     render(<Alert>Files over 2 GB upload in parts.</Alert>, root);
     expect(box().hasAttribute('data-tone')).toBe(false);
     expect(box().hasAttribute('role')).toBe(false);
-    expect(box().querySelector('.b-alert__icon svg')).not.toBeNull();
-    expect(box().querySelector('.b-alert__description')!.textContent).toBe('Files over 2 GB upload in parts.');
+    expect(box().querySelector('.b-alert-icon svg')).not.toBeNull();
+    expect(box().querySelector('.b-alert-description')!.textContent).toBe('Files over 2 GB upload in parts.');
   });
 
   it('puts the tone on the box and draws only the parts it is given', () => {
@@ -27,16 +27,16 @@ describe('Alert', () => {
       root,
     );
     expect(box().dataset.tone).toBe('danger');
-    expect(box().querySelector('.b-alert__title')!.textContent).toBe('Couldn’t sync 2 files');
-    expect(box().querySelector('.b-alert__actions')).toBeNull();
-    expect(box().querySelector('.b-alert__close')).toBeNull();
+    expect(box().querySelector('.b-alert-title')!.textContent).toBe('Couldn’t sync 2 files');
+    expect(box().querySelector('.b-alert-actions')).toBeNull();
+    expect(box().querySelector('.b-alert-close')).toBeNull();
   });
 
   it('icon={false} leaves the icon out; a custom icon replaces the tone’s', () => {
     render(<Alert icon={false}>No icon</Alert>, root);
-    expect(box().querySelector('.b-alert__icon')).toBeNull();
+    expect(box().querySelector('.b-alert-icon')).toBeNull();
     render(<Alert icon={<b class="mine">!</b>}>Mine</Alert>, root);
-    expect(box().querySelector('.b-alert__icon .mine')).not.toBeNull();
+    expect(box().querySelector('.b-alert-icon .mine')).not.toBeNull();
   });
 
   it('passes role and other attributes through', () => {

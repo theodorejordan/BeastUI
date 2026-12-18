@@ -31,7 +31,6 @@ export type SelectProps<T extends string> = NativeProps & {
   placeholder?: string;
   /** Extra classes, on the frame (`b-select`). */
   class?: string;
-  className?: string;
   /** Not used: options come from `options`. */
   children?: ComponentChildren;
 };
@@ -45,12 +44,11 @@ export function Select<T extends string>({
   'aria-describedby': describedBy,
   'aria-invalid': invalid,
   class: extraClass,
-  className,
   ...rest
 }: SelectProps<T>): JSX.Element {
   const control = useFieldControl({ id, describedBy: describedBy as string | undefined, invalid });
   return (
-    <span class={cx('b-select', extraClass, className)}>
+    <span class={cx('b-select', extraClass)}>
       <select
         {...rest}
         id={control.id}

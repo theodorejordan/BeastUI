@@ -69,20 +69,20 @@ describe('MultiSelect', () => {
 
   it('shows the placeholder while empty', () => {
     render(<Example />, root);
-    expect(button().querySelector('.b-select__placeholder')?.textContent).toBe('Any format');
+    expect(button().querySelector('.b-select-placeholder')?.textContent).toBe('Any format');
     expect(page.getByRole('button', { name: 'Formats Any format' }).element()).toBe(button());
   });
 
   it('cuts the value where the box ends: "PDF, Word +2"', async () => {
     render(<Example initial={['pdf', 'docx', 'csv', 'json']} width="150px" />, root);
     await settle();
-    const shown = button().querySelector('.b-select__value')!.textContent!;
-    const more = button().querySelector('.b-select__more')?.textContent;
+    const shown = button().querySelector('.b-select-value')!.textContent!;
+    const more = button().querySelector('.b-select-more')?.textContent;
     const count = shown.split(', ').length;
     expect(count).toBeGreaterThanOrEqual(1);
     expect(count).toBeLessThan(4);
     expect(more).toBe(`+${4 - count}`);
-    const text = button().querySelector('.b-select__text') as HTMLElement;
+    const text = button().querySelector('.b-select-text') as HTMLElement;
     expect(text.scrollWidth).toBeLessThanOrEqual(text.clientWidth);
   });
 

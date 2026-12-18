@@ -2,12 +2,12 @@
  * Field: a label, one control, then an optional hint and error. The input is the box itself.
  *
  * <div class="b-field">
- *   <label class="b-field__label" for="limit">Upload limit</label>
+ *   <label class="b-field-label" for="limit">Upload limit</label>
  *   <span class="b-input">
  *     <input id="limit" type="number" step="10" aria-describedby="limit-unit limit-hint" />
- *     <span class="b-input__unit" id="limit-unit">MB</span>
+ *     <span class="b-input-unit" id="limit-unit">MB</span>
  *   </span>
- *   <p class="b-field__hint" id="limit-hint">Larger files are refused.</p>
+ *   <p class="b-field-hint" id="limit-hint">Larger files are refused.</p>
  * </div>
  *
  * Without a unit, the input carries the class itself: <input class="b-input" />.
@@ -30,35 +30,35 @@
     align-items: flex-start;
   }
 
-  .b-field__label {
+  .b-field-label {
     margin-block-end: var(--b-gap-field);
     color: var(--b-color-text);
     font: var(--b-font-weight-medium) var(--b-font-size-1) / var(--b-font-line-height-1) var(--b-font-family-ui);
     text-transform: var(--b-case);
   }
 
-  .b-field__hint,
-  .b-field__error {
+  .b-field-hint,
+  .b-field-error {
     margin: var(--b-gap-hint) 0 0;
     font: var(--b-font-weight-regular) var(--b-font-size-1) / var(--b-font-line-height-1) var(--b-font-family-ui);
     text-transform: var(--b-case);
   }
-  .b-field__hint {
+  .b-field-hint {
     color: var(--b-color-text-muted);
     /* A long explanation stays readable: about 60 characters a line (WCAG 1.4.8 says 80 at most). */
     max-inline-size: 60ch;
   }
-  .b-field__error {
+  .b-field-error {
     color: var(--b-color-danger);
   }
 
   /* The control is off: its label fades with it, as a disabled radio group's legend does. The
      control fades on its own. The hint and a slider's value stay readable: they may say why,
      and they are text of their own, held to 4.5:1 (WCAG 1.4.3 exempts only the control and
-     its label). A field of choices (.b-check) is left alone: one option off is not the whole
+     its label). A field of choices (.b-choice) is left alone: one option off is not the whole
      field off. */
-  .b-field:has(> :disabled, > :not(.b-check) > :disabled)
-    > :is(.b-field__label, .b-field__head > .b-field__label) {
+  .b-field:has(> :disabled, > :not(.b-choice) > :disabled)
+    > :is(.b-field-label, .b-field-head > .b-field-label) {
     opacity: var(--b-opacity-disabled);
   }
 
@@ -172,7 +172,7 @@
   }
 
   /* A unit is written as is: "MB", "kHz" are never lowercased by the voice. */
-  .b-input__unit {
+  .b-input-unit {
     flex: none;
     color: var(--b-color-text-muted);
     text-transform: none;

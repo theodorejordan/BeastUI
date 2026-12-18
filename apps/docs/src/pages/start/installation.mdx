@@ -84,6 +84,17 @@ BeastUI's rules live in [cascade layers](https://developer.mozilla.org/en-US/doc
 
 CSS that you write outside any layer beats every one of them, whatever its specificity. You never need `!important` to adjust a component.
 
+## Names that mean the same everywhere
+
+- **Parts**: `.b-<component>-<part>`. The first word is the component (`b-alert`), the rest is the part (`b-alert-title`).
+- **`tone` and `variant`**: `tone` is a semantic colour (`danger`, `warning`); `variant` is an appearance (`primary`, `quiet`, `link`). In HTML they are `data-tone` and `data-variant`.
+- **Sizes**: `small`, `regular`, `large`.
+- **`class`**: Preact components take `class`, not `className`, and add it after their own classes.
+- **Closing**: `onClose` says the user asked to close (Modal, Drawer) and the app decides; `onDismiss` says the user rejected a message (Alert); `onOpenChange` says the open state changed, however that happened (Menu, Popover, Tree).
+- **Invalid**: the form controls take the native `aria-invalid`; the Dropzone, which has no native control to carry it, takes an `invalid` prop that sets `data-invalid`.
+- **Unavailable**: `aria-disabled="true"` on a custom element, the native `disabled` on a native one.
+- **Your tests**: `id`, `data-*` and `aria-*` reach the element on every component, so a `data-test-*` always has somewhere to go.
+
 ## Next
 
 [Theming](../theming/) explains how to pick a theme and a colour mode.

@@ -15,7 +15,7 @@ afterEach(() => {
 
 const region = (): HTMLElement => document.querySelector('.b-notifications')!;
 const shown = (): string[] =>
-  [...document.querySelectorAll('.b-notification:not([data-leaving]) .b-alert__description')].map((n) => n.textContent!);
+  [...document.querySelectorAll('.b-notification:not([data-leaving]) .b-alert-description')].map((n) => n.textContent!);
 const settle = (): Promise<void> =>
   expect.poll(() => document.querySelectorAll('.b-notification[data-leaving]').length).toBe(0);
 const wait = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
@@ -84,7 +84,7 @@ describe('Notifications', () => {
     await expect.poll(shown).toEqual(['A', 'B']);
     page.getByRole('button', { name: 'Before' }).element().focus();
     await userEvent.keyboard('{F8}');
-    expect(document.activeElement).toBe(region().querySelector('.b-notifications__list'));
+    expect(document.activeElement).toBe(region().querySelector('.b-notifications-list'));
     await userEvent.keyboard('{Tab}');
     const closes = page.getByRole('button', { name: 'Close' });
     expect(document.activeElement).toBe(closes.first().element());

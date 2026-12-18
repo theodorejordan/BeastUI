@@ -26,7 +26,7 @@ const selection = useSelection(sort.rows.map((f) => f.id));
 <table class="b-table">
   <thead>
     <tr>
-      <th data-select><Checkbox aria-label="Select all files" {...selection.allCheckbox()} /></th>
+      <th data-selection><Checkbox aria-label="Select all files" {...selection.allCheckbox()} /></th>
       <SortHeader column="name" sort={sort} grow>Name</SortHeader>
       <SortHeader column="size" sort={sort} align="end">Size</SortHeader>
     </tr>
@@ -34,7 +34,7 @@ const selection = useSelection(sort.rows.map((f) => f.id));
   <tbody>
     {sort.rows.map((f) => (
       <tr key={f.id} {...selection.row(f.id, () => open(f))}>
-        <td data-select><Checkbox aria-label={\`Select \${f.name}\`} {...selection.checkbox(f.id)} /></td>
+        <td data-selection><Checkbox aria-label={\`Select \${f.name}\`} {...selection.checkbox(f.id)} /></td>
         <td data-grow>{f.name}</td>
         <td data-align="end">{f.size}</td>
       </tr>
@@ -46,7 +46,7 @@ const selection = useSelection(sort.rows.map((f) => f.id));
 <table class="b-table">
   <thead>
     <tr>
-      <th data-select><input class="b-checkbox" type="checkbox" aria-label="Select all files" /></th>
+      <th data-selection><input class="b-checkbox" type="checkbox" aria-label="Select all files" /></th>
       <th data-grow aria-sort="ascending">
         <button type="button" class="b-table-sort">Name</button>
       </th>
@@ -57,12 +57,12 @@ const selection = useSelection(sort.rows.map((f) => f.id));
   </thead>
   <tbody>
     <tr>
-      <td data-select><input class="b-checkbox" type="checkbox" aria-label="Select Budget 2027.xlsx" /></td>
+      <td data-selection><input class="b-checkbox" type="checkbox" aria-label="Select Budget 2027.xlsx" /></td>
       <td data-grow>Budget 2027.xlsx</td>
       <td data-align="end">84 kB</td>
     </tr>
     <tr data-selected>
-      <td data-select><input class="b-checkbox" type="checkbox" aria-label="Select Contract.pdf" checked /></td>
+      <td data-selection><input class="b-checkbox" type="checkbox" aria-label="Select Contract.pdf" checked /></td>
       <td data-grow>Contract.pdf</td>
       <td data-align="end">312 kB</td>
     </tr>
@@ -92,7 +92,7 @@ const detail = useDetail();
 <table class="b-table">
   <thead>
     <tr>
-      <th data-select><Checkbox aria-label="Select all files" {...selection.allCheckbox()} /></th>
+      <th data-selection><Checkbox aria-label="Select all files" {...selection.allCheckbox()} /></th>
       <th data-grow>Name</th>
       <th data-align="end">Size</th>
     </tr>
@@ -101,7 +101,7 @@ const detail = useDetail();
     {files.map((f) => (
       <Fragment key={f.id}>
         <tr {...detail.row(f.id)} {...selection.row(f.id, () => detail.toggle(f.id))}>
-          <td data-select><Checkbox aria-label={\`Select \${f.name}\`} {...selection.checkbox(f.id)} /></td>
+          <td data-selection><Checkbox aria-label={\`Select \${f.name}\`} {...selection.checkbox(f.id)} /></td>
           <td data-grow>
             <button class="b-table-open" {...detail.button(f.id)}>{f.name}</button>
           </td>
@@ -123,14 +123,14 @@ const detail = useDetail();
 <table class="b-table">
   <thead>
     <tr>
-      <th data-select><input class="b-checkbox" type="checkbox" aria-label="Select all files" /></th>
+      <th data-selection><input class="b-checkbox" type="checkbox" aria-label="Select all files" /></th>
       <th data-grow>Name</th>
       <th data-align="end">Size</th>
     </tr>
   </thead>
   <tbody>
     <tr data-open>
-      <td data-select><input class="b-checkbox" type="checkbox" aria-label="Select Budget 2027.xlsx" /></td>
+      <td data-selection><input class="b-checkbox" type="checkbox" aria-label="Select Budget 2027.xlsx" /></td>
       <td data-grow>
         <button class="b-table-open" type="button" aria-expanded="true" aria-controls="detail-1">Budget 2027.xlsx</button>
       </td>
@@ -142,7 +142,7 @@ const detail = useDetail();
       </td>
     </tr>
     <tr>
-      <td data-select><input class="b-checkbox" type="checkbox" aria-label="Select Contract.pdf" /></td>
+      <td data-selection><input class="b-checkbox" type="checkbox" aria-label="Select Contract.pdf" /></td>
       <td data-grow>
         <button class="b-table-open" type="button" aria-expanded="false" aria-controls="detail-2">Contract.pdf</button>
       </td>
@@ -161,7 +161,7 @@ import { useDetail, useSelection } from '@beastui/preact';
 const detail = useDetail();
 
 <tr {...detail.row(f.id)} {...selection.row(f.id, () => detail.toggle(f.id))}>
-  <td data-select>…</td>
+  <td data-selection>…</td>
   <td data-grow>
     {/* No handler: its click, mouse or Enter, is the row's. */}
     <button class="b-table-open" {...detail.button(f.id)}>{f.name}</button>
@@ -224,7 +224,7 @@ A native `<table>`: no component needed. One column takes the room left with `da
 | `data-align="end"` on a cell | Right-aligned: long numbers, so digits line up by place. |
 | `data-align="center"` on a cell | Centred: short values of one width, like a date or a duration. |
 | A `.b-btn` in a cell | The small control (24px, 20 in `tool`), so the row keeps air around it. |
-| `data-select` on a cell | The narrow checkbox column. |
+| `data-selection` on a cell | The narrow checkbox column. |
 | `data-selected` on a `<tr>` | The hover tint, kept, and a bold edge on the left (none in playful, as in the tree: the ticked box says it). |
 | A `<button class="b-table-open">` in a cell | The row's name as the button that opens its detail: a chevron before it, the focus ring goes round the row. |
 | `data-open` on a `<tr>` | The open row: the hover tint, kept, and no line under it. |
@@ -254,7 +254,7 @@ const selection = useSelection(sort.rows.map((t) => t.id));
 <table class="b-table">
   <thead>
     <tr>
-      <th data-select><Checkbox aria-label="Select all files" {...selection.allCheckbox()} /></th>
+      <th data-selection><Checkbox aria-label="Select all files" {...selection.allCheckbox()} /></th>
       <SortHeader column="name" sort={sort} grow>Name</SortHeader>
       <SortHeader column="size" sort={sort} align="end">Size</SortHeader>
     </tr>
@@ -262,7 +262,7 @@ const selection = useSelection(sort.rows.map((t) => t.id));
   <tbody>
     {sort.rows.map((t) => (
       <tr key={t.id} {...selection.row(t.id, () => open(t))}>
-        <td data-select><Checkbox aria-label={`Select ${t.name}`} {...selection.checkbox(t.id)} /></td>
+        <td data-selection><Checkbox aria-label={`Select ${t.name}`} {...selection.checkbox(t.id)} /></td>
         <td data-grow>{t.name}</td>
         <td data-align="end">{formatSize(t.bytes)}</td>
       </tr>

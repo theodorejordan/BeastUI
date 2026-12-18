@@ -27,9 +27,9 @@ const [open, setOpen] = useState(false);
 `} html={`
 <button class="b-btn" aria-expanded="false" aria-controls="p-1" popovertarget="p-1">Filter</button>
 <div class="b-popover" id="p-1" role="dialog" aria-label="Filter files" popover="auto">
-<label class="b-check"><input class="b-checkbox" type="checkbox" checked /><span>Documents</span></label>
-<label class="b-check"><input class="b-checkbox" type="checkbox" checked /><span>Spreadsheets</span></label>
-<label class="b-check"><input class="b-checkbox" type="checkbox" checked /><span>Images</span></label>
+<label class="b-choice"><input class="b-checkbox" type="checkbox" checked /><span>Documents</span></label>
+<label class="b-choice"><input class="b-checkbox" type="checkbox" checked /><span>Spreadsheets</span></label>
+<label class="b-choice"><input class="b-checkbox" type="checkbox" checked /><span>Images</span></label>
 <button class="b-btn" data-variant="quiet" type="button">Cancel</button>
 <button class="b-btn" data-variant="primary" type="button">Apply</button>
 </div>
@@ -132,3 +132,4 @@ Without `open`, the button alone opens and closes it. Control it when something 
 | `align` | `'start' \| 'end' \| 'center'` | `'start'` | Which edge of the button it lines up with. |
 | `open` | `boolean` | | Controlled: open or closed. |
 | `onOpenChange` | `(open) => void` | | Called when it opens or closes, however that happened. |
+| `...rest` | | | Any other native attribute lands on the box, not the button. An `id` of your own names the box: `id`, `data-*` (a `data-test-*` for your tests), `aria-*`. What the component sets itself (role, ids it needs) wins. |

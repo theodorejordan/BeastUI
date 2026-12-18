@@ -21,10 +21,9 @@ type CommonProps = NativeProps & {
   max?: number;
   /** What a screen reader says instead of a percent, such as "3 of 12 files". */
   valueText?: string;
-  /** `thin` (2px) beside other content, such as a sidebar row; 4px by default. */
-  size?: 'regular' | 'thin';
+  /** `small` (2px) beside other content, such as a sidebar row; 4px by default. */
+  size?: 'regular' | 'small';
   class?: string;
-  className?: string;
 };
 
 /** A bar must say what is progressing: by its own name, or by a visible title's id. */
@@ -38,7 +37,6 @@ export function Progress({
   valueText,
   size = 'regular',
   class: extraClass,
-  className,
   style,
   ...rest
 }: ProgressProps): JSX.Element {
@@ -56,9 +54,9 @@ export function Progress({
   return (
     <div
       {...rest}
-      class={cx('b-progress', extraClass, className)}
+      class={cx('b-progress', extraClass)}
       role="progressbar"
-      data-size={size === 'thin' ? 'thin' : undefined}
+      data-size={size === 'small' ? 'small' : undefined}
       aria-valuemin={0}
       aria-valuemax={top}
       aria-valuenow={now}

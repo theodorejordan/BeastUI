@@ -8,7 +8,7 @@ const root = document.body.appendChild(document.createElement('div'));
 afterEach(() => render(null, root));
 
 const box = (): HTMLElement => document.querySelector('.b-dropzone')!;
-const fileInput = (): HTMLInputElement => document.querySelector('.b-dropzone__input')!;
+const fileInput = (): HTMLInputElement => document.querySelector('.b-dropzone-input')!;
 
 const mp3 = (name = 'Interview.mp3', size = 10): File => new File([new Uint8Array(size)], name, { type: 'audio/mpeg' });
 const pdf = (): File => new File(['%PDF'], 'Contract.pdf', { type: 'application/pdf' });
@@ -39,17 +39,17 @@ describe('Dropzone', () => {
   it('draws the box, a named button tied to the text, and an empty live status', () => {
     render(<Dropzone description="MP3 or WAV, up to 2 GB." onFiles={() => {}} />, root);
     const button = page.getByRole('button', { name: 'Choose file' }).element() as HTMLButtonElement;
-    expect(box().querySelector('.b-dropzone__title')!.textContent).toBe('Drop a file here');
+    expect(box().querySelector('.b-dropzone-title')!.textContent).toBe('Drop a file here');
     const described = button.getAttribute('aria-describedby')!.split(' ').map((id) => document.getElementById(id)!.textContent);
     expect(described).toEqual(['Drop a file here', 'MP3 or WAV, up to 2 GB.', '']);
-    expect(box().querySelector('.b-dropzone__status')!.getAttribute('role')).toBe('status');
+    expect(box().querySelector('.b-dropzone-status')!.getAttribute('role')).toBe('status');
     expect(fileInput().tabIndex).toBe(-1);
   });
 
   it('multiple changes the default words and the input', () => {
     render(<Dropzone multiple onFiles={() => {}} />, root);
     expect(page.getByRole('button', { name: 'Choose files' }).element()).toBeTruthy();
-    expect(box().querySelector('.b-dropzone__title')!.textContent).toBe('Drop files here');
+    expect(box().querySelector('.b-dropzone-title')!.textContent).toBe('Drop files here');
     expect(fileInput().multiple).toBe(true);
   });
 
@@ -57,7 +57,7 @@ describe('Dropzone', () => {
     const onFiles = vi.fn();
     render(<Dropzone onFiles={onFiles} />, root);
     const data = transfer([mp3()]);
-    const title = box().querySelector('.b-dropzone__title')!;
+    const title = box().querySelector('.b-dropzone-title')!;
     expect(fire(box(), 'dragenter', data).defaultPrevented).toBe(true);
     await tick();
     expect(box().hasAttribute('data-dragging')).toBe(true);
@@ -148,7 +148,7 @@ describe('Dropzone', () => {
     const click = vi.spyOn(fileInput(), 'click').mockImplementation(() => {});
     await page.getByRole('button', { name: 'Choose file' }).click();
     expect(click).toHaveBeenCalledTimes(1);
-    (box().querySelector('.b-dropzone__title') as HTMLElement).click();
+    (box().querySelector('.b-dropzone-title') as HTMLElement).click();
     expect(click).toHaveBeenCalledTimes(2);
   });
 
@@ -177,17 +177,17 @@ describe('Dropzone', () => {
     const data = transfer([mp3()]);
     expect(fire(box(), 'dragenter', data).defaultPrevented).toBe(false);
     fire(box(), 'drop', data);
-    (box().querySelector('.b-dropzone__title') as HTMLElement).click();
+    (box().querySelector('.b-dropzone-title') as HTMLElement).click();
     expect(onFiles).not.toHaveBeenCalled();
     expect(click).not.toHaveBeenCalled();
-    expect(box().hasAttribute('data-disabled')).toBe(true);
+    expect(box().getAttribute('aria-disabled')).toBe('true');
     expect((page.getByRole('button', { name: 'Choose file' }).element() as HTMLButtonElement).disabled).toBe(true);
   });
 
   it('invalid and status: the red state and the line', () => {
     render(<Dropzone invalid status="Contract.pdf isn’t an audio file." onFiles={() => {}} />, root);
     expect(box().hasAttribute('data-invalid')).toBe(true);
-    expect(box().querySelector('.b-dropzone__status')!.textContent).toBe('Contract.pdf isn’t an audio file.');
+    expect(box().querySelector('.b-dropzone-status')!.textContent).toBe('Contract.pdf isn’t an audio file.');
   });
 });
 

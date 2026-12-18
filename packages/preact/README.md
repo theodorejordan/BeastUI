@@ -24,7 +24,7 @@ import { Button } from '@beastui/preact';
 <Button iconOnly aria-label="Settings"><SettingsIcon /></Button>
 ```
 
-- `variant`: `primary`, `secondary` (default), `quiet`, `danger`.
+- `variant`: `primary`, `secondary` (default), `quiet`, `link`; `tone="danger"` for an action that destroys or can't be undone.
 - `pending`: an action is running. A spinner replaces the content, same width; the button keeps the focus and refuses clicks.
 - `disabled`: the action is not available at all.
 - `iconOnly`: a square button. TypeScript then requires an `aria-label`.

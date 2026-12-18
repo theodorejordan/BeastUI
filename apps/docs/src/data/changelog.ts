@@ -35,6 +35,43 @@ export const KINDS: { kind: Kind; label: string; summary: [string, string] }[] =
 
 export const changelog: Release[] = [
   {
+    version: '0.3.0',
+    date: '2026-12-18',
+    components: [
+      {
+        name: 'General',
+        breaking: [
+          '`className` is gone from every Preact component: use `class`',
+          'One naming for parts, `.b-<component>-<part>`: `b-alert__title` is now `b-alert-title`, likewise for alert, dropzone, empty, field, input, notifications, number, seg, select and tabs',
+          '`@beastui/preact/button` is removed: import `Button` from `@beastui/preact`',
+        ],
+        features: ['`tone` is a semantic colour, `variant` an appearance, in every component; the rule is written in Installation'],
+      },
+      {
+        name: 'Button',
+        breaking: ['`variant="danger"` is now `tone="danger"` (`data-variant="danger"` is now `data-tone="danger"`), on a secondary button'],
+      },
+      { name: 'Tag', breaking: ['`data-variant="warn"` is now `data-tone="warning"`'] },
+      { name: 'Dropzone', breaking: ['`data-disabled` is now `aria-disabled="true"`'] },
+      { name: 'Progress', breaking: ['`size="thin"` (`data-size="thin"`) is now `size="small"`'] },
+      { name: 'Table', breaking: ['`data-select` on the checkbox column is now `data-selection`'] },
+      {
+        name: 'Checkbox',
+        breaking: ['The label row `.b-check` is now `.b-choice`, for the checkbox, radio and switch alike'],
+      },
+      {
+        name: 'Tabs',
+        features: ['`TabList`, `Tab` and `TabPanel` pass `id`, `data-*` and `aria-*` to their element'],
+      },
+      {
+        name: 'Menu',
+        features: ['`Menu`, `MenuItem` and `MenuGroup` pass `id`, `data-*` and `aria-*` to their element'],
+      },
+      { name: 'Popover', features: ['`id`, `data-*` and `aria-*` reach the box'] },
+      { name: 'Tooltip', features: ['`id`, `data-*` and `aria-*` reach the box'] },
+    ],
+  },
+  {
     version: '0.2.0',
     date: '2026-12-15',
     components: [

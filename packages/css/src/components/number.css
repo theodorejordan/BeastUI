@@ -3,10 +3,10 @@
  *
  * <span class="b-input b-number">
  *   <input id="copies" type="text" inputmode="numeric" autocomplete="off" value="2" />
- *   <span class="b-input__unit">copies</span>
- *   <span class="b-number__steps">
- *     <button class="b-number__step" data-step="down" type="button" tabindex="-1" aria-label="Decrease" aria-controls="copies"></button>
- *     <button class="b-number__step" data-step="up" type="button" tabindex="-1" aria-label="Increase" aria-controls="copies"></button>
+ *   <span class="b-input-unit">copies</span>
+ *   <span class="b-number-steps">
+ *     <button class="b-number-step" data-step="down" type="button" tabindex="-1" aria-label="Decrease" aria-controls="copies"></button>
+ *     <button class="b-number-step" data-step="up" type="button" tabindex="-1" aria-label="Increase" aria-controls="copies"></button>
  *   </span>
  * </span>
  *
@@ -54,7 +54,7 @@
     }
   }
 
-  .b-number__steps {
+  .b-number-steps {
     display: inline-flex;
     flex: none;
     align-self: stretch;
@@ -62,7 +62,7 @@
     gap: var(--b-gap-row);
   }
 
-  .b-number__step {
+  .b-number-step {
     display: inline-grid;
     place-items: center;
     flex: none;
@@ -111,12 +111,12 @@
   }
 
   /* The whole box is out: its buttons fade with it (field.css), not twice. */
-  .b-number:has(> input:disabled) .b-number__step:disabled {
+  .b-number:has(> input:disabled) .b-number-step:disabled {
     opacity: 1;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .b-number__step {
+    .b-number-step {
       transition: none;
     }
   }

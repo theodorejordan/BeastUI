@@ -208,7 +208,7 @@ export function useSelection<Id>(ids: readonly Id[], initial: Iterable<Id> = [])
         // The checkbox, a button: they handle their click. Not the row's open button (b-table-open):
         // it is the row, for the keyboard, so Cmd and Shift still select.
         if (target.closest(CONTROLS) && !target.closest('.b-table-open')) return;
-        const inBoxCell = target.closest('[data-select]') !== null;
+        const inBoxCell = target.closest('[data-selection]') !== null;
         if (event.metaKey || event.ctrlKey || event.shiftKey || inBoxCell) {
           set(id, !selected.has(id), event.shiftKey);
         } else {

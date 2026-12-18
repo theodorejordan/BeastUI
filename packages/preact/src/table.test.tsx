@@ -31,7 +31,7 @@ function Files({ onOpen }: { onOpen?: (id: string) => void }) {
     <table class="b-table">
       <thead>
         <tr>
-          <th data-select>
+          <th data-selection>
             <Checkbox aria-label="Select all" {...selection.allCheckbox()} />
           </th>
           <SortHeader column="title" sort={sort} grow>
@@ -46,7 +46,7 @@ function Files({ onOpen }: { onOpen?: (id: string) => void }) {
       <tbody>
         {sort.rows.map((t) => (
           <tr key={t.id} {...selection.row(t.id, onOpen && (() => onOpen(t.id)))}>
-            <td data-select>
+            <td data-selection>
               <Checkbox aria-label={`Select ${t.title}`} {...selection.checkbox(t.id)} />
             </td>
             <td data-grow>{t.title}</td>

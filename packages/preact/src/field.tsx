@@ -52,28 +52,27 @@ export type FieldProps = {
   children: ComponentChildren;
   /** Extra classes, after `b-field`. */
   class?: string;
-  className?: string;
 };
 
-export function Field({ label, hint, error, children, class: extraClass, className }: FieldProps): JSX.Element {
+export function Field({ label, hint, error, children, class: extraClass }: FieldProps): JSX.Element {
   const id = useId();
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
   const wiring: FieldWiring = { id, labelId: `${id}-label`, describedBy: cx(hintId, errorId), invalid: Boolean(error) };
 
   return (
-    <div class={cx('b-field', extraClass, className)}>
-      <label class="b-field__label" id={`${id}-label`} for={id}>
+    <div class={cx('b-field', extraClass)}>
+      <label class="b-field-label" id={`${id}-label`} for={id}>
         {label}
       </label>
       <FieldContext.Provider value={wiring}>{children}</FieldContext.Provider>
       {hint && (
-        <p class="b-field__hint" id={hintId}>
+        <p class="b-field-hint" id={hintId}>
           {hint}
         </p>
       )}
       {error && (
-        <p class="b-field__error" id={errorId}>
+        <p class="b-field-error" id={errorId}>
           {error}
         </p>
       )}
@@ -93,7 +92,6 @@ export type InputProps = NativeInputProps & {
   unit?: string;
   /** Extra classes, on the box (`b-input`). */
   class?: string;
-  className?: string;
 };
 
 export function Input({
@@ -103,13 +101,12 @@ export function Input({
   'aria-describedby': describedBy,
   'aria-invalid': invalid,
   class: extraClass,
-  className,
   ...rest
 }: InputProps): JSX.Element {
   const control = useFieldControl({ id, describedBy: describedBy as string | undefined, invalid });
   const inputId = control.id;
   const unitId = unit ? `${inputId}-unit` : undefined;
-  const boxClass = cx('b-input', extraClass, className);
+  const boxClass = cx('b-input', extraClass);
 
   const input = (
     <input
@@ -128,7 +125,7 @@ export function Input({
   return (
     <span class={boxClass}>
       {input}
-      <span class="b-input__unit" id={unitId}>
+      <span class="b-input-unit" id={unitId}>
         {unit}
       </span>
     </span>
@@ -140,7 +137,6 @@ type NativeTextareaProps = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'cl
 export type TextareaProps = NativeTextareaProps & {
   /** Extra classes, after `b-input`. */
   class?: string;
-  className?: string;
 };
 
 /** A longer text: the input's box, three lines high, growing with its text (where supported). */
@@ -149,7 +145,6 @@ export function Textarea({
   'aria-describedby': describedBy,
   'aria-invalid': invalid,
   class: extraClass,
-  className,
   ...rest
 }: TextareaProps): JSX.Element {
   const control = useFieldControl({ id, describedBy: describedBy as string | undefined, invalid });
@@ -157,7 +152,7 @@ export function Textarea({
     <textarea
       {...rest}
       id={control.id}
-      class={cx('b-input', extraClass, className)}
+      class={cx('b-input', extraClass)}
       aria-describedby={control.describe()}
       aria-invalid={control.invalid}
     />

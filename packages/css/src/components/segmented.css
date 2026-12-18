@@ -4,7 +4,7 @@
  * <div class="b-seg" role="radiogroup" aria-label="Sort">
  *   <label><input type="radio" name="sort" value="name" checked /><span>Name</span></label>
  *   <label><input type="radio" name="sort" value="date" /><span>Date</span></label>
- *   <span class="b-seg__thumb" aria-hidden="true"></span>
+ *   <span class="b-seg-thumb" aria-hidden="true"></span>
  * </div>
  *
  * Small: data-size="small" on .b-seg, for a list header or a toolbar line. The height is the
@@ -125,7 +125,7 @@
     }
   }
 
-  .b-seg__thumb {
+  .b-seg-thumb {
     position: absolute;
     top: var(--b-seg-gap);
     bottom: var(--b-seg-gap);
@@ -148,7 +148,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .b-seg__thumb {
+    .b-seg-thumb {
       transition: none;
     }
   }

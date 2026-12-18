@@ -232,7 +232,6 @@ export type DropzoneProps = NativeProps &
     /** Posts the files taken with a native <form>, under this name. */
     name?: string;
     class?: string;
-    className?: string;
   };
 
 const UploadIcon = (): JSX.Element => (
@@ -260,7 +259,6 @@ export function Dropzone({
   invalid = false,
   name,
   class: extraClass,
-  className,
   ...rest
 }: DropzoneProps): JSX.Element {
   const id = useId();
@@ -299,33 +297,33 @@ export function Dropzone({
     <div
       {...rest}
       {...drop.props}
-      class={cx('b-dropzone', extraClass, className)}
+      class={cx('b-dropzone', extraClass)}
       data-invalid={invalid ? '' : undefined}
-      data-disabled={disabled ? '' : undefined}
+      aria-disabled={disabled ? 'true' : undefined}
       onClick={(event) => {
         if (!(event.target as Element).closest(OWN_CLICK)) open();
       }}
     >
-      {icon !== false && <div class="b-dropzone__media">{icon ?? <UploadIcon />}</div>}
-      <p class="b-dropzone__title" id={`${id}-title`}>
+      {icon !== false && <div class="b-dropzone-media">{icon ?? <UploadIcon />}</div>}
+      <p class="b-dropzone-title" id={`${id}-title`}>
         {title ?? (multiple ? 'Drop files here' : 'Drop a file here')}
       </p>
       {description !== undefined && (
-        <p class="b-dropzone__description" id={descId}>
+        <p class="b-dropzone-description" id={descId}>
           {description}
         </p>
       )}
-      <div class="b-dropzone__actions">
+      <div class="b-dropzone-actions">
         <Button disabled={disabled} aria-describedby={cx(`${id}-title`, descId, `${id}-status`)} onClick={open}>
           {buttonLabel ?? (multiple ? 'Choose files' : 'Choose file')}
         </Button>
       </div>
-      <p class="b-dropzone__status" id={`${id}-status`} role="status">
+      <p class="b-dropzone-status" id={`${id}-status`} role="status">
         {status}
       </p>
       <input
         ref={input}
-        class="b-dropzone__input"
+        class="b-dropzone-input"
         type="file"
         tabIndex={-1}
         aria-hidden="true"

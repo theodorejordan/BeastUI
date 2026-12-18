@@ -37,7 +37,7 @@ export default function TableDemo(): JSX.Element {
       <table class="b-table">
         <thead>
           <tr>
-            <th data-select>
+            <th data-selection>
               <Checkbox aria-label="Select all files" {...selection.allCheckbox()} />
             </th>
             <SortHeader column="name" sort={sort} grow>
@@ -56,7 +56,7 @@ export default function TableDemo(): JSX.Element {
         <tbody>
           {sort.rows.map((t) => (
             <tr key={t.id} {...selection.row(t.id, () => setOpened(t.name))}>
-              <td data-select>
+              <td data-selection>
                 <Checkbox aria-label={`Select ${t.name}`} {...selection.checkbox(t.id)} />
               </td>
               <td data-grow class="b-keep" title={t.name}>
@@ -65,7 +65,7 @@ export default function TableDemo(): JSX.Element {
               <td>
                 <span class="b-tag">{t.tag}</span>
                 {t.unsynced && (
-                  <span class="b-tag" data-variant="warn">
+                  <span class="b-tag" data-tone="warning">
                     Unsynced
                   </span>
                 )}

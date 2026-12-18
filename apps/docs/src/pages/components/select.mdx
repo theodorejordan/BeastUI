@@ -16,7 +16,7 @@ export const components = { pre: Pre };
 
 <Demo html={`
 <div class="b-field">
-<label class="b-field__label" for="format">Export as</label>
+<label class="b-field-label" for="format">Export as</label>
 <span class="b-select">
 <select id="format" aria-invalid="true" aria-describedby="format-error">
 <option value="" disabled selected hidden>Choose a format</option>
@@ -25,7 +25,7 @@ export const components = { pre: Pre };
 <option value="xlsx">Excel workbook</option>
 </select>
 </span>
-<p class="b-field__error" id="format-error">Choose a format to export.</p>
+<p class="b-field-error" id="format-error">Choose a format to export.</p>
 </div>
 `} preact={`
 <Field label="Export as" hint={hint} error={error}>
@@ -57,7 +57,7 @@ A native `<select>`. In Chrome and Edge (135 and later) the open list is drawn l
 
 <Demo html={`
 <div class="b-field" style="width: min(100%, 280px)">
-  <label class="b-field__label" for="zone">Time zone</label>
+  <label class="b-field-label" for="zone">Time zone</label>
   <span class="b-select">
     <select id="zone">
       <optgroup label="Europe">
@@ -90,7 +90,7 @@ A native `<select>`. In Chrome and Edge (135 and later) the open list is drawn l
 
 <Demo html={`
 <div class="b-field" style="width: min(100%, 280px)">
-  <label class="b-field__label" for="lang">Language</label>
+  <label class="b-field-label" for="lang">Language</label>
   <span class="b-select">
     <select id="lang" aria-invalid="true" aria-describedby="lang-error">
       <option value="" disabled selected hidden>Choose a language</option>
@@ -98,7 +98,7 @@ A native `<select>`. In Chrome and Edge (135 and later) the open list is drawn l
       <option value="fr">French</option>
     </select>
   </span>
-  <p class="b-field__error" id="lang-error">Choose a language.</p>
+  <p class="b-field-error" id="lang-error">Choose a language.</p>
 </div>
 `} preact={`
 <Field label="Language" error="Choose a language.">
@@ -118,7 +118,7 @@ A native `<select>`. In Chrome and Edge (135 and later) the open list is drawn l
 
 <Demo html={`
 <div class="b-field" style="width: min(100%, 280px)">
-  <label class="b-field__label" for="plan">Plan</label>
+  <label class="b-field-label" for="plan">Plan</label>
   <span class="b-select">
     <select id="plan" disabled>
       <option>Team</option>

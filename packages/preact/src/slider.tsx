@@ -41,7 +41,6 @@ export type SliderProps = NativeProps & {
   hint?: ComponentChildren;
   /** Extra classes, on the field (or the slider when there is no label). */
   class?: string;
-  className?: string;
 };
 
 export function Slider({
@@ -59,7 +58,6 @@ export function Slider({
   onKeyDown,
   'aria-describedby': describedBy,
   class: extraClass,
-  className,
   ...rest
 }: SliderProps): JSX.Element {
   const ownId = useId();
@@ -74,7 +72,7 @@ export function Slider({
       {...rest}
       type="range"
       id={inputId}
-      class={label ? 'b-slider' : cx('b-slider', extraClass, className)}
+      class={label ? 'b-slider' : cx('b-slider', extraClass)}
       min={min}
       max={max}
       step={step}
@@ -101,20 +99,20 @@ export function Slider({
 
   if (!label) return slider;
   return (
-    <div class={cx('b-field', extraClass, className)}>
-      <div class="b-field__head">
-        <label class="b-field__label" for={inputId}>
+    <div class={cx('b-field', extraClass)}>
+      <div class="b-field-head">
+        <label class="b-field-label" for={inputId}>
           {label}
         </label>
         {showValue && (
-          <output class="b-field__value" for={inputId} aria-hidden="true">
+          <output class="b-field-value" for={inputId} aria-hidden="true">
             {format(value)}
           </output>
         )}
       </div>
       {slider}
       {hint && (
-        <p class="b-field__hint" id={hintId}>
+        <p class="b-field-hint" id={hintId}>
           {hint}
         </p>
       )}

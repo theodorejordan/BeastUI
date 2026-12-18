@@ -15,11 +15,11 @@ export const components = { pre: Pre };
 <p class="docs-lead">Turn a setting on or off, applied at once.</p>
 
 <Demo html={`
-<label class="b-check">
+<label class="b-choice">
 <input class="b-switch" type="checkbox" role="switch" />
 <span>Show hidden files</span>
 </label>
-<label class="b-check">
+<label class="b-choice">
 <input class="b-switch" type="checkbox" role="switch" checked />
 <span>Sync over mobile data</span>
 </label>
@@ -46,7 +46,7 @@ For a setting that takes effect the moment it is flipped, with no Save button: s
 The whole label is the target, as for the checkbox. A long label wraps; the switch stays on the first line.
 
 <Demo html={`
-<label class="b-check">
+<label class="b-choice">
   <input class="b-switch" type="checkbox" role="switch" checked />
   <span>Sync over mobile data (large files wait for Wi-Fi)</span>
 </label>
@@ -71,7 +71,7 @@ Without a visible label, the switch needs `aria-label`.
 ### Disabled
 
 <Demo html={`
-<label class="b-check">
+<label class="b-choice">
   <input class="b-switch" type="checkbox" role="switch" disabled />
   <span>Show hidden files</span>
 </label>
@@ -92,7 +92,7 @@ Without a visible label, the switch needs `aria-label`.
 | Markup | Effect |
 |---|---|
 | `<input class="b-switch" type="checkbox" role="switch">` | The 28 × 16 track and its thumb. |
-| `<label class="b-check">` around the switch and a `<span>` | The label row, 8px from the switch. |
+| `<label class="b-choice">` around the switch and a `<span>` | The label row, 8px from the switch. |
 | `checked` | An ink track, the thumb at the far end (the start, right to left). |
 | `disabled` | The switch (and its label) fade. |
 

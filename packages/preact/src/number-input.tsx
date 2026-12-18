@@ -42,7 +42,6 @@ export type NumberInputProps = NativeProps & {
   decrementLabel?: string;
   /** Extra classes, on the box (`b-input b-number`). */
   class?: string;
-  className?: string;
 };
 
 const FIRST_REPEAT = 400;
@@ -72,7 +71,6 @@ export function NumberInput({
   'aria-describedby': describedBy,
   'aria-invalid': invalid,
   class: extraClass,
-  className,
   onKeyDown,
   onBlur,
   ...rest
@@ -196,7 +194,7 @@ export function NumberInput({
     return (
       <button
         type="button"
-        class="b-number__step"
+        class="b-number-step"
         data-step={direction > 0 ? 'up' : 'down'}
         tabIndex={-1}
         aria-label={direction > 0 ? incrementLabel : decrementLabel}
@@ -235,7 +233,7 @@ export function NumberInput({
   const keypad = min === undefined || min < 0 ? 'text' : decimals > 0 ? 'decimal' : 'numeric';
 
   return (
-    <span class={cx('b-input', 'b-number', extraClass, className)}>
+    <span class={cx('b-input', 'b-number', extraClass)}>
       <input
         {...rest}
         ref={input}
@@ -255,11 +253,11 @@ export function NumberInput({
         onBlur={handleBlur}
       />
       {unit && (
-        <span class="b-input__unit" id={unitId}>
+        <span class="b-input-unit" id={unitId}>
           {unit}
         </span>
       )}
-      <span class="b-number__steps">
+      <span class="b-number-steps">
         {button(-1)}
         {button(1)}
       </span>

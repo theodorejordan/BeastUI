@@ -18,18 +18,18 @@ Type a value above 8 in the second field to see the error.
 
 <Demo html={`
 <div class="b-field">
-<label class="b-field__label" for="limit">Upload limit</label>
+<label class="b-field-label" for="limit">Upload limit</label>
 <span class="b-input">
 <input id="limit" type="number" step="5" value="25" aria-describedby="limit-unit limit-hint" />
-<span class="b-input__unit" id="limit-unit">MB</span>
+<span class="b-input-unit" id="limit-unit">MB</span>
 </span>
-<p class="b-field__hint" id="limit-hint">Larger files are refused.</p>
+<p class="b-field-hint" id="limit-hint">Larger files are refused.</p>
 </div>
 <div class="b-field">
-<label class="b-field__label" for="idle">Sign out after this long without activity</label>
+<label class="b-field-label" for="idle">Sign out after this long without activity</label>
 <span class="b-input">
 <input id="idle" type="number" step="5" value="15" aria-describedby="idle-unit" />
-<span class="b-input__unit" id="idle-unit">min</span>
+<span class="b-input-unit" id="idle-unit">min</span>
 </span>
 </div>
 `} preact={`
@@ -56,7 +56,7 @@ For a value the user types: a name, a number, a path. The label stays visible ab
 
 <Demo html={`
 <div class="b-field">
-  <label class="b-field__label" for="project">Project name</label>
+  <label class="b-field-label" for="project">Project name</label>
   <input class="b-input" id="project" placeholder="Spring launch" />
 </div>
 `} preact={`
@@ -71,12 +71,12 @@ The box is narrower for a number, the figures are tabular, and the spin buttons 
 
 <Demo html={`
 <div class="b-field">
-  <label class="b-field__label" for="limit">Upload limit</label>
+  <label class="b-field-label" for="limit">Upload limit</label>
   <span class="b-input">
     <input id="limit" type="number" step="5" value="25" aria-describedby="limit-unit limit-hint" />
-    <span class="b-input__unit" id="limit-unit">MB</span>
+    <span class="b-input-unit" id="limit-unit">MB</span>
   </span>
-  <p class="b-field__hint" id="limit-hint">Larger files are refused.</p>
+  <p class="b-field-hint" id="limit-hint">Larger files are refused.</p>
 </div>
 `} preact={`
 <Field label="Upload limit" hint="Larger files are refused.">
@@ -88,12 +88,12 @@ The box is narrower for a number, the figures are tabular, and the spin buttons 
 
 <Demo html={`
 <div class="b-field">
-  <label class="b-field__label" for="timeout">Session timeout</label>
+  <label class="b-field-label" for="timeout">Session timeout</label>
   <span class="b-input">
     <input id="timeout" type="number" value="90" aria-invalid="true" aria-describedby="timeout-unit timeout-error" />
-    <span class="b-input__unit" id="timeout-unit">min</span>
+    <span class="b-input-unit" id="timeout-unit">min</span>
   </span>
-  <p class="b-field__error" id="timeout-error">Between 5 and 60 min.</p>
+  <p class="b-field-error" id="timeout-error">Between 5 and 60 min.</p>
 </div>
 `} preact={`
 <Field label="Session timeout" error="Between 5 and 60 min.">
@@ -105,7 +105,7 @@ The box is narrower for a number, the figures are tabular, and the spin buttons 
 
 <Demo html={`
 <div class="b-field">
-  <label class="b-field__label" for="backup">Backups</label>
+  <label class="b-field-label" for="backup">Backups</label>
   <input class="b-input" id="backup" value="~/Documents/Backups" disabled />
 </div>
 `} preact={`
@@ -126,10 +126,10 @@ The box is narrower for a number, the figures are tabular, and the spin buttons 
 | Markup | Effect |
 |---|---|
 | `class="b-field"` | Stacks the label, the box, the hint and the error. |
-| `class="b-field__label"`, `<label for="…">` | The label, 8px above the box. |
+| `class="b-field-label"`, `<label for="…">` | The label, 8px above the box. |
 | `class="b-input"` on an `<input>` | The box. |
-| `class="b-input"` on a `<span>` around an `<input>` + `class="b-input__unit"` | A box with a unit. |
-| `class="b-field__hint"` / `class="b-field__error"` | 4px under the box, muted or red. A hint wraps at 60 characters, so a long explanation stays readable. |
+| `class="b-input"` on a `<span>` around an `<input>` + `class="b-input-unit"` | A box with a unit. |
+| `class="b-field-hint"` / `class="b-field-error"` | 4px under the box, muted or red. A hint wraps at 60 characters, so a long explanation stays readable. |
 | `aria-invalid="true"` on the input | Red border. |
 | `--b-input-width` on the box | Its width: the whole row, or four control heights for a number. |
 

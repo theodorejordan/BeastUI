@@ -55,13 +55,11 @@ export type ModalProps = NativeProps &
    */
   children?: ComponentChildren;
   class?: string;
-  className?: string;
 };
 
 type PartProps<T extends EventTarget> = Omit<HTMLAttributes<T>, 'class' | 'className' | 'role'> & {
   children?: ComponentChildren;
   class?: string;
-  className?: string;
 };
 
 export type ModalHeaderProps = Omit<PartProps<HTMLElement>, 'title'> & {
@@ -193,12 +191,11 @@ export function ModalHeader({
   closeLabel = 'Close',
   children,
   class: extraClass,
-  className,
   ...rest
 }: ModalHeaderProps): JSX.Element {
   const modal = useContext(ModalContext);
   return (
-    <header {...rest} class={cx('b-modal-head', extraClass, className)}>
+    <header {...rest} class={cx('b-modal-head', extraClass)}>
       <h2 class="b-modal-title" id={modal?.titleId}>
         {children}
       </h2>
@@ -212,27 +209,27 @@ export function ModalHeader({
 }
 
 /** The content. The only part that scrolls, so the header and the footer stay in view. */
-export function ModalBody({ class: extraClass, className, ...rest }: ModalBodyProps): JSX.Element {
-  return <div {...rest} class={cx('b-modal-body', extraClass, className)} />;
+export function ModalBody({ class: extraClass, ...rest }: ModalBodyProps): JSX.Element {
+  return <div {...rest} class={cx('b-modal-body', extraClass)} />;
 }
 
 /** The actions (Cancel, Save), at the end of the row. */
-export function ModalFooter({ class: extraClass, className, ...rest }: ModalFooterProps): JSX.Element {
-  return <footer {...rest} class={cx('b-modal-foot', extraClass, className)} />;
+export function ModalFooter({ class: extraClass, ...rest }: ModalFooterProps): JSX.Element {
+  return <footer {...rest} class={cx('b-modal-foot', extraClass)} />;
 }
 
 /** A box in the middle of the screen, for a short task or a question: confirm, rename, end of a game. */
-export function Modal({ class: extraClass, className, ...props }: ModalProps): JSX.Element {
-  return <Frame {...props} classes={cx('b-modal', extraClass, className)} />;
+export function Modal({ class: extraClass, ...props }: ModalProps): JSX.Element {
+  return <Frame {...props} classes={cx('b-modal', extraClass)} />;
 }
 
 /** A modal on an edge, for longer content beside the page's context: details, settings, a guide. */
-export function Drawer({ side = 'end', class: extraClass, className, ...props }: DrawerProps): JSX.Element {
+export function Drawer({ side = 'end', class: extraClass, ...props }: DrawerProps): JSX.Element {
   return (
     <Frame
       {...props}
       data-side={side === 'start' ? 'start' : undefined}
-      classes={cx('b-modal b-drawer', extraClass, className)}
+      classes={cx('b-modal b-drawer', extraClass)}
     />
   );
 }

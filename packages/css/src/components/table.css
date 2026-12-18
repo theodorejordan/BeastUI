@@ -6,7 +6,7 @@
  *
  * <table class="b-table">
  *   <thead><tr>
- *     <th data-select><input class="b-checkbox" type="checkbox" aria-label="Select all"></th>
+ *     <th data-selection><input class="b-checkbox" type="checkbox" aria-label="Select all"></th>
  *     <th data-grow aria-sort="ascending"><button class="b-table-sort" type="button">Title <svg …></button></th>
  *     <th data-align="end">Size</th>
  *   </tr></thead>
@@ -116,11 +116,11 @@
 
     /* The checkbox column: as narrow as the box. The whole cell is the target (useSelection),
        so a near miss still ticks the box. */
-    & [data-select] {
+    & [data-selection] {
       width: var(--b-size-glyph);
       line-height: 0;
     }
-    & td[data-select] {
+    & td[data-selection] {
       cursor: pointer;
     }
 
@@ -225,7 +225,7 @@
       padding-block-end: 0;
     }
     /* With a checkbox column, it starts under the name, as a tree's child does. */
-    &:has(th[data-select]) tbody tr[data-detail] > td {
+    &:has(th[data-selection]) tbody tr[data-detail] > td {
       padding-inline-start: calc(var(--b-inset-control) + var(--b-size-glyph) + var(--b-table-gap));
     }
     /* The open button's ring goes round its row, the real target: the cell would clip it. */

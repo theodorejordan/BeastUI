@@ -138,7 +138,7 @@ for (const theme of THEMES) {
       await expectNoViolations(page, '.b-notifications');
       // F8 reaches them; Tab goes through their buttons.
       await page.keyboard.press('F8');
-      await expect(region.locator('.b-notifications__list')).toBeFocused();
+      await expect(region.locator('.b-notifications-list')).toBeFocused();
     });
   }
 }

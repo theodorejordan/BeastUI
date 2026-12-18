@@ -42,15 +42,15 @@ describe('Progress', () => {
     expect(bar('Under').getAttribute('aria-valuenow')).toBe('0');
   });
 
-  it('marks the thin size', () => {
+  it('marks the small size', () => {
     render(
       <>
         <Progress aria-label="Regular" value={1} />
-        <Progress aria-label="Thin" value={1} size="thin" />
+        <Progress aria-label="Small" value={1} size="small" />
       </>,
       root,
     );
     expect(bar('Regular').dataset.size).toBeUndefined();
-    expect(bar('Thin').dataset.size).toBe('thin');
+    expect(bar('Small').dataset.size).toBe('small');
   });
 });

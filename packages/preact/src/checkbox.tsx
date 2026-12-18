@@ -21,7 +21,6 @@ type CommonProps = NativeProps & {
   onChange: (checked: boolean) => void;
   /** Extra classes, on the label when there is one, else on the box. */
   class?: string;
-  className?: string;
 };
 
 /** A box without a visible label must still have a name a screen reader can say. */
@@ -36,7 +35,6 @@ export function Checkbox({
   onChange,
   children,
   class: extraClass,
-  className,
   ...rest
 }: CheckboxProps): JSX.Element {
   const ref = useRef<HTMLInputElement>(null);
@@ -45,7 +43,7 @@ export function Checkbox({
     if (ref.current) ref.current.indeterminate = indeterminate;
   });
 
-  const extra = cx(extraClass, className);
+  const extra = cx(extraClass);
   const box = (
     <input
       {...rest}
@@ -59,7 +57,7 @@ export function Checkbox({
 
   if (!children) return box;
   return (
-    <label class={cx('b-check', extra)}>
+    <label class={cx('b-choice', extra)}>
       {box}
       <span>{children}</span>
     </label>

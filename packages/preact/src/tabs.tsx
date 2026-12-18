@@ -7,7 +7,7 @@
  * Four parts, so the list and the panels can sit in different places of a layout (tabs in a
  * header, panels in the body): <Tabs> holds the state and renders no element of its own.
  */
-import type { ComponentChildren, JSX } from 'preact';
+import type { ButtonHTMLAttributes, ComponentChildren, HTMLAttributes, JSX } from 'preact';
 import { createContext } from 'preact';
 import { useContext, useId, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { cx } from './cx';
@@ -82,16 +82,18 @@ export function Tabs<T extends string>({
   return <TabsContext.Provider value={state}>{children}</TabsContext.Provider>;
 }
 
-export type TabListProps = {
+/** What the parts below pass through to their element: id, data-*, aria-*, handlers they don't own. */
+type ListNative = Omit<HTMLAttributes<HTMLDivElement>, 'class' | 'className' | 'role' | 'children' | 'onKeyDown'>;
+
+export type TabListProps = ListNative & {
   /** What the tabs switch between, for a screen reader ("Project", "Settings"). */
   label: string;
   children: ComponentChildren;
   /** Extra classes, after `b-tabs`. */
   class?: string;
-  className?: string;
 };
 
-export function TabList({ label, children, class: extraClass, className }: TabListProps): JSX.Element {
+export function TabList({ label, children, class: extraClass, ...rest }: TabListProps): JSX.Element {
   const { selected, select, activation, picked } = useTabs('TabList');
   const root = useRef<HTMLDivElement>(null);
 
@@ -154,19 +156,25 @@ export function TabList({ label, children, class: extraClass, className }: TabLi
 
   return (
     <div
+      {...rest}
       ref={root}
-      class={cx('b-tabs', extraClass, className)}
+      class={cx('b-tabs', extraClass)}
       role="tablist"
       aria-label={label}
       onKeyDown={onKeyDown}
     >
       {children}
-      <span class="b-tabs__mark" aria-hidden="true" />
+      <span class="b-tabs-mark" aria-hidden="true" />
     </div>
   );
 }
 
-export type TabProps = {
+type TabNative = Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  'class' | 'className' | 'id' | 'role' | 'type' | 'value' | 'children' | 'disabled' | 'tabIndex' | 'onClick'
+>;
+
+export type TabProps = TabNative & {
   /** Ties the tab to the <TabPanel> with the same value. */
   value: string;
   /** What the tab shows. Text, or an icon with text. */
@@ -175,11 +183,12 @@ export type TabProps = {
   disabled?: boolean;
 };
 
-export function Tab({ value, children, disabled }: TabProps): JSX.Element {
+export function Tab({ value, children, disabled, ...rest }: TabProps): JSX.Element {
   const { selected, select, base } = useTabs('Tab');
   const on = value === selected;
   return (
     <button
+      {...rest}
       type="button"
       class="b-tab"
       role="tab"
@@ -197,7 +206,9 @@ export function Tab({ value, children, disabled }: TabProps): JSX.Element {
   );
 }
 
-export type TabPanelProps = {
+type PanelNative = Omit<HTMLAttributes<HTMLDivElement>, 'class' | 'className' | 'id' | 'role' | 'children' | 'tabIndex' | 'hidden'>;
+
+export type TabPanelProps = PanelNative & {
   /** The <Tab> this panel belongs to. */
   value: string;
   children: ComponentChildren;
@@ -205,17 +216,17 @@ export type TabPanelProps = {
    *  must survive a switch, or a scroll position. By default it is removed. */
   keepMounted?: boolean;
   class?: string;
-  className?: string;
 };
 
-export function TabPanel({ value, children, keepMounted, class: extraClass, className }: TabPanelProps): JSX.Element {
+export function TabPanel({ value, children, keepMounted, class: extraClass, ...rest }: TabPanelProps): JSX.Element {
   const { selected, base } = useTabs('TabPanel');
   const on = value === selected;
   // The element stays even when hidden and empty, so every tab's aria-controls points at
   // something.
   return (
     <div
-      class={cx(extraClass, className)}
+      {...rest}
+      class={cx(extraClass)}
       role="tabpanel"
       id={panelId(base, value)}
       aria-labelledby={tabId(base, value)}

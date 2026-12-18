@@ -17,7 +17,6 @@ type CommonProps = NativeProps & {
   onChange: (checked: boolean) => void;
   /** Extra classes, on the label when there is one, else on the switch. */
   class?: string;
-  className?: string;
 };
 
 type LabelledProps = { children: ComponentChildren };
@@ -25,8 +24,8 @@ type StandaloneProps = { children?: undefined; 'aria-label': string };
 
 export type SwitchProps = CommonProps & (LabelledProps | StandaloneProps);
 
-export function Switch({ checked, onChange, children, class: extraClass, className, ...rest }: SwitchProps): JSX.Element {
-  const extra = cx(extraClass, className);
+export function Switch({ checked, onChange, children, class: extraClass, ...rest }: SwitchProps): JSX.Element {
+  const extra = cx(extraClass);
   const control = (
     <input
       {...rest}
@@ -40,7 +39,7 @@ export function Switch({ checked, onChange, children, class: extraClass, classNa
 
   if (!children) return control;
   return (
-    <label class={cx('b-check', extra)}>
+    <label class={cx('b-choice', extra)}>
       {control}
       <span>{children}</span>
     </label>

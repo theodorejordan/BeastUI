@@ -15,7 +15,7 @@ for (const entry of browserslist(undefined, { path: import.meta.dirname })) {
 }
 
 export default defineConfig({
-  entry: ['src/index.ts', 'src/button.tsx'],
+  entry: ['src/index.ts'],
   format: 'esm',
   platform: 'browser',
   target: [...lowest].map(([browser, version]) => `${browser}${version}`),

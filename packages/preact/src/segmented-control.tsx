@@ -29,7 +29,6 @@ export type SegmentedControlProps<T extends string> = {
   name?: string;
   /** Extra classes, after `b-seg`. */
   class?: string;
-  className?: string;
 };
 
 export function SegmentedControl<T extends string>({
@@ -40,7 +39,6 @@ export function SegmentedControl<T extends string>({
   name,
   size = 'default',
   class: extraClass,
-  className,
 }: SegmentedControlProps<T>): JSX.Element {
   const generated = useId();
   const root = useRef<HTMLDivElement>(null);
@@ -86,7 +84,7 @@ export function SegmentedControl<T extends string>({
   }, [value, options]);
 
   return (
-    <div ref={root} class={cx('b-seg', extraClass, className)} role="radiogroup" aria-label={label} data-size={size === 'small' ? 'small' : undefined}>
+    <div ref={root} class={cx('b-seg', extraClass)} role="radiogroup" aria-label={label} data-size={size === 'small' ? 'small' : undefined}>
       {options.map((option) => (
         <label key={option.value}>
           <input
@@ -103,7 +101,7 @@ export function SegmentedControl<T extends string>({
           <span>{option.label}</span>
         </label>
       ))}
-      <span class="b-seg__thumb" aria-hidden="true" />
+      <span class="b-seg-thumb" aria-hidden="true" />
     </div>
   );
 }

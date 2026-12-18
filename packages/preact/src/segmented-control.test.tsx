@@ -80,7 +80,7 @@ describe('SegmentedControl', () => {
     // before each read (data-jump), so the box read is where the thumb lands, not mid-way.
     const onOption = (label: HTMLLabelElement): void => {
       group().dataset.jump = '';
-      const thumb = root.querySelector('.b-seg__thumb')!.getBoundingClientRect();
+      const thumb = root.querySelector('.b-seg-thumb')!.getBoundingClientRect();
       const option = label.getBoundingClientRect();
       expect(thumb.left).toBeCloseTo(option.left, 2);
       expect(thumb.width).toBeCloseTo(option.width, 2);

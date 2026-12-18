@@ -34,9 +34,9 @@ describe('Button', () => {
     expect(button.getBoundingClientRect().height).toBeLessThan(control);
   });
 
-  it('keeps extra classes after b-btn, in both spellings', () => {
+  it('keeps extra classes after b-btn', () => {
     const button = mount(
-      <Button class="one" className="two">
+      <Button class="one two">
         Save
       </Button>,
     );

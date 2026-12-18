@@ -3,10 +3,10 @@
  * A list with no items, a search with no results, a panel whose request failed.
  *
  * <div class="b-empty">
- *   <div class="b-empty__media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true">…</svg></div>
- *   <p class="b-empty__title">No results</p>
- *   <p class="b-empty__description">Nothing matches "budg". Check the spelling or clear the filter.</p>
- *   <div class="b-empty__actions"><button class="b-btn" type="button">Clear filter</button></div>
+ *   <div class="b-empty-media"><svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true">…</svg></div>
+ *   <p class="b-empty-title">No results</p>
+ *   <p class="b-empty-description">Nothing matches "budg". Check the spelling or clear the filter.</p>
+ *   <div class="b-empty-actions"><button class="b-btn" type="button">Clear filter</button></div>
  * </div>
  *
  * After shadcn/ui's Empty and Linear's empty views: one small icon tile, a title, one or two
@@ -42,7 +42,7 @@
     }
   }
 
-  .b-empty__media {
+  .b-empty-media {
     display: grid;
     place-items: center;
     inline-size: calc(var(--b-size-glyph) + 2 * var(--b-space-3));
@@ -52,25 +52,25 @@
     background: color-mix(in srgb, currentColor 8%, transparent);
   }
 
-  .b-empty__title,
-  .b-empty__description {
+  .b-empty-title,
+  .b-empty-description {
     margin: 0;
     max-inline-size: 40ch;
     text-wrap: balance;
   }
 
-  .b-empty__title {
+  .b-empty-title {
     font: var(--b-font-weight-medium) var(--b-font-size-2) / var(--b-font-line-height-2) var(--b-font-family-ui);
   }
 
-  .b-empty__description {
+  .b-empty-description {
     margin-block-start: var(--b-space-1);
     color: var(--b-color-text-muted);
     font: var(--b-font-weight-regular) var(--b-font-size-1) / var(--b-font-line-height-1) var(--b-font-family-ui);
     text-wrap: pretty;
   }
 
-  .b-empty__actions {
+  .b-empty-actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -79,7 +79,7 @@
     margin-block-start: var(--b-space-4);
   }
 
-  .b-empty[data-tone='danger'] :is(.b-empty__media, .b-empty__title) {
+  .b-empty[data-tone='danger'] :is(.b-empty-media, .b-empty-title) {
     color: var(--b-color-danger);
   }
 }

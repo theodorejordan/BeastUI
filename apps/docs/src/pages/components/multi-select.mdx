@@ -16,10 +16,10 @@ export const components = { pre: Pre };
 
 <Demo html={`
 <div class="b-field">
-<label class="b-field__label" id="f-label" for="f">Export as</label>
+<label class="b-field-label" id="f-label" for="f">Export as</label>
 <button class="b-select" type="button" id="f" aria-haspopup="listbox" aria-expanded="false" aria-controls="f-list" aria-labelledby="f-label f-value" popovertarget="f-list">
 <span id="f-value" hidden>PDF, CSV, Excel workbook</span>
-<span class="b-select__text" aria-hidden="true"><span class="b-select__value">PDF, CSV</span><span class="b-select__more">+1</span></span>
+<span class="b-select-text" aria-hidden="true"><span class="b-select-value">PDF, CSV</span><span class="b-select-more">+1</span></span>
 </button>
 <div class="b-listbox" id="f-list" role="listbox" aria-multiselectable="true" aria-labelledby="f-label" popover="auto">
 <div class="b-listbox-group" role="group" aria-labelledby="f-docs">
@@ -34,7 +34,7 @@ export const components = { pre: Pre };
 <div class="b-listbox-option" role="option" tabindex="-1" aria-selected="false" aria-disabled="true"><span class="b-listbox-check" aria-hidden="true"></span>JSON</div>
 </div>
 </div>
-<p class="b-field__hint" id="f-hint">3 files per export.</p>
+<p class="b-field-hint" id="f-hint">3 files per export.</p>
 </div>
 `} preact={`
 <Field label="Export as" hint="3 files per export.">
@@ -71,16 +71,16 @@ For several values out of a known list too long to show at once: export formats,
 
 <Demo html={`
 <div class="b-field">
-<label class="b-field__label" id="t-label" for="t">File types</label>
+<label class="b-field-label" id="t-label" for="t">File types</label>
 <button class="b-select" type="button" id="t" aria-haspopup="listbox" aria-expanded="false" aria-controls="t-list" aria-labelledby="t-label" aria-invalid="true" aria-describedby="t-error" popovertarget="t-list">
-<span class="b-select__text"><span class="b-select__placeholder">Choose file types</span></span>
+<span class="b-select-text"><span class="b-select-placeholder">Choose file types</span></span>
 </button>
 <div class="b-listbox" id="t-list" role="listbox" aria-multiselectable="true" aria-labelledby="t-label" popover="auto">
 <div class="b-listbox-option" role="option" tabindex="-1" aria-selected="false"><span class="b-listbox-check" aria-hidden="true"></span>Images</div>
 <div class="b-listbox-option" role="option" tabindex="-1" aria-selected="false"><span class="b-listbox-check" aria-hidden="true"></span>Videos</div>
 <div class="b-listbox-option" role="option" tabindex="-1" aria-selected="false"><span class="b-listbox-check" aria-hidden="true"></span>Audio</div>
 </div>
-<p class="b-field__error" id="t-error">Choose at least one file type.</p>
+<p class="b-field-error" id="t-error">Choose at least one file type.</p>
 </div>
 `} preact={`
 <Field label="File types" error="Choose at least one file type.">
@@ -103,11 +103,11 @@ The `Field`'s `error` marks the box invalid. It stays written out under the box,
 
 <Demo html={`
 <div class="b-field" style="width: min(100%, 280px)">
-  <label class="b-field__label" id="langs-label" for="langs">Languages</label>
+  <label class="b-field-label" id="langs-label" for="langs">Languages</label>
   <button class="b-select" type="button" id="langs" aria-haspopup="listbox" aria-expanded="false"
           aria-labelledby="langs-label langs-value" disabled>
     <span id="langs-value" hidden>English, French</span>
-    <span class="b-select__text" aria-hidden="true"><span class="b-select__value">English, French</span></span>
+    <span class="b-select-text" aria-hidden="true"><span class="b-select-value">English, French</span></span>
   </button>
 </div>
 `} preact={`
@@ -161,8 +161,8 @@ A disabled option stays in the list, faded, so the user sees it exists. The keys
 | Markup | Effect |
 |---|---|
 | `<button class="b-select" aria-haspopup="listbox">` | The select's box, with its chevron, hover, focus line and invalid red. |
-| `.b-select__text` > `.b-select__value` + `.b-select__more` | The chosen labels, cut with an ellipsis, then “+2” in muted ink. |
-| `.b-select__placeholder` | The placeholder, in muted ink. |
+| `.b-select-text` > `.b-select-value` + `.b-select-more` | The chosen labels, cut with an ellipsis, then “+2” in muted ink. |
+| `.b-select-placeholder` | The placeholder, in muted ink. |
 | `aria-expanded="true"` on the box | Keeps the focus line while the list is open. |
 | `<div class="b-listbox" role="listbox" aria-multiselectable="true" popover="auto">` | The list: the menu's box, rows one control high. |
 | `.b-listbox-option` `role="option"` `aria-selected` | A row. `aria-selected="true"` fills its check box. |
@@ -171,11 +171,11 @@ A disabled option stays in the list, faded, so the user sees it exists. The keys
 | `aria-disabled="true"` on an option | Faded, the `not-allowed` cursor. |
 
 ```html
-<label class="b-field__label" id="f-label" for="f">Export as</label>
+<label class="b-field-label" id="f-label" for="f">Export as</label>
 <button class="b-select" type="button" id="f" aria-haspopup="listbox" aria-expanded="false"
         aria-controls="f-list" aria-labelledby="f-label f-value" popovertarget="f-list">
   <span id="f-value" hidden>PDF, CSV</span>
-  <span class="b-select__text" aria-hidden="true"><span class="b-select__value">PDF, CSV</span></span>
+  <span class="b-select-text" aria-hidden="true"><span class="b-select-value">PDF, CSV</span></span>
 </button>
 <div class="b-listbox" id="f-list" role="listbox" aria-multiselectable="true" aria-labelledby="f-label" popover="auto">
   <div class="b-listbox-option" role="option" tabindex="-1" aria-selected="true">

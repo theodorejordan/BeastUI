@@ -3,9 +3,9 @@
  * (volume, opacity, zoom, a threshold).
  *
  * <div class="b-field">
- *   <div class="b-field__head">
- *     <label class="b-field__label" for="quality">Image quality</label>
- *     <output class="b-field__value" for="quality">80%</output>
+ *   <div class="b-field-head">
+ *     <label class="b-field-label" for="quality">Image quality</label>
+ *     <output class="b-field-value" for="quality">80%</output>
  *   </div>
  *   <input class="b-slider" id="quality" type="range" min="0" max="100" step="5" value="80"
  *          style="--b-slider-value: 0.8" />
@@ -27,7 +27,7 @@
 @import '../layers.css';
 
 @layer beast.components {
-  .b-field__head {
+  .b-field-head {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
@@ -35,13 +35,13 @@
     align-self: stretch;
     margin-block-end: var(--b-gap-field);
 
-    & > .b-field__label {
+    & > .b-field-label {
       margin-block-end: 0;
     }
   }
 
   /* The value, written: tabular figures, so it doesn't jitter while the thumb moves. */
-  .b-field__value {
+  .b-field-value {
     color: var(--b-color-text);
     font: var(--b-font-weight-regular) var(--b-font-size-1) / var(--b-font-line-height-1) var(--b-font-family-num);
     font-variant-numeric: tabular-nums;
@@ -83,7 +83,7 @@
     }
     /* Under a label row, the input rises by its own air above the thumb: the thumb sits the
        field's gap under the label, like any control, and the whole height stays the target. */
-    .b-field__head + & {
+    .b-field-head + & {
       margin-block-start: calc((var(--b-slider-thumb-h) - var(--b-size-control)) / 2);
     }
     &:dir(rtl) {

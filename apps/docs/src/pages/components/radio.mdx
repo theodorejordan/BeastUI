@@ -16,27 +16,27 @@ export const components = { pre: Pre };
 
 <Demo html={`
 <fieldset class="b-radio-group">
-<legend class="b-field__label">Export as</legend>
-<label class="b-check">
+<legend class="b-field-label">Export as</legend>
+<label class="b-choice">
 <input class="b-radio" type="radio" name="format" value="pdf" checked />
 <span>PDF, one page per sheet</span>
 </label>
-<label class="b-check">
+<label class="b-choice">
 <input class="b-radio" type="radio" name="format" value="csv" />
 <span>CSV, the first sheet only</span>
 </label>
-<label class="b-check">
+<label class="b-choice">
 <input class="b-radio" type="radio" name="format" value="xlsx" />
 <span>Excel workbook</span>
 </label>
 </fieldset>
 <fieldset class="b-radio-group" data-orientation="horizontal">
-<legend class="b-field__label">Page size</legend>
-<label class="b-check">
+<legend class="b-field-label">Page size</legend>
+<label class="b-choice">
 <input class="b-radio" type="radio" name="size" value="a4" checked />
 <span>A4</span>
 </label>
-<label class="b-check">
+<label class="b-choice">
 <input class="b-radio" type="radio" name="size" value="letter" />
 <span>Letter</span>
 </label>
@@ -80,12 +80,12 @@ The default. A long label wraps; the circle stays on the first line.
 
 <Demo html={`
 <fieldset class="b-radio-group">
-  <legend class="b-field__label">Who can open the link</legend>
-  <label class="b-check">
+  <legend class="b-field-label">Who can open the link</legend>
+  <label class="b-choice">
     <input class="b-radio" type="radio" name="access" value="team" checked />
     <span>People in your team</span>
   </label>
-  <label class="b-check">
+  <label class="b-choice">
     <input class="b-radio" type="radio" name="access" value="anyone" />
     <span>Anyone with the link, including people outside your team who were sent it</span>
   </label>
@@ -108,12 +108,12 @@ For two or three short options.
 
 <Demo html={`
 <fieldset class="b-radio-group" data-orientation="horizontal">
-  <legend class="b-field__label">Page size</legend>
-  <label class="b-check">
+  <legend class="b-field-label">Page size</legend>
+  <label class="b-choice">
     <input class="b-radio" type="radio" name="size" value="a4" checked />
     <span>A4</span>
   </label>
-  <label class="b-check">
+  <label class="b-choice">
     <input class="b-radio" type="radio" name="size" value="letter" />
     <span>Letter</span>
   </label>
@@ -137,12 +137,12 @@ For two or three short options.
 
 <Demo html={`
 <fieldset class="b-radio-group" disabled>
-  <legend class="b-field__label">Export as</legend>
-  <label class="b-check">
+  <legend class="b-field-label">Export as</legend>
+  <label class="b-choice">
     <input class="b-radio" type="radio" name="format-off" value="pdf" checked />
     <span>PDF</span>
   </label>
-  <label class="b-check">
+  <label class="b-choice">
     <input class="b-radio" type="radio" name="format-off" value="csv" />
     <span>CSV</span>
   </label>
@@ -170,9 +170,9 @@ For two or three short options.
 
 | Markup | Effect |
 |---|---|
-| `<fieldset class="b-radio-group">` + `<legend class="b-field__label">` | The group and its name, the label 8px above the options. |
+| `<fieldset class="b-radio-group">` + `<legend class="b-field-label">` | The group and its name, the label 8px above the options. |
 | `<input class="b-radio" type="radio">` | The 16px circle. |
-| `<label class="b-check">` around the radio and a `<span>` | The label row, as for the checkbox. |
+| `<label class="b-choice">` around the radio and a `<span>` | The label row, as for the checkbox. |
 | `checked` | An ink disc with a dot. |
 | `data-orientation="horizontal"` on the fieldset | Options side by side, 16px apart. |
 | `disabled` on the fieldset or a radio | The group, or the option, fades. |

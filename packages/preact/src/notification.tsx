@@ -162,7 +162,7 @@ export function Notifications({
     for (const item of visible) {
       if (before.get(item.id) === item) continue;
       const box = list.current?.querySelector(`[data-id="${CSS.escape(item.id)}"]`);
-      const text = [textOf(box?.querySelector('.b-alert__title') ?? null), textOf(box?.querySelector('.b-alert__description') ?? null)]
+      const text = [textOf(box?.querySelector('.b-alert-title') ?? null), textOf(box?.querySelector('.b-alert-description') ?? null)]
         .filter(Boolean)
         .join('. ');
       const into = item.tone === 'danger' ? urgent.current : polite.current;
@@ -191,7 +191,7 @@ export function Notifications({
       const rest = live.filter((n) => n !== el);
       const next = rest[at] ?? rest[at - 1];
       const back = cameFrom.current?.isConnected ? cameFrom.current : null;
-      (next?.querySelector<HTMLElement>('.b-alert__close') ?? back)?.focus();
+      (next?.querySelector<HTMLElement>('.b-alert-close') ?? back)?.focus();
     }
     dismiss(id);
   };
@@ -230,7 +230,7 @@ export function Notifications({
     <>
       <ol
         ref={list}
-        class="b-notifications__list"
+        class="b-notifications-list"
         tabIndex={-1}
         onPointerEnter={() => setHover(true)}
         onPointerLeave={() => setHover(false)}
@@ -259,8 +259,8 @@ export function Notifications({
           />
         ))}
       </ol>
-      <div ref={polite} class="b-notifications__announce" role="status" />
-      <div ref={urgent} class="b-notifications__announce" role="alert" />
+      <div ref={polite} class="b-notifications-announce" role="status" />
+      <div ref={urgent} class="b-notifications-announce" role="alert" />
     </>,
     region,
   );

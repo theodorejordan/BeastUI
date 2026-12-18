@@ -19,7 +19,7 @@
  * The button gets the ARIA attributes and popovertarget (cloneElement, no wrapper). The menu is
  * rendered right after it, so it inherits a data-theme set on an ancestor.
  */
-import type { ComponentChildren, JSX, VNode } from 'preact';
+import type { ButtonHTMLAttributes, ComponentChildren, HTMLAttributes, JSX, VNode } from 'preact';
 import { cloneElement, createContext } from 'preact';
 import { useContext, useId, useRef } from 'preact/hooks';
 import { chain, hide, useFloating, type Align, type Side } from './floating';
@@ -31,7 +31,13 @@ const MenuContext = createContext<{ close: () => void } | null>(null);
 const items = (box: HTMLElement): HTMLElement[] =>
   Array.from(box.querySelectorAll<HTMLElement>('[role="menuitem"]:not([aria-disabled="true"])'));
 
-export type MenuProps = {
+/** Passed through to the menu's own box: data-*, aria-*, and an `id` of your own. */
+type MenuNative = Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'class' | 'className' | 'role' | 'children' | 'popover' | 'tabIndex' | 'onKeyDown' | 'aria-labelledby'
+>;
+
+export type MenuProps = MenuNative & {
   /** One button. It keeps its own handlers. */
   trigger: VNode<any>;
   /** MenuItem, MenuSeparator, MenuGroup. */
@@ -44,11 +50,19 @@ export type MenuProps = {
   onOpenChange?: (open: boolean) => void;
 };
 
-export function Menu({ trigger, children, side = 'bottom', align = 'start', onOpenChange }: MenuProps): JSX.Element {
+export function Menu({
+  trigger,
+  children,
+  side = 'bottom',
+  align = 'start',
+  onOpenChange,
+  id,
+  ...rest
+}: MenuProps): JSX.Element {
   const props = trigger.props as Record<string, any>;
   const auto = useId();
   const triggerId: string = props.id ?? `${auto}-trigger`;
-  const menuId = `${auto}-menu`;
+  const menuId = id ?? `${auto}-menu`;
   // Where focus lands when it opens: the menu itself after a click, an item after a key.
   const start = useRef<'menu' | 'first' | 'last'>('first');
 
@@ -101,6 +115,7 @@ export function Menu({ trigger, children, side = 'bottom', align = 'start', onOp
     <>
       {button}
       <div
+        {...rest}
         ref={box}
         id={menuId}
         class="b-menu"
@@ -116,7 +131,12 @@ export function Menu({ trigger, children, side = 'bottom', align = 'start', onOp
   );
 }
 
-export type MenuItemProps = {
+type ItemNative = Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  'class' | 'className' | 'role' | 'type' | 'children' | 'disabled' | 'tabIndex' | 'onClick' | 'onPointerMove' | 'onPointerLeave'
+>;
+
+export type MenuItemProps = ItemNative & {
   /** Runs after the menu has closed, so a modal it opens takes the focus. */
   onSelect?: () => void;
   /** `danger`: an action that destroys or can't be undone. */
@@ -127,10 +147,11 @@ export type MenuItemProps = {
   children: ComponentChildren;
 };
 
-export function MenuItem({ onSelect, tone, disabled, children }: MenuItemProps): JSX.Element {
+export function MenuItem({ onSelect, tone, disabled, children, ...rest }: MenuItemProps): JSX.Element {
   const menu = useContext(MenuContext);
   return (
     <button
+      {...rest}
       type="button"
       class="b-menu-item"
       role="menuitem"
@@ -162,16 +183,18 @@ export function MenuSeparator(): JSX.Element {
   return <div class="b-menu-separator" role="separator" />;
 }
 
-export type MenuGroupProps = {
+type GroupNative = Omit<HTMLAttributes<HTMLDivElement>, 'class' | 'className' | 'role' | 'children' | 'aria-labelledby'>;
+
+export type MenuGroupProps = GroupNative & {
   /** The group's name, shown small and muted above its items, and read before them. */
   label: string;
   children: ComponentChildren;
 };
 
-export function MenuGroup({ label, children }: MenuGroupProps): JSX.Element {
+export function MenuGroup({ label, children, ...rest }: MenuGroupProps): JSX.Element {
   const id = useId();
   return (
-    <div class="b-menu-group" role="group" aria-labelledby={id}>
+    <div {...rest} class="b-menu-group" role="group" aria-labelledby={id}>
       <div class="b-menu-label" id={id}>
         {label}
       </div>

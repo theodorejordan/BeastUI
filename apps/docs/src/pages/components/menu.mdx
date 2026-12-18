@@ -116,6 +116,7 @@ import { Button, Menu, MenuGroup, MenuItem, MenuSeparator } from '@beastui/preac
 | `side` | `'bottom' \| 'top'` | `'bottom'` | The preferred side. It flips when there is no room. |
 | `align` | `'start' \| 'end' \| 'center'` | `'start'` | Which edge of the button it lines up with. `end` for a button at the end of a row. |
 | `onOpenChange` | `(open) => void` | | Called when it opens or closes, however that happened. |
+| `...rest` | | | Any other native attribute lands on the menu's box, not the button: `id`, `data-*`, `aria-*`. An `id` of your own names the box. |
 
 | `MenuItem` | Type | Default | |
 |---|---|---|---|
@@ -123,7 +124,9 @@ import { Button, Menu, MenuGroup, MenuItem, MenuSeparator } from '@beastui/preac
 | `tone` | `'danger'` | | An action that destroys or can't be undone. |
 | `disabled` | `boolean` | `false` | Faded, skipped by the keys, does nothing. |
 | `children` | | required | The text, with an optional leading `<svg class="b-icon">`. |
+| `...rest` | | | Any other native attribute lands on the item: `id`, `data-*` (a `data-test-*` for your tests), `aria-*`. What the component sets itself (role, ids it needs) wins. |
 
 | `MenuGroup` | Type | | |
 |---|---|---|---|
 | `label` | `string` | required | A heading for its items ("File", "Share"), shown small in capitals (lowercase in tool) and read before them. Not a file or person name: the capitals would change it. |
+| `...rest` | | | Any other native attribute lands on the group: `id`, `data-*`, `aria-*`. What the component sets itself wins. |

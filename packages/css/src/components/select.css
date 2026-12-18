@@ -103,7 +103,7 @@
     }
   }
 
-  .b-select__text {
+  .b-select-text {
     flex: 1;
     display: flex;
     gap: var(--b-gap-inline);
@@ -111,17 +111,17 @@
     overflow: hidden;
     white-space: nowrap;
   }
-  .b-select__value {
+  .b-select-value {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .b-select__more {
+  .b-select-more {
     flex: none;
     color: var(--b-color-text-muted);
     font-variant-numeric: tabular-nums;
   }
-  .b-select__placeholder {
+  .b-select-placeholder {
     overflow: hidden;
     text-overflow: ellipsis;
     color: var(--b-color-text-muted);
@@ -129,7 +129,7 @@
     text-transform: var(--b-case);
   }
   /* Hidden copies of the labels, measured to know how many fit. */
-  .b-select__measure {
+  .b-select-measure {
     position: absolute;
     visibility: hidden;
     white-space: pre;

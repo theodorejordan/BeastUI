@@ -1,7 +1,7 @@
 /*
  * Switch: a setting that applies at once (Sync over mobile data, Show hidden files).
  *
- * <label class="b-check">
+ * <label class="b-choice">
  *   <input class="b-switch" type="checkbox" role="switch" />
  *   <span>Show hidden files</span>
  * </label>
@@ -14,13 +14,13 @@
  * never has a "some" state.
  *
  * Foundations (docs/genesis.md): the checkbox's family. The track is one glyph high (16) and
- * one and three quarter glyphs wide (28): it sits on the 20px line of its label in the same .b-check row,
+ * one and three quarter glyphs wide (28): it sits on the 20px line of its label in the same .b-choice row,
  * --b-gap-choice from the text. The track is a pill in every theme, like the tag and the radio's
  * circle: its shape says what it is. The thumb sits 2px inside the line. Off = the checkbox's
  * empty box (card ground, strong line) with a strong-line thumb; on = the ink box, an on-ink
  * thumb at the far end. Hover = the line turns ink, as on every small choice.
  *
- * Needs checkbox.css (.b-check) when imported alone.
+ * Needs checkbox.css (.b-choice) when imported alone.
  */
 @import '../layers.css';
 
@@ -48,7 +48,7 @@
       background-color var(--b-duration-1) var(--b-easing-move),
       border-color var(--b-duration-1) var(--b-easing-move);
 
-    :not(.b-check) > & {
+    :not(.b-choice) > & {
       cursor: pointer;
     }
 
@@ -65,7 +65,7 @@
     }
 
     &:hover:not(:disabled),
-    .b-check:hover > &:not(:disabled) {
+    .b-choice:hover > &:not(:disabled) {
       border-color: var(--b-color-text);
 
       &::before {
@@ -88,14 +88,14 @@
     }
     /* On + hover keeps the on-ink thumb. */
     &:checked:hover:not(:disabled)::before,
-    .b-check:hover > &:checked:not(:disabled)::before {
+    .b-choice:hover > &:checked:not(:disabled)::before {
       background: var(--b-color-on-ink);
     }
 
     &:disabled {
       cursor: not-allowed;
     }
-    :not(.b-check) > &:disabled {
+    :not(.b-choice) > &:disabled {
       opacity: var(--b-opacity-disabled);
     }
   }

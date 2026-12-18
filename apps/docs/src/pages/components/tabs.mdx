@@ -136,7 +136,7 @@ The CSS draws the tabs; switching panels and the keyboard need a script. Without
 | `id` / `aria-controls` on the tab, `id` / `aria-labelledby` on the panel | Ties a tab to its panel, both ways. |
 | `disabled` on a tab | The tab fades. |
 | `role="tabpanel" tabindex="0"`, `hidden` when not selected | A panel. It has no class: its space and layout are the page's. |
-| `<span class="b-tabs__mark" aria-hidden="true">` + `data-mark` + `--b-tabs-x`, `--b-tabs-w` on the list | The sliding mark, placed by script. Without `data-mark`, the selected tab draws its own. |
+| `<span class="b-tabs-mark" aria-hidden="true">` + `data-mark` + `--b-tabs-x`, `--b-tabs-w` on the list | The sliding mark, placed by script. Without `data-mark`, the selected tab draws its own. |
 
 The list pulls itself out by 4px on each side (room for the focus ring, which a scrolling list would cut): the first tab's text lines up with the content under it.
 
@@ -191,3 +191,4 @@ To keep the selected tab in your own state (the address, a saved choice), pass `
 | `value` | `string` | required | The tab this panel belongs to. |
 | `keepMounted` | `boolean` | `false` | Keep the content while another tab is selected, hidden: what was typed in a form, a scroll position. By default it is removed. |
 | `class` | `string` | | Classes for the panel. |
+| `...rest` | | | Any other native attribute lands on the element of each part (`TabList`, `Tab`, `TabPanel`): `id`, `data-*` (a `data-test-*` for your tests), `aria-*`. What the component sets itself (role, ids it needs) wins. |

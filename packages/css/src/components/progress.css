@@ -3,7 +3,7 @@
  *
  * <div class="b-progress" role="progressbar" aria-label="Uploading" aria-valuemin="0"
  *      aria-valuemax="100" aria-valuenow="42" style="--b-progress-value: 42"></div>
- * <div class="b-progress" data-size="thin" role="progressbar" aria-label="Syncing"></div>
+ * <div class="b-progress" data-size="small" role="progressbar" aria-label="Syncing"></div>
  *
  * The ARIA says the state and the CSS reads it: no aria-valuenow = unknown length (MDN,
  * progressbar role), so the look can't contradict what a screen reader says. The fill's width
@@ -27,7 +27,7 @@
     border-radius: min(var(--b-radius-1) / 2, var(--b-progress-height) / 2);
     background: color-mix(in srgb, var(--b-color-text) 8%, transparent);
 
-    &[data-size='thin'] {
+    &[data-size='small'] {
       --b-progress-height: var(--b-line-bold);
     }
 

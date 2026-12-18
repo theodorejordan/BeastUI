@@ -16,27 +16,27 @@ export const components = { pre: Pre };
 
 <Demo html={`
 <div class="b-field">
-<label class="b-field__label" for="copies">Copies</label>
+<label class="b-field-label" for="copies">Copies</label>
 <span class="b-input b-number">
 <input id="copies" type="text" inputmode="numeric" autocomplete="off" value="2" aria-describedby="copies-hint" />
-<span class="b-number__steps">
-<button class="b-number__step" data-step="down" type="button" tabindex="-1" aria-label="Decrease" aria-controls="copies"></button>
-<button class="b-number__step" data-step="up" type="button" tabindex="-1" aria-label="Increase" aria-controls="copies"></button>
+<span class="b-number-steps">
+<button class="b-number-step" data-step="down" type="button" tabindex="-1" aria-label="Decrease" aria-controls="copies"></button>
+<button class="b-number-step" data-step="up" type="button" tabindex="-1" aria-label="Increase" aria-controls="copies"></button>
 </span>
 </span>
-<p class="b-field__hint" id="copies-hint">From 1 to 20.</p>
+<p class="b-field-hint" id="copies-hint">From 1 to 20.</p>
 </div>
 <div class="b-field">
-<label class="b-field__label" for="limit">Upload limit</label>
+<label class="b-field-label" for="limit">Upload limit</label>
 <span class="b-input b-number">
 <input id="limit" type="text" inputmode="numeric" autocomplete="off" value="25" aria-describedby="limit-unit limit-hint" />
-<span class="b-input__unit" id="limit-unit">MB</span>
-<span class="b-number__steps">
-<button class="b-number__step" data-step="down" type="button" tabindex="-1" aria-label="Decrease" aria-controls="limit"></button>
-<button class="b-number__step" data-step="up" type="button" tabindex="-1" aria-label="Increase" aria-controls="limit"></button>
+<span class="b-input-unit" id="limit-unit">MB</span>
+<span class="b-number-steps">
+<button class="b-number-step" data-step="down" type="button" tabindex="-1" aria-label="Decrease" aria-controls="limit"></button>
+<button class="b-number-step" data-step="up" type="button" tabindex="-1" aria-label="Increase" aria-controls="limit"></button>
 </span>
 </span>
-<p class="b-field__hint" id="limit-hint">Up to 1024 MB.</p>
+<p class="b-field-hint" id="limit-hint">Up to 1024 MB.</p>
 </div>
 `} preact={`
 <Field label="Copies" hint="From 1 to 20.">
@@ -63,15 +63,15 @@ The step's decimals are the value's: a step of `0.1` writes `1.5`, and the reade
 
 <Demo html={`
 <div class="b-field">
-<label class="b-field__label" for="spacing">Line spacing</label>
+<label class="b-field-label" for="spacing">Line spacing</label>
 <span class="b-input b-number">
 <input id="spacing" type="text" inputmode="decimal" autocomplete="off" value="1.5" aria-describedby="spacing-hint" />
-<span class="b-number__steps">
-<button class="b-number__step" data-step="down" type="button" tabindex="-1" aria-label="Decrease" aria-controls="spacing"></button>
-<button class="b-number__step" data-step="up" type="button" tabindex="-1" aria-label="Increase" aria-controls="spacing"></button>
+<span class="b-number-steps">
+<button class="b-number-step" data-step="down" type="button" tabindex="-1" aria-label="Decrease" aria-controls="spacing"></button>
+<button class="b-number-step" data-step="up" type="button" tabindex="-1" aria-label="Increase" aria-controls="spacing"></button>
 </span>
 </span>
-<p class="b-field__hint" id="spacing-hint">From 1 to 3.</p>
+<p class="b-field-hint" id="spacing-hint">From 1 to 3.</p>
 </div>
 `} preact={`
 <Field label="Line spacing" hint="From 1 to 3.">
@@ -83,12 +83,12 @@ The step's decimals are the value's: a step of `0.1` writes `1.5`, and the reade
 
 <Demo html={`
 <div class="b-field">
-<label class="b-field__label" for="copies-off">Copies</label>
+<label class="b-field-label" for="copies-off">Copies</label>
 <span class="b-input b-number">
 <input id="copies-off" type="text" inputmode="numeric" autocomplete="off" value="2" disabled />
-<span class="b-number__steps">
-<button class="b-number__step" data-step="down" type="button" tabindex="-1" aria-label="Decrease" aria-controls="copies-off" disabled></button>
-<button class="b-number__step" data-step="up" type="button" tabindex="-1" aria-label="Increase" aria-controls="copies-off" disabled></button>
+<span class="b-number-steps">
+<button class="b-number-step" data-step="down" type="button" tabindex="-1" aria-label="Decrease" aria-controls="copies-off" disabled></button>
+<button class="b-number-step" data-step="up" type="button" tabindex="-1" aria-label="Increase" aria-controls="copies-off" disabled></button>
 </span>
 </span>
 </div>
@@ -123,24 +123,24 @@ The box takes a number without a script; − and + need one (`NumberInput`, or y
 
 ```html
 <div class="b-field">
-  <label class="b-field__label" for="copies">Copies</label>
+  <label class="b-field-label" for="copies">Copies</label>
   <span class="b-input b-number">
     <input id="copies" type="text" inputmode="numeric" autocomplete="off" value="2" aria-describedby="copies-hint" />
-    <span class="b-number__steps">
-      <button class="b-number__step" data-step="down" type="button" tabindex="-1" aria-label="Decrease" aria-controls="copies"></button>
-      <button class="b-number__step" data-step="up" type="button" tabindex="-1" aria-label="Increase" aria-controls="copies"></button>
+    <span class="b-number-steps">
+      <button class="b-number-step" data-step="down" type="button" tabindex="-1" aria-label="Decrease" aria-controls="copies"></button>
+      <button class="b-number-step" data-step="up" type="button" tabindex="-1" aria-label="Increase" aria-controls="copies"></button>
     </span>
   </span>
-  <p class="b-field__hint" id="copies-hint">From 1 to 20.</p>
+  <p class="b-field-hint" id="copies-hint">From 1 to 20.</p>
 </div>
 ```
 
 | Markup | Effect |
 |---|---|
 | `class="b-input b-number"` on a `<span>` around the input | The field's box, room for the buttons. |
-| `class="b-input__unit"` after the input | A unit, inside the box. |
-| `class="b-number__steps"` | The two buttons, side by side at the end. |
-| `class="b-number__step"` + `data-step="down"` / `"up"` | A − or a +, drawn by the CSS. |
+| `class="b-input-unit"` after the input | A unit, inside the box. |
+| `class="b-number-steps"` | The two buttons, side by side at the end. |
+| `class="b-number-step"` + `data-step="down"` / `"up"` | A − or a +, drawn by the CSS. |
 | `disabled` on a step | That way is closed (a bound). |
 
 ## In Preact

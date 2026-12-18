@@ -17,19 +17,19 @@ export const components = { pre: Pre };
 The first box shows a dash when some files are picked but not all.
 
 <Demo html={`
-<label class="b-check">
+<label class="b-choice">
 <input class="b-checkbox" type="checkbox" />
 <span>All files</span>
 </label>
-<label class="b-check">
+<label class="b-choice">
 <input class="b-checkbox" type="checkbox" />
 <span>Report.pdf</span>
 </label>
-<label class="b-check">
+<label class="b-choice">
 <input class="b-checkbox" type="checkbox" checked />
 <span>Budget.xlsx</span>
 </label>
-<label class="b-check">
+<label class="b-choice">
 <input class="b-checkbox" type="checkbox" />
 <span>Slides.pdf</span>
 </label>
@@ -62,7 +62,7 @@ For an option that takes effect when the form is saved, or to select rows.
 The whole label is the target. A long label wraps; the box stays on the first line.
 
 <Demo html={`
-<label class="b-check">
+<label class="b-choice">
   <input class="b-checkbox" type="checkbox" checked />
   <span>Email me when someone comments on a file I shared (at most once a day)</span>
 </label>
@@ -87,7 +87,7 @@ Without a visible label, the box needs `aria-label`.
 ### Disabled
 
 <Demo html={`
-<label class="b-check">
+<label class="b-choice">
   <input class="b-checkbox" type="checkbox" disabled />
   <span>Keep the original files</span>
 </label>
@@ -108,7 +108,7 @@ Without a visible label, the box needs `aria-label`.
 | Markup | Effect |
 |---|---|
 | `<input class="b-checkbox" type="checkbox">` | The 16px box. |
-| `<label class="b-check">` around the box and a `<span>` | The label row, 8px from the box. |
+| `<label class="b-choice">` around the box and a `<span>` | The label row, 8px from the box. |
 | `checked` / `:indeterminate` | An ink box with a tick / a dash. |
 | `disabled` | The box (and its label) fade. |
 

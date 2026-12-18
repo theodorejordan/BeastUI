@@ -61,7 +61,6 @@ export type MultiSelectProps<T extends string> = {
   'aria-invalid'?: boolean | 'true' | 'false';
   /** Extra classes, on the box (`b-select`). */
   class?: string;
-  className?: string;
 };
 
 const isGroup = <T extends string>(o: MultiSelectOption<T> | MultiSelectGroup<T>): o is MultiSelectGroup<T> =>
@@ -83,7 +82,6 @@ export function MultiSelect<T extends string>({
   'aria-describedby': describedBy,
   'aria-invalid': invalid,
   class: extraClass,
-  className,
 }: MultiSelectProps<T>): JSX.Element {
   const field = useContext(FieldContext);
   const auto = useId();
@@ -213,7 +211,7 @@ export function MultiSelect<T extends string>({
       <button
         type="button"
         id={triggerId}
-        class={cx('b-select', extraClass, className)}
+        class={cx('b-select', extraClass)}
         disabled={disabled}
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -234,17 +232,17 @@ export function MultiSelect<T extends string>({
         <span id={valueId} hidden>
           {labels.length ? labels.join(', ') : (placeholder ?? '')}
         </span>
-        <span class="b-select__text" ref={area} aria-hidden="true">
+        <span class="b-select-text" ref={area} aria-hidden="true">
           {labels.length ? (
             <>
-              <span class="b-select__value">{shown.join(', ')}</span>
-              {rest > 0 && <span class="b-select__more">+{rest}</span>}
+              <span class="b-select-value">{shown.join(', ')}</span>
+              {rest > 0 && <span class="b-select-more">+{rest}</span>}
             </>
           ) : (
-            <span class="b-select__placeholder">{placeholder}</span>
+            <span class="b-select-placeholder">{placeholder}</span>
           )}
         </span>
-        <span class="b-select__measure" ref={measure} aria-hidden="true">
+        <span class="b-select-measure" ref={measure} aria-hidden="true">
           <span>, </span>
           <span>+{Math.max(labels.length - 1, 0)}</span>
           {labels.map((label) => (

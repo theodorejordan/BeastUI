@@ -1,7 +1,7 @@
 /*
  * Checkbox: a native <input type="checkbox">, drawn by BeastUI.
  *
- * <label class="b-check">
+ * <label class="b-choice">
  *   <input class="b-checkbox" type="checkbox" />
  *   <span>Email me when someone comments</span>
  * </label>
@@ -14,7 +14,7 @@
  * could reach (MDN, appearance). "Some but not all" is the indeterminate state: a DOM property
  * with no HTML attribute, set by script (@beastui/preact's Checkbox does it).
  *
- * .b-check is the label row of every small choice: the checkbox, the radio and the switch.
+ * .b-choice is the label row of every small choice: the checkbox, the radio and the switch.
  *
  * Foundations (docs/genesis.md): the box takes the 16px glyph slot, radius --b-radius-check,
  * and sits centred on the 20px line of its label, --b-gap-choice from it. In a form the whole
@@ -23,7 +23,7 @@
 @import '../layers.css';
 
 @layer beast.components {
-  .b-check {
+  .b-choice {
     display: inline-flex;
     align-items: flex-start;
     gap: var(--b-gap-choice);
@@ -64,7 +64,7 @@
       border-color var(--b-duration-1) var(--b-easing-move);
 
     /* Standalone (in a table), the pointer is set here; in a label, the label sets it. */
-    :not(.b-check) > & {
+    :not(.b-choice) > & {
       cursor: pointer;
     }
 
@@ -79,7 +79,7 @@
     }
 
     &:hover:not(:disabled),
-    .b-check:hover > &:not(:disabled) {
+    .b-choice:hover > &:not(:disabled) {
       border-color: var(--b-color-text);
     }
 
@@ -99,7 +99,7 @@
     &:disabled {
       cursor: not-allowed;
     }
-    :not(.b-check) > &:disabled {
+    :not(.b-choice) > &:disabled {
       opacity: var(--b-opacity-disabled);
     }
   }

@@ -34,7 +34,6 @@ export type AlertProps = NativeProps & {
   /** The message. */
   children?: ComponentChildren;
   class?: string;
-  className?: string;
 };
 
 const glyph = (d: JSX.Element): JSX.Element => (
@@ -71,24 +70,23 @@ export function Alert({
   dismissLabel = 'Dismiss',
   children,
   class: extraClass,
-  className,
   ...rest
 }: AlertProps): JSX.Element {
   const shown = icon === undefined ? ICONS[tone]() : icon;
   return (
     <div
       {...rest}
-      class={cx('b-alert', extraClass, className)}
+      class={cx('b-alert', extraClass)}
       data-tone={tone === 'neutral' ? undefined : tone}
     >
-      {shown !== false && <span class="b-alert__icon">{shown}</span>}
-      <div class="b-alert__content">
-        {title !== undefined && <p class="b-alert__title">{title}</p>}
-        {children !== undefined && <div class="b-alert__description">{children}</div>}
-        {actions !== undefined && <div class="b-alert__actions">{actions}</div>}
+      {shown !== false && <span class="b-alert-icon">{shown}</span>}
+      <div class="b-alert-content">
+        {title !== undefined && <p class="b-alert-title">{title}</p>}
+        {children !== undefined && <div class="b-alert-description">{children}</div>}
+        {actions !== undefined && <div class="b-alert-actions">{actions}</div>}
       </div>
       {onDismiss && (
-        <Button class="b-alert__close" variant="quiet" iconOnly aria-label={dismissLabel} onClick={onDismiss}>
+        <Button class="b-alert-close" variant="quiet" iconOnly aria-label={dismissLabel} onClick={onDismiss}>
           <CloseIcon />
         </Button>
       )}
