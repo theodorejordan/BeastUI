@@ -13,6 +13,7 @@
     "typecheck": "pnpm --recursive run typecheck",
     "test": "pnpm --recursive --filter './packages/*' run test",
     "test:e2e": "pnpm --filter docs test:e2e",
+    "check:fast": "pnpm typecheck && pnpm test",
     "check:packages": "node scripts/check-packages.mjs",
     "changeset": "changeset",
     "release": "changeset publish"
