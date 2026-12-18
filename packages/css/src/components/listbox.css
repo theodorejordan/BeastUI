@@ -23,28 +23,18 @@
  * checkbox's (checkbox.css): the glyph slot, --b-radius-check, an ink fill and tick when on.
  */
 @import '../layers.css';
+@import '../popup.css';
 
 @layer beast.components {
+  /* The box itself (position, line, ground, fade) is popup.css's, shared with the popover. */
   .b-listbox {
-    /* Undo the popover's UA box (centred, bordered, canvas colours); the script sets top/left. */
-    position: fixed;
-    inset: auto;
-    margin: 0;
-    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     gap: var(--b-gap-row);
     min-inline-size: var(--b-width-menu);
     max-inline-size: calc(100vw - 2 * var(--b-space-2));
     max-block-size: calc(100svh - 2 * var(--b-space-2));
-    overflow-y: auto;
-    overscroll-behavior: contain;
     padding: var(--b-inset-nested);
-    border: var(--b-line-hair) solid var(--b-color-border-strong);
-    border-radius: var(--b-radius-control);
-    background: var(--b-color-surface-raised);
-    color: var(--b-color-text);
-    font: var(--b-font-weight-regular) var(--b-font-size-2) / var(--b-font-line-height-2) var(--b-font-family-ui);
     /* The options are the user's data: they keep their case, in every theme. */
 
     &:not(:popover-open) {
@@ -156,27 +146,6 @@
   }
   .b-listbox > .b-listbox-group:first-child > .b-listbox-label {
     padding-block-start: var(--b-space-1-5);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .b-listbox {
-      transition:
-        opacity var(--b-duration-1) var(--b-easing-enter),
-        display var(--b-duration-1) allow-discrete,
-        overlay var(--b-duration-1) allow-discrete;
-
-      &:not(:popover-open) {
-        opacity: 0;
-      }
-
-      &:popover-open {
-        opacity: 1;
-
-        @starting-style {
-          opacity: 0;
-        }
-      }
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {

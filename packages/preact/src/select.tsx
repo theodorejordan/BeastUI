@@ -7,8 +7,7 @@
  * Select or Menu? A select holds a value the form sends; a menu runs an action.
  */
 import type { ComponentChildren, JSX, SelectHTMLAttributes } from 'preact';
-import { useContext, useId } from 'preact/hooks';
-import { FieldContext } from './field';
+import { useFieldControl } from './field';
 import { cx } from './cx';
 
 export type SelectOption<T extends string> = {
@@ -49,16 +48,15 @@ export function Select<T extends string>({
   className,
   ...rest
 }: SelectProps<T>): JSX.Element {
-  const field = useContext(FieldContext);
-  const ownId = useId();
+  const control = useFieldControl({ id, describedBy: describedBy as string | undefined, invalid });
   return (
     <span class={cx('b-select', extraClass, className)}>
       <select
         {...rest}
-        id={id ?? field?.id ?? ownId}
+        id={control.id}
         value={value}
-        aria-describedby={cx(field?.describedBy, describedBy as string | undefined)}
-        aria-invalid={field?.invalid ? 'true' : invalid}
+        aria-describedby={control.describe()}
+        aria-invalid={control.invalid}
         onChange={(event) => onChange(event.currentTarget.value as T)}
       >
         {placeholder !== undefined && (

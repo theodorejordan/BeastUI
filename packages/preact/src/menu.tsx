@@ -23,6 +23,7 @@ import type { ComponentChildren, JSX, VNode } from 'preact';
 import { cloneElement, createContext } from 'preact';
 import { useContext, useId, useRef } from 'preact/hooks';
 import { chain, hide, useFloating, type Align, type Side } from './floating';
+import { moveFocus } from './roving';
 
 const MenuContext = createContext<{ close: () => void } | null>(null);
 
@@ -85,35 +86,14 @@ export function Menu({ trigger, children, side = 'bottom', align = 'start', onOp
     }),
   });
 
-  // A letter typed in the menu: the next item (after the focused one) that starts with it.
-  const jump = (list: HTMLElement[], from: number, key: string): void => {
-    const letter = key.toLowerCase();
-    for (let step = 1; step <= list.length; step++) {
-      const item = list[(from + step) % list.length]!;
-      if (item.textContent?.trim().toLowerCase().startsWith(letter)) return item.focus();
-    }
-  };
-
   const onKeyDown = (event: KeyboardEvent): void => {
     const el = box.current;
     if (!el) return;
-    const list = items(el);
-    const n = list.length;
-    const i = list.indexOf(document.activeElement as HTMLElement);
-    const to = (index: number): void => {
-      event.preventDefault();
-      list[index]?.focus();
-    };
-    if (event.key === 'ArrowDown') to(i < 0 ? 0 : (i + 1) % n);
-    else if (event.key === 'ArrowUp') to(i < 0 ? n - 1 : (i - 1 + n) % n);
-    else if (event.key === 'Home') to(0);
-    else if (event.key === 'End') to(n - 1);
-    else if (event.key === 'Tab') {
+    if (moveFocus(event, items(el), true)) return;
+    if (event.key === 'Tab') {
       // The APG lets Tab close the menu; focus goes back to the button, not two stops away.
       event.preventDefault();
       close();
-    } else if (event.key.length === 1 && event.key !== ' ' && !event.ctrlKey && !event.metaKey && !event.altKey) {
-      jump(list, i < 0 ? -1 : i, event.key);
     }
   };
 

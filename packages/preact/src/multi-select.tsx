@@ -24,7 +24,8 @@
  */
 import type { JSX } from 'preact';
 import { useContext, useId, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { FieldContext } from './field';
+import { FieldContext, useFieldControl } from './field';
+import { moveFocus } from './roving';
 import { cx } from './cx';
 import { hide, useFloating, type Align } from './floating';
 
@@ -86,7 +87,8 @@ export function MultiSelect<T extends string>({
 }: MultiSelectProps<T>): JSX.Element {
   const field = useContext(FieldContext);
   const auto = useId();
-  const triggerId = id ?? field?.id ?? `${auto}-trigger`;
+  const control = useFieldControl({ id, fallbackId: `${auto}-trigger`, describedBy, invalid });
+  const triggerId = control.id;
   const listId = `${auto}-list`;
   const valueId = `${auto}-value`;
   const nameId = `${auto}-name`;
@@ -164,36 +166,18 @@ export function MultiSelect<T extends string>({
     }
   };
 
-  // A letter typed in the list: the next option (after the focused one) that starts with it.
-  const jump = (list: HTMLElement[], from: number, letter: string): void => {
-    for (let step = 1; step <= list.length; step++) {
-      const row = list[(from + step) % list.length]!;
-      if (row.textContent?.trim().toLowerCase().startsWith(letter)) return row.focus();
-    }
-  };
-
   const onListKeyDown = (event: KeyboardEvent): void => {
     const el = box.current;
     if (!el) return;
     const list = rows(el);
-    const i = list.indexOf(document.activeElement as HTMLElement);
-    const to = (index: number): void => {
+    if (moveFocus(event, list, false)) return;
+    if (event.key === ' ' || event.key === 'Enter') {
       event.preventDefault();
-      list[Math.min(Math.max(index, 0), list.length - 1)]?.focus();
-    };
-    if (event.key === 'ArrowDown') to(i < 0 ? 0 : i + 1);
-    else if (event.key === 'ArrowUp') to(i < 0 ? list.length - 1 : i - 1);
-    else if (event.key === 'Home') to(0);
-    else if (event.key === 'End') to(list.length - 1);
-    else if (event.key === ' ' || event.key === 'Enter') {
-      event.preventDefault();
-      if (i >= 0) list[i]!.click();
+      list.find((row) => row === document.activeElement)?.click();
     } else if (event.key === 'Tab') {
       // As in the menu: Tab closes, and focus goes back to the button, not two stops away.
       event.preventDefault();
       hide(el, triggerId);
-    } else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
-      jump(list, i, event.key.toLowerCase());
     }
   };
 
@@ -235,8 +219,8 @@ export function MultiSelect<T extends string>({
         aria-expanded={open}
         aria-controls={listId}
         aria-labelledby={labelId ? `${labelId} ${valueId}` : undefined}
-        aria-describedby={cx(field?.describedBy, describedBy)}
-        aria-invalid={field?.invalid ? 'true' : invalid}
+        aria-describedby={control.describe()}
+        aria-invalid={control.invalid}
         popovertarget={listId}
         onPointerDown={() => (start.current = 'list')}
         onKeyDown={onButtonKeyDown}

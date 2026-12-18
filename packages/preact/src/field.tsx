@@ -19,6 +19,28 @@ type FieldWiring = { id: string; labelId: string; describedBy: string | undefine
 /** Shared with Select and Textarea: any control in a Field takes its ids from here. */
 export const FieldContext: Context<FieldWiring | null> = createContext<FieldWiring | null>(null);
 
+type Invalid = InputHTMLAttributes<HTMLInputElement>['aria-invalid'];
+
+/**
+ * What a control takes from the Field around it, if any: its id, its description (the hint and
+ * the error), and its invalid state. `describe` puts the control's own ids first (a unit), then
+ * the Field's, then the ones the caller passed. The id: the caller's, else the Field's, else
+ * `fallbackId`, else one made here.
+ */
+export function useFieldControl(own: { id?: InputHTMLAttributes<HTMLInputElement>['id']; fallbackId?: string; describedBy?: string; invalid?: Invalid }): {
+  id: string;
+  invalid: Invalid;
+  describe: (...before: (string | undefined)[]) => string | undefined;
+} {
+  const field = useContext(FieldContext);
+  const auto = useId();
+  return {
+    id: (own.id as string | undefined) ?? field?.id ?? own.fallbackId ?? auto,
+    invalid: field?.invalid ? 'true' : own.invalid,
+    describe: (...before) => cx(...before, field?.describedBy, own.describedBy),
+  };
+}
+
 export type FieldProps = {
   /** What to enter. Visible: a placeholder is not a label (it goes away as you type). */
   label: ComponentChildren;
@@ -84,9 +106,8 @@ export function Input({
   className,
   ...rest
 }: InputProps): JSX.Element {
-  const field = useContext(FieldContext);
-  const ownId = useId();
-  const inputId = id ?? field?.id ?? ownId;
+  const control = useFieldControl({ id, describedBy: describedBy as string | undefined, invalid });
+  const inputId = control.id;
   const unitId = unit ? `${inputId}-unit` : undefined;
   const boxClass = cx('b-input', extraClass, className);
 
@@ -98,8 +119,8 @@ export function Input({
       type={type as 'text'}
       id={inputId}
       class={unit ? undefined : boxClass}
-      aria-describedby={cx(unitId, field?.describedBy, describedBy as string | undefined)}
-      aria-invalid={field?.invalid ? 'true' : invalid}
+      aria-describedby={control.describe(unitId)}
+      aria-invalid={control.invalid}
     />
   );
 
@@ -131,15 +152,14 @@ export function Textarea({
   className,
   ...rest
 }: TextareaProps): JSX.Element {
-  const field = useContext(FieldContext);
-  const ownId = useId();
+  const control = useFieldControl({ id, describedBy: describedBy as string | undefined, invalid });
   return (
     <textarea
       {...rest}
-      id={id ?? field?.id ?? ownId}
+      id={control.id}
       class={cx('b-input', extraClass, className)}
-      aria-describedby={cx(field?.describedBy, describedBy as string | undefined)}
-      aria-invalid={field?.invalid ? 'true' : invalid}
+      aria-describedby={control.describe()}
+      aria-invalid={control.invalid}
     />
   );
 }

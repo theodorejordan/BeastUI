@@ -17,8 +17,8 @@
  * Inside a <Field>, it takes the field's ids like Input does.
  */
 import type { InputHTMLAttributes, JSX } from 'preact';
-import { useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { FieldContext } from './field';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useFieldControl } from './field';
 import { cx } from './cx';
 
 type NativeProps = Omit<
@@ -77,9 +77,8 @@ export function NumberInput({
   onBlur,
   ...rest
 }: NumberInputProps): JSX.Element {
-  const field = useContext(FieldContext);
-  const ownId = useId();
-  const inputId = id ?? field?.id ?? ownId;
+  const control = useFieldControl({ id, describedBy: describedBy as string | undefined, invalid });
+  const inputId = control.id;
   const unitId = unit ? `${inputId}-unit` : undefined;
   const decimals = decimalsOf(step);
 
@@ -249,8 +248,8 @@ export function NumberInput({
         value={text}
         disabled={disabled}
         readOnly={readOnly}
-        aria-describedby={cx(unitId, field?.describedBy, describedBy as string | undefined)}
-        aria-invalid={field?.invalid ? 'true' : invalid}
+        aria-describedby={control.describe(unitId)}
+        aria-invalid={control.invalid}
         onInput={handleInput}
         onKeyDown={handleKey}
         onBlur={handleBlur}

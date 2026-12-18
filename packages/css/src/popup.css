@@ -1,0 +1,48 @@
+/*
+ * What the floating boxes share: popover, menu and listbox (the multi-select's list). Each of
+ * their files imports this one, so a single component still works on its own: the build inlines
+ * it. A box is the modal's ground and line (raised surface, strong hair line, no shadow) with the
+ * button's radius, in the popover's top layer, and it fades in and out quickly.
+ * Size, padding and layout are each component's own.
+ */
+@import './layers.css';
+
+@layer beast.components {
+  :is(.b-popover, .b-menu, .b-listbox) {
+    /* Undo the popover's UA box (centred, bordered, canvas colours); the script sets top/left. */
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: var(--b-line-hair) solid var(--b-color-border-strong);
+    border-radius: var(--b-radius-control);
+    background: var(--b-color-surface-raised);
+    color: var(--b-color-text);
+    font: var(--b-font-weight-regular) var(--b-font-size-2) / var(--b-font-line-height-2)
+      var(--b-font-family-ui);
+  }
+
+  /* The tooltip's quick fade. Off with reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.b-popover, .b-menu, .b-listbox) {
+      transition:
+        opacity var(--b-duration-1) var(--b-easing-enter),
+        display var(--b-duration-1) allow-discrete,
+        overlay var(--b-duration-1) allow-discrete;
+
+      &:not(:popover-open) {
+        opacity: 0;
+      }
+
+      &:popover-open {
+        opacity: 1;
+
+        @starting-style {
+          opacity: 0;
+        }
+      }
+    }
+  }
+}
