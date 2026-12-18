@@ -7,7 +7,7 @@
  * with aria-label.
  */
 import type { ComponentChildren, InputHTMLAttributes, JSX } from 'preact';
-import { join } from './field';
+import { cx } from './cx';
 
 type NativeProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'class' | 'className' | 'type' | 'role' | 'onChange' | 'children'>;
 
@@ -26,13 +26,13 @@ type StandaloneProps = { children?: undefined; 'aria-label': string };
 export type SwitchProps = CommonProps & (LabelledProps | StandaloneProps);
 
 export function Switch({ checked, onChange, children, class: extraClass, className, ...rest }: SwitchProps): JSX.Element {
-  const extra = join(extraClass, className);
+  const extra = cx(extraClass, className);
   const control = (
     <input
       {...rest}
       type="checkbox"
       role="switch"
-      class={children ? 'b-switch' : join('b-switch', extra)}
+      class={children ? 'b-switch' : cx('b-switch', extra)}
       checked={checked}
       onChange={(event) => onChange(event.currentTarget.checked)}
     />
@@ -40,7 +40,7 @@ export function Switch({ checked, onChange, children, class: extraClass, classNa
 
   if (!children) return control;
   return (
-    <label class={join('b-check', extra)}>
+    <label class={cx('b-check', extra)}>
       {control}
       <span>{children}</span>
     </label>

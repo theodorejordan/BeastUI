@@ -1,8 +1,7 @@
 // axe on every page, in every theme and mode: WCAG 2.1 A and AA rules (decision 0009).
 // axe finds part of WCAG only; keyboard.spec.ts and manual checks cover more.
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { MODES, PAGES, THEMES, hydrated, open } from './themes';
+import { MODES, PAGES, THEMES, expectNoViolations, hydrated, open } from './themes';
 
 for (const path of PAGES) {
   for (const theme of THEMES) {
@@ -10,11 +9,7 @@ for (const path of PAGES) {
       test(`axe: ${path} in ${theme}, ${mode}`, async ({ page }) => {
         await open(page, path, theme, mode);
         await expect(page.locator('html')).toHaveAttribute('data-mode', mode);
-        const { violations } = await new AxeBuilder({ page })
-          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-          .analyze();
-        const summary = violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
-        expect(summary).toEqual([]);
+        await expectNoViolations(page);
       });
     }
   }
@@ -35,12 +30,7 @@ for (const { path, button } of OPEN) {
         await page.getByRole('button', { name: button }).click();
         const dialog = page.getByRole('dialog');
         await expect(dialog).toBeVisible();
-        const { violations } = await new AxeBuilder({ page })
-          .include('dialog[open]')
-          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-          .analyze();
-        const summary = violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
-        expect(summary).toEqual([]);
+        await expectNoViolations(page, 'dialog[open]');
         await page.keyboard.press('Escape');
         await expect(dialog).toBeHidden();
         await expect(page.getByRole('button', { name: button })).toBeFocused();
@@ -58,12 +48,7 @@ for (const theme of THEMES) {
       const card = page.locator('.b-veil-card');
       await expect(card).toBeVisible();
       await expect(page.locator('.b-veil')).toHaveCSS('opacity', '1');
-      const { violations } = await new AxeBuilder({ page })
-        .include('.b-veil-region')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-        .analyze();
-      const summary = violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
-      expect(summary).toEqual([]);
+      await expectNoViolations(page, '.b-veil-region');
       // The button outside the region stays usable, and the focus stays on it.
       await expect(page.getByRole('button', { name: 'Cancel export' })).toBeFocused();
       await page.getByRole('button', { name: 'Cancel export' }).click();
@@ -84,13 +69,7 @@ for (const theme of THEMES) {
       const tip = page.getByRole('tooltip', { name: 'Download' });
       await expect(tip).toBeVisible();
       await expect(tip).toHaveCSS('opacity', '1');
-      const { violations } = await new AxeBuilder({ page })
-        .include('[data-test-demo]')
-        .include('.b-tooltip')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-        .analyze();
-      const summary = violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
-      expect(summary).toEqual([]);
+      await expectNoViolations(page, '[data-test-demo]', '.b-tooltip');
       await page.keyboard.press('Escape');
       await expect(tip).toBeHidden();
     });
@@ -108,13 +87,7 @@ for (const theme of THEMES) {
       await expect(menu).toBeVisible();
       await expect(menu).toHaveCSS('opacity', '1');
       await expect(page.getByRole('menuitem', { name: 'Rename' })).toBeFocused();
-      const { violations } = await new AxeBuilder({ page })
-        .include('[data-test-demo]')
-        .include('.b-menu')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-        .analyze();
-      const summary = violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
-      expect(summary).toEqual([]);
+      await expectNoViolations(page, '[data-test-demo]', '.b-menu');
       await page.keyboard.press('Escape');
       await expect(menu).toBeHidden();
       await expect(page.getByRole('button', { name: 'Actions' })).toBeFocused();
@@ -129,13 +102,7 @@ for (const theme of THEMES) {
       await expect(list).toBeVisible();
       await expect(list).toHaveCSS('opacity', '1');
       await expect(page.getByRole('option', { name: 'PDF' })).toBeFocused();
-      const { violations } = await new AxeBuilder({ page })
-        .include('[data-test-demo]')
-        .include('.b-listbox')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-        .analyze();
-      const summary = violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
-      expect(summary).toEqual([]);
+      await expectNoViolations(page, '[data-test-demo]', '.b-listbox');
       await page.keyboard.press('Escape');
       await expect(list).toBeHidden();
       await expect(box).toBeFocused();
@@ -147,13 +114,7 @@ for (const theme of THEMES) {
       const box = page.getByRole('dialog', { name: 'Filter files' });
       await expect(box).toBeVisible();
       await expect(box).toHaveCSS('opacity', '1');
-      const { violations } = await new AxeBuilder({ page })
-        .include('[data-test-demo]')
-        .include('.b-popover')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-        .analyze();
-      const summary = violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
-      expect(summary).toEqual([]);
+      await expectNoViolations(page, '[data-test-demo]', '.b-popover');
       await page.keyboard.press('Escape');
       await expect(box).toBeHidden();
     });
@@ -174,12 +135,7 @@ for (const theme of THEMES) {
       await expect(region.locator('.b-notification').last()).toHaveCSS('opacity', '1');
       // The theme picked for the demos reaches the region too.
       if (theme !== 'core') await expect(region).toHaveAttribute('data-theme', theme);
-      const { violations } = await new AxeBuilder({ page })
-        .include('.b-notifications')
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-        .analyze();
-      const summary = violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
-      expect(summary).toEqual([]);
+      await expectNoViolations(page, '.b-notifications');
       // F8 reaches them; Tab goes through their buttons.
       await page.keyboard.press('F8');
       await expect(region.locator('.b-notifications__list')).toBeFocused();

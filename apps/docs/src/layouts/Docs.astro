@@ -14,8 +14,8 @@ import '@fontsource/ibm-plex-mono/latin-400.css';
 import interRegular from '@fontsource/inter-tight/files/inter-tight-latin-400-normal.woff2?url';
 import interMedium from '@fontsource/inter-tight/files/inter-tight-latin-500-normal.woff2?url';
 import outfitLight from '@fontsource/outfit/files/outfit-latin-300-normal.woff2?url';
-import ModeSwitcher from '../components/ModeSwitcher';
-import ThemeSelect from '../components/ThemeSelect';
+import { ModeSwitcher, ThemeSelect } from '../components/ThemeSwitcher';
+import { STORAGE_KEY } from '../data/themes';
 import DocsMenu from '../components/DocsMenu.astro';
 import Footer from '../components/Footer.astro';
 import { getFamilies, getPager } from '../data/components';
@@ -76,11 +76,11 @@ const side = menu.filter((g) => (tabs[1]!.on ? g.title === 'Components' : g.titl
     ))}
     <title>{title === 'BeastUI' ? title : `${title} · BeastUI`}</title>
     {description && <meta name="description" content={description} />}
-    <script is:inline>
+    <script is:inline define:vars={{ key: STORAGE_KEY }}>
       // Apply the remembered mode before the first paint (key shared with ThemeSwitcher.tsx).
       // The theme goes on the demos, at the end of <body>: they don't exist yet.
       try {
-        const saved = JSON.parse(localStorage.getItem('beastui-docs') ?? 'null');
+        const saved = JSON.parse(localStorage.getItem(key) ?? 'null');
         if (saved?.mode && saved.mode !== 'system') document.documentElement.dataset.mode = saved.mode;
       } catch {}
     </script>
@@ -120,13 +120,13 @@ const side = menu.filter((g) => (tabs[1]!.on ? g.title === 'Components' : g.titl
         </a>
       </div>
     </header>
-    <script is:inline>
+    <script is:inline define:vars={{ key: STORAGE_KEY }}>
       // The bar's controls come in the HTML, on the defaults: the saved choice goes on them here,
       // as the parser gets past the bar and before the first paint, so they show it from the
       // first frame on every page instead of appearing once the islands load (ThemeSwitcher.tsx,
       // same key). The segmented control outlines its checked option itself until its thumb runs.
       try {
-        const saved = JSON.parse(localStorage.getItem('beastui-docs') ?? 'null');
+        const saved = JSON.parse(localStorage.getItem(key) ?? 'null');
         const select = document.getElementById('docs-theme');
         if (select && saved?.theme) select.value = saved.theme;
         const radio = saved?.mode && document.querySelector(`.docs-switch input[value="${saved.mode}"]`);
@@ -204,11 +204,11 @@ const side = menu.filter((g) => (tabs[1]!.on ? g.title === 'Components' : g.titl
       }
     </div>
     <Footer repo={REPO} home={home} />
-    <script is:inline>
+    <script is:inline define:vars={{ key: STORAGE_KEY }}>
       // The remembered theme, on every demo before the first paint: the frame stays in core
       // (ThemeSwitcher.tsx, same key and selector). Inline, so it runs as the parser gets here.
       try {
-        const saved = JSON.parse(localStorage.getItem('beastui-docs') ?? 'null');
+        const saved = JSON.parse(localStorage.getItem(key) ?? 'null');
         if (saved?.theme && saved.theme !== 'core') {
           for (const stage of document.querySelectorAll('.docs-demo__stage, [data-demo-stage]')) stage.dataset.theme = saved.theme;
           // The demo blocks take the theme's roundness (ThemeSwitcher.tsx, roundDemos).

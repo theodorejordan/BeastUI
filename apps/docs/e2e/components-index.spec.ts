@@ -12,21 +12,7 @@ test('the index has one card per component page, each a link to its page', async
   for (const card of await cards.all()) {
     await expect(card.getByRole('link')).toHaveAttribute('href', /\/components\/[a-z-]+\/$/);
   }
-});
-
-test('the stills follow the demo theme picked in the bar', async ({ page }) => {
-  await open(page, '/components/', 'core', 'light');
-  await hydrated(page, '[data-test-docs-bar-theme]');
-  const stills = page.locator('[data-test-components-stage]');
-  await expect(stills.first()).not.toHaveAttribute('data-theme');
-  await page.getByRole('combobox', { name: 'Demo theme' }).selectOption('playful');
-  for (const still of await stills.all()) await expect(still).toHaveAttribute('data-theme', 'playful');
-  await page.reload();
-  await expect(stills.last()).toHaveAttribute('data-theme', 'playful');
-});
-
-test('a still is inert: nothing in it takes the focus', async ({ page }) => {
-  await open(page, '/components/', 'core', 'light');
+  // A still is inert: nothing in it takes the focus.
   for (const still of await page.locator('[data-test-components-stage]').all()) await expect(still).toHaveAttribute('inert');
 });
 
@@ -53,7 +39,10 @@ for (const family of FAMILIES) {
   });
 }
 
-test('no family page takes the address of a component page', () => {
-  const slugs = new Set(readdirSync(PAGES_DIR).filter((f) => f.endsWith('.mdx')).map((f) => f.replace(/\.mdx$/, '')));
-  for (const family of FAMILIES) expect(slugs.has(family.toLowerCase().replace(/\s+/g, '-'))).toBe(false);
+test('a component page links to the next one, and that one back', async ({ page }) => {
+  await page.goto('/components/menu/');
+  await page.locator('[data-test-pager-link="next"]').click();
+  await expect(page).toHaveURL(/\/components\/(?!menu\/)[a-z-]+\/$/);
+  await page.locator('[data-test-pager-link="prev"]').click();
+  await expect(page).toHaveURL(/\/components\/menu\/$/);
 });

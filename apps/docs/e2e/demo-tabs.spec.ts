@@ -1,5 +1,4 @@
-// A demo's tabs (Preview, Preact, HTML) and the previous / next links at the foot of a
-// component page, in a real browser.
+// A demo's tabs (Preview, Preact, HTML), in a real browser.
 import { expect, test } from '@playwright/test';
 
 test('a demo opens on its preview, a click shows its code', async ({ page }) => {
@@ -36,11 +35,4 @@ test('a demo gets only the tabs it has code for', async ({ page }) => {
   const demo = page.locator('[data-test-demo]').nth(1);
   await expect(demo.locator('[data-test-demo-tab]')).toHaveCount(2);
   await expect(demo.locator('[data-test-demo-tab="preact"]')).toHaveCount(0);
-});
-
-test('a component page links to the components before and after it', async ({ page }) => {
-  await page.goto('/components/menu/');
-  await expect(page.locator('[data-test-pager-link="prev"]')).toHaveText(/Button/);
-  await page.locator('[data-test-pager-link="next"]').click();
-  await expect(page).toHaveURL(/\/components\/drawer\/$/);
 });

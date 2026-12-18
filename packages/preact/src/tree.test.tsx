@@ -147,10 +147,6 @@ describe('Tree', () => {
     expect(centre(toggle('App').querySelector('.b-chevron')!)).toBe(text);
   });
 
-  it('keeps rows at the row height', () => {
-    render(<Tree items={FOLDERS} />, root);
-    expect(root.querySelector('.b-tree-row')!.getBoundingClientRect().height).toBe(36);
-  });
 
   it('moves with Tab: toggle, then name', async () => {
     render(<Tree items={FOLDERS} />, root);

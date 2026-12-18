@@ -11,15 +11,13 @@
  */
 import { createContext, type ComponentChildren, type Context, type InputHTMLAttributes, type JSX, type TextareaHTMLAttributes } from 'preact';
 import { useContext, useId } from 'preact/hooks';
+import { cx } from './cx';
 
 /** labelId: for a control whose name must also carry its value (MultiSelect's button). */
 type FieldWiring = { id: string; labelId: string; describedBy: string | undefined; invalid: boolean };
 
 /** Shared with Select and Textarea: any control in a Field takes its ids from here. */
 export const FieldContext: Context<FieldWiring | null> = createContext<FieldWiring | null>(null);
-
-export const join = (...parts: (string | false | null | undefined)[]): string | undefined =>
-  parts.filter(Boolean).join(' ') || undefined;
 
 export type FieldProps = {
   /** What to enter. Visible: a placeholder is not a label (it goes away as you type). */
@@ -39,10 +37,10 @@ export function Field({ label, hint, error, children, class: extraClass, classNa
   const id = useId();
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
-  const wiring: FieldWiring = { id, labelId: `${id}-label`, describedBy: join(hintId, errorId), invalid: Boolean(error) };
+  const wiring: FieldWiring = { id, labelId: `${id}-label`, describedBy: cx(hintId, errorId), invalid: Boolean(error) };
 
   return (
-    <div class={join('b-field', extraClass, className)}>
+    <div class={cx('b-field', extraClass, className)}>
       <label class="b-field__label" id={`${id}-label`} for={id}>
         {label}
       </label>
@@ -90,7 +88,7 @@ export function Input({
   const ownId = useId();
   const inputId = id ?? field?.id ?? ownId;
   const unitId = unit ? `${inputId}-unit` : undefined;
-  const boxClass = join('b-input', extraClass, className);
+  const boxClass = cx('b-input', extraClass, className);
 
   const input = (
     <input
@@ -100,7 +98,7 @@ export function Input({
       type={type as 'text'}
       id={inputId}
       class={unit ? undefined : boxClass}
-      aria-describedby={join(unitId, field?.describedBy, describedBy as string | undefined)}
+      aria-describedby={cx(unitId, field?.describedBy, describedBy as string | undefined)}
       aria-invalid={field?.invalid ? 'true' : invalid}
     />
   );
@@ -139,8 +137,8 @@ export function Textarea({
     <textarea
       {...rest}
       id={id ?? field?.id ?? ownId}
-      class={join('b-input', extraClass, className)}
-      aria-describedby={join(field?.describedBy, describedBy as string | undefined)}
+      class={cx('b-input', extraClass, className)}
+      aria-describedby={cx(field?.describedBy, describedBy as string | undefined)}
       aria-invalid={field?.invalid ? 'true' : invalid}
     />
   );

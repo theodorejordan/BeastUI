@@ -10,6 +10,7 @@
 import type { ComponentChildren, JSX } from 'preact';
 import { createContext } from 'preact';
 import { useContext, useId, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { cx } from './cx';
 
 type TabsState = {
   selected: string;
@@ -154,7 +155,7 @@ export function TabList({ label, children, class: extraClass, className }: TabLi
   return (
     <div
       ref={root}
-      class={['b-tabs', extraClass, className].filter(Boolean).join(' ')}
+      class={cx('b-tabs', extraClass, className)}
       role="tablist"
       aria-label={label}
       onKeyDown={onKeyDown}
@@ -214,7 +215,7 @@ export function TabPanel({ value, children, keepMounted, class: extraClass, clas
   // something.
   return (
     <div
-      class={[extraClass, className].filter(Boolean).join(' ') || undefined}
+      class={cx(extraClass, className)}
       role="tabpanel"
       id={panelId(base, value)}
       aria-labelledby={tabId(base, value)}

@@ -183,41 +183,6 @@
         ],
         "hex": "#f0a43a"
       }
-    },
-    "play": {
-      "red": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.9098,
-            0.5216,
-            0.4784
-          ],
-          "hex": "#e8857a"
-        }
-      },
-      "gold": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.8627,
-            0.6824,
-            0.298
-          ],
-          "hex": "#dcae4c"
-        }
-      },
-      "green": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.5608,
-            0.8118,
-            0.5412
-          ],
-          "hex": "#8fcf8a"
-        }
-      }
     }
   }
 }

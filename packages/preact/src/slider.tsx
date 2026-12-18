@@ -14,7 +14,7 @@
  */
 import type { ComponentChildren, InputHTMLAttributes, JSX } from 'preact';
 import { useId } from 'preact/hooks';
-import { join } from './field';
+import { cx } from './cx';
 
 type NativeProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -74,14 +74,14 @@ export function Slider({
       {...rest}
       type="range"
       id={inputId}
-      class={label ? 'b-slider' : join('b-slider', extraClass, className)}
+      class={label ? 'b-slider' : cx('b-slider', extraClass, className)}
       min={min}
       max={max}
       step={step}
       value={value}
       style={{ ...(typeof style === 'object' ? style : {}), ...vars }}
       aria-valuetext={format === String ? undefined : format(value)}
-      aria-describedby={join(hintId, describedBy as string | undefined)}
+      aria-describedby={cx(hintId, describedBy as string | undefined)}
       onInput={(event) => onChange(Number(event.currentTarget.value))}
       onKeyDown={(event) => {
         onKeyDown?.(event);
@@ -101,7 +101,7 @@ export function Slider({
 
   if (!label) return slider;
   return (
-    <div class={join('b-field', extraClass, className)}>
+    <div class={cx('b-field', extraClass, className)}>
       <div class="b-field__head">
         <label class="b-field__label" for={inputId}>
           {label}

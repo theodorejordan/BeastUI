@@ -20,7 +20,7 @@
 import type { ComponentChildren, HTMLAttributes, JSX } from 'preact';
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Button } from './button';
-import { join } from './field';
+import { cx } from './cx';
 
 /** Why a file was refused. 'type' | 'size' | 'count', or what the app's validate returned. */
 export type FileRejectionReason = 'type' | 'size' | 'count' | (string & {});
@@ -83,7 +83,7 @@ const accepts = (file: File, rules: Rules): boolean =>
   mimeMatches(file.type, rules.mimes);
 
 /** Sorts files by the options, in that order: count, type, size, then the app's rule. */
-export function sortFiles(files: ArrayLike<File>, options: Omit<FileDropOptions, 'onFiles' | 'disabled'>): [File[], FileRejection[]] {
+function sortFiles(files: ArrayLike<File>, options: Omit<FileDropOptions, 'onFiles' | 'disabled'>): [File[], FileRejection[]] {
   const list = Array.from(files);
   const max = options.multiple ? (options.maxFiles ?? Infinity) : 1;
   if (list.length > max) return [[], list.map((file) => ({ file, reason: 'count' }))];
@@ -299,7 +299,7 @@ export function Dropzone({
     <div
       {...rest}
       {...drop.props}
-      class={join('b-dropzone', extraClass, className)}
+      class={cx('b-dropzone', extraClass, className)}
       data-invalid={invalid ? '' : undefined}
       data-disabled={disabled ? '' : undefined}
       onClick={(event) => {
@@ -316,7 +316,7 @@ export function Dropzone({
         </p>
       )}
       <div class="b-dropzone__actions">
-        <Button disabled={disabled} aria-describedby={join(`${id}-title`, descId, `${id}-status`)} onClick={open}>
+        <Button disabled={disabled} aria-describedby={cx(`${id}-title`, descId, `${id}-status`)} onClick={open}>
           {buttonLabel ?? (multiple ? 'Choose files' : 'Choose file')}
         </Button>
       </div>

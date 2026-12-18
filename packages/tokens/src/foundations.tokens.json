@@ -125,12 +125,6 @@
         "value": 16,
         "unit": "px"
       }
-    },
-    "glyph-lg": {
-      "$value": {
-        "value": 32,
-        "unit": "px"
-      }
     }
   },
   "inset": {
@@ -375,10 +369,6 @@
       },
       "medium": {
         "$value": 500
-      },
-      "light": {
-        "$description": "A group's name in a list (menu, select): lighter than the rows it names.",
-        "$value": 300
       },
       "display": {
         "$value": 300

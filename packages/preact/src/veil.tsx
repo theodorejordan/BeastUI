@@ -10,6 +10,7 @@
  */
 import type { ComponentChildren, HTMLAttributes, JSX } from 'preact';
 import { useLayoutEffect, useRef } from 'preact/hooks';
+import { cx } from './cx';
 
 type NativeProps = Omit<HTMLAttributes<HTMLDivElement>, 'class' | 'className' | 'title' | 'content'>;
 
@@ -69,7 +70,7 @@ export function Veil({
   }, [busy]);
 
   return (
-    <div {...rest} class={['b-veil-region', extraClass, className].filter(Boolean).join(' ')}>
+    <div {...rest} class={cx('b-veil-region', extraClass, className)}>
       {/* aria-busy here, not on the region: a busy element may silence the live regions inside it. */}
       <div class="b-veil-content" ref={inner} aria-busy={busy || undefined}>
         {children}

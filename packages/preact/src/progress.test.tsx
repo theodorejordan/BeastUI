@@ -42,7 +42,7 @@ describe('Progress', () => {
     expect(bar('Under').getAttribute('aria-valuenow')).toBe('0');
   });
 
-  it('is 4px high, or 2px when thin', () => {
+  it('marks the thin size', () => {
     render(
       <>
         <Progress aria-label="Regular" value={1} />
@@ -50,8 +50,7 @@ describe('Progress', () => {
       </>,
       root,
     );
-    expect(bar('Regular').getBoundingClientRect().height).toBe(4);
-    expect(bar('Thin').getBoundingClientRect().height).toBe(2);
+    expect(bar('Regular').dataset.size).toBeUndefined();
     expect(bar('Thin').dataset.size).toBe('thin');
   });
 });

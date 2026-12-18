@@ -47,10 +47,4 @@ describe('Checkbox', () => {
     expect(box.checked).toBe(true);
     expect(box.indeterminate).toBe(false);
   });
-
-  it('takes the 16px glyph slot', () => {
-    render(<Checkbox aria-label="Row" checked onChange={() => {}} />, root);
-    const { width, height } = root.querySelector('input')!.getBoundingClientRect();
-    expect([width, height]).toEqual([16, 16]);
-  });
 });

@@ -10,7 +10,7 @@
  */
 import type { ComponentChildren, JSX } from 'preact';
 import { useId } from 'preact/hooks';
-import { join } from './field';
+import { cx } from './cx';
 
 export type RadioOption<T extends string> = {
   value: T;
@@ -51,7 +51,7 @@ export function RadioGroup<T extends string>({
   const ownName = useId();
   return (
     <fieldset
-      class={join('b-radio-group', extraClass, className)}
+      class={cx('b-radio-group', extraClass, className)}
       data-orientation={orientation === 'horizontal' ? 'horizontal' : undefined}
       disabled={disabled}
     >

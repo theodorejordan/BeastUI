@@ -9,6 +9,7 @@
  */
 import type { ComponentChildren, InputHTMLAttributes, JSX } from 'preact';
 import { useLayoutEffect, useRef } from 'preact/hooks';
+import { cx } from './cx';
 
 type NativeProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'class' | 'className' | 'type' | 'role' | 'onChange' | 'children'>;
 
@@ -44,13 +45,13 @@ export function Checkbox({
     if (ref.current) ref.current.indeterminate = indeterminate;
   });
 
-  const extra = [extraClass, className].filter(Boolean).join(' ');
+  const extra = cx(extraClass, className);
   const box = (
     <input
       {...rest}
       ref={ref}
       type="checkbox"
-      class={children ? 'b-checkbox' : ['b-checkbox', extra].filter(Boolean).join(' ')}
+      class={children ? 'b-checkbox' : cx('b-checkbox', extra)}
       checked={checked}
       onChange={(event) => onChange(event.currentTarget.checked)}
     />
@@ -58,7 +59,7 @@ export function Checkbox({
 
   if (!children) return box;
   return (
-    <label class={['b-check', extra].filter(Boolean).join(' ')}>
+    <label class={cx('b-check', extra)}>
       {box}
       <span>{children}</span>
     </label>

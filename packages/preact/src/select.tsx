@@ -8,7 +8,8 @@
  */
 import type { ComponentChildren, JSX, SelectHTMLAttributes } from 'preact';
 import { useContext, useId } from 'preact/hooks';
-import { FieldContext, join } from './field';
+import { FieldContext } from './field';
+import { cx } from './cx';
 
 export type SelectOption<T extends string> = {
   value: T;
@@ -51,12 +52,12 @@ export function Select<T extends string>({
   const field = useContext(FieldContext);
   const ownId = useId();
   return (
-    <span class={join('b-select', extraClass, className)}>
+    <span class={cx('b-select', extraClass, className)}>
       <select
         {...rest}
         id={id ?? field?.id ?? ownId}
         value={value}
-        aria-describedby={join(field?.describedBy, describedBy as string | undefined)}
+        aria-describedby={cx(field?.describedBy, describedBy as string | undefined)}
         aria-invalid={field?.invalid ? 'true' : invalid}
         onChange={(event) => onChange(event.currentTarget.value as T)}
       >

@@ -19,7 +19,8 @@ for (const path of PAGES.filter((p) => p.startsWith('/components/') && p !== '/c
   test(`${path} follows the page structure`, async ({ page }) => {
     await page.goto(path);
     const main = page.locator('main');
-    const chapters = await main.locator('h2:not([class])').allTextContents();
+    const headings = main.getByRole('heading', { level: 2 });
+    const chapters = await headings.allTextContents();
 
     for (const name of chapters) expect(CHAPTERS, `unknown chapter "${name}"`).toContain(name);
     const order = chapters.map((name) => CHAPTERS.indexOf(name));
@@ -27,12 +28,8 @@ for (const path of PAGES.filter((p) => p.startsWith('/components/') && p !== '/c
     for (const name of REQUIRED) expect(chapters, `missing "${name}"`).toContain(name);
 
     // The component is shown before the first chapter.
-    const before = await main.evaluate((el) => {
-      const first = el.querySelector('h2:not([class])');
-      return [...el.querySelectorAll('[data-test-demo]')].some(
-        (demo) => first && demo.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING,
-      );
-    });
-    expect(before, 'no demo above the first chapter').toBe(true);
+    const chapter = (await headings.first().boundingBox())!;
+    const demo = (await main.locator('[data-test-demo]').first().boundingBox())!;
+    expect(demo.y, 'no demo above the first chapter').toBeLessThan(chapter.y);
   });
 }

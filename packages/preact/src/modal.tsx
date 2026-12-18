@@ -16,6 +16,7 @@
 import { createContext, type ComponentChildren, type DialogHTMLAttributes, type HTMLAttributes, type JSX } from 'preact';
 import { useContext, useEffect, useId, useLayoutEffect, useRef } from 'preact/hooks';
 import { Button } from './button';
+import { cx } from './cx';
 
 type NativeProps = Omit<
   DialogHTMLAttributes<HTMLDialogElement>,
@@ -161,8 +162,6 @@ const ModalContext = createContext<{ titleId: string; onClose?: () => void; dism
   null,
 );
 
-const join = (...names: (string | undefined)[]): string => names.filter(Boolean).join(' ');
-
 function Frame({
   open,
   onClose,
@@ -171,7 +170,7 @@ function Frame({
   children,
   classes,
   ...rest
-}: Omit<ModalProps, 'class' | 'className'> & { classes: string }): JSX.Element {
+}: Omit<ModalProps, 'class' | 'className'> & { classes?: string }): JSX.Element {
   const dialog = useModalDialog(open, onClose, dismissible);
   const titleId = useId();
   // Named by the header's title, unless the app names it itself.
@@ -199,7 +198,7 @@ export function ModalHeader({
 }: ModalHeaderProps): JSX.Element {
   const modal = useContext(ModalContext);
   return (
-    <header {...rest} class={join('b-modal-head', extraClass, className)}>
+    <header {...rest} class={cx('b-modal-head', extraClass, className)}>
       <h2 class="b-modal-title" id={modal?.titleId}>
         {children}
       </h2>
@@ -214,17 +213,17 @@ export function ModalHeader({
 
 /** The content. The only part that scrolls, so the header and the footer stay in view. */
 export function ModalBody({ class: extraClass, className, ...rest }: ModalBodyProps): JSX.Element {
-  return <div {...rest} class={join('b-modal-body', extraClass, className)} />;
+  return <div {...rest} class={cx('b-modal-body', extraClass, className)} />;
 }
 
 /** The actions (Cancel, Save), at the end of the row. */
 export function ModalFooter({ class: extraClass, className, ...rest }: ModalFooterProps): JSX.Element {
-  return <footer {...rest} class={join('b-modal-foot', extraClass, className)} />;
+  return <footer {...rest} class={cx('b-modal-foot', extraClass, className)} />;
 }
 
 /** A box in the middle of the screen, for a short task or a question: confirm, rename, end of a game. */
 export function Modal({ class: extraClass, className, ...props }: ModalProps): JSX.Element {
-  return <Frame {...props} classes={join('b-modal', extraClass, className)} />;
+  return <Frame {...props} classes={cx('b-modal', extraClass, className)} />;
 }
 
 /** A modal on an edge, for longer content beside the page's context: details, settings, a guide. */
@@ -233,7 +232,7 @@ export function Drawer({ side = 'end', class: extraClass, className, ...props }:
     <Frame
       {...props}
       data-side={side === 'start' ? 'start' : undefined}
-      classes={join('b-modal b-drawer', extraClass, className)}
+      classes={cx('b-modal b-drawer', extraClass, className)}
     />
   );
 }

@@ -48,7 +48,7 @@ test('a region lights up only while files are held, and takes them', async ({ pa
   const region = page.locator('[data-test-dropzone-region]');
   await hydrated(page, '[data-test-dropzone-region]');
   await expect(region).not.toHaveAttribute('data-dragging');
-  await drop(page, region.locator('tbody td').first(), [{ name: 'Logo.svg', type: 'image/svg+xml' }]);
+  await drop(page, region.getByRole('cell').first(), [{ name: 'Logo.svg', type: 'image/svg+xml' }]);
   await expect(region.getByRole('cell', { name: 'Logo.svg' })).toBeVisible();
   await expect(region).not.toHaveAttribute('data-dragging');
 });

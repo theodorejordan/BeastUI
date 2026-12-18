@@ -1,16 +1,21 @@
 // The changelog page: the latest release open, a search on component names, the way in from the bar.
 import { expect, test } from '@playwright/test';
+import { changelog } from '../src/data/changelog';
 import { hydrated } from './themes';
+
+// The newest release is whatever the data says: adding one doesn't touch this spec. The versions
+// named below are past ones, which no longer change.
+const [latest, previous] = changelog.map((release) => release.version);
 
 const version = (page: import('@playwright/test').Page, v: string) =>
   page.locator(`[data-test-changelog-version="${v}"]`);
 
 test('the latest release is open and the others closed', async ({ page }) => {
   await page.goto('/changelog/');
-  await expect(version(page, '0.2.0')).toHaveAttribute('open', '');
-  await expect(version(page, '0.1.7')).not.toHaveAttribute('open');
+  await expect(version(page, latest!)).toHaveAttribute('open', '');
+  await expect(version(page, previous!)).not.toHaveAttribute('open');
   await expect(version(page, '0.0.1')).not.toHaveAttribute('open');
-  await expect(page.locator('[data-test-changelog-summary]').first()).toHaveText('1 breaking · 3 features · 2 visuals · 1 fix');
+  await expect(page.locator('[data-test-changelog-summary]').first()).toHaveText(/^\d+ (breaking|features?|visuals?|fix(es)?)/);
 });
 
 test('the search keeps matching components, opens every release and recounts', async ({ page }) => {
@@ -43,8 +48,8 @@ test('nothing matches: an empty state says so; an empty field is the start again
   await expect(page.locator('[data-test-changelog-status]')).toHaveText('No component matches "xyz"');
   await expect(page.locator('[data-test-changelog-version]')).toHaveCount(0);
   await search.fill('');
-  await expect(version(page, '0.2.0')).toHaveAttribute('open', '');
-  await expect(version(page, '0.1.7')).not.toHaveAttribute('open');
+  await expect(version(page, latest!)).toHaveAttribute('open', '');
+  await expect(version(page, previous!)).not.toHaveAttribute('open');
   await expect(page.locator('[data-test-changelog-status]')).toHaveText('');
 });
 

@@ -17,7 +17,7 @@ import { place, type Align, type Side } from './position';
 export type { Align, Side };
 
 /** The button: found by its id, so the app's element needs no ref. */
-export function byId(box: HTMLElement | null, id: string): HTMLElement | null {
+function byId(box: HTMLElement | null, id: string): HTMLElement | null {
   const root = box?.getRootNode() as Document | ShadowRoot | undefined;
   return root?.getElementById(id) ?? null;
 }

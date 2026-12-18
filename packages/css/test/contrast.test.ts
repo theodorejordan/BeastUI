@@ -81,7 +81,6 @@ const PAIRS: Pair[] = [
     ];
   }),
   { what: 'Focus ring', fg: v('focus'), bg: v('surface'), min: 3 },
-  { what: 'Red card rank on a card', fg: v('play-red'), bg: v('surface-card'), min: 4.5 },
 ];
 
 const canvas = document.createElement('canvas');

@@ -12,6 +12,7 @@
  */
 import type { ComponentChildren, HTMLAttributes, JSX } from 'preact';
 import { Button } from './button';
+import { cx } from './cx';
 
 export type AlertTone = 'neutral' | 'danger' | 'warning';
 
@@ -77,7 +78,7 @@ export function Alert({
   return (
     <div
       {...rest}
-      class={['b-alert', extraClass, className].filter(Boolean).join(' ')}
+      class={cx('b-alert', extraClass, className)}
       data-tone={tone === 'neutral' ? undefined : tone}
     >
       {shown !== false && <span class="b-alert__icon">{shown}</span>}

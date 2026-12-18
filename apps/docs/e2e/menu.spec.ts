@@ -20,7 +20,7 @@ test('small: the menu opens in a drawer that holds focus and closes with Esc', a
   await open.click();
   await expect(drawer).toBeVisible();
   // A modal dialog moves focus inside it.
-  await expect(drawer.locator(':focus')).toHaveCount(1);
+  await expect.poll(() => drawer.evaluate((el) => el.contains(document.activeElement))).toBe(true);
   await expect(drawer.getByRole('link', { name: 'Table', exact: true })).toHaveAttribute('aria-current', 'page');
 
   await page.keyboard.press('Escape');

@@ -10,19 +10,17 @@
 import { SegmentedControl, Select } from '@beastui/preact';
 import type { JSX } from 'preact';
 import { useState } from 'preact/hooks';
+import { STORAGE_KEY, THEMES, type Theme } from '../data/themes';
 
-const themes = ['core', 'tool', 'playful'] as const;
 const modes = ['system', 'light', 'dark'] as const;
-type Theme = (typeof themes)[number];
 type Mode = (typeof modes)[number];
 
 const title = (word: string): string => word[0]!.toUpperCase() + word.slice(1);
 // Each theme's name in its own voice: tool writes its interface lowercase.
-const themeOptions = themes.map((value) => ({ value, label: value === 'tool' ? value : title(value) }));
+const themeOptions = THEMES.map((value) => ({ value, label: value === 'tool' ? value : title(value) }));
 const modeOptions = modes.map((value) => ({ value, label: title(value) }));
 
-// Also read by the inline scripts in layouts/Docs.astro, which use the same stage selector.
-const STORAGE_KEY = 'beastui-docs';
+// The inline scripts in layouts/Docs.astro read the same key (data/themes.ts) and use the same stage selector.
 // The demos, and the home's mosaic tiles (data-demo-stage), which are demos without code.
 const STAGES = '.docs-demo__stage, [data-demo-stage]';
 
@@ -70,7 +68,7 @@ function useChoice(): [Theme, Mode, (next: { theme?: Theme; mode?: Mode }) => vo
   const [choice, setChoice] = useState(() => {
     const s = saved();
     return {
-      theme: s.theme && themes.includes(s.theme) ? s.theme : ('core' as Theme),
+      theme: s.theme && THEMES.includes(s.theme) ? s.theme : ('core' as Theme),
       mode: s.mode && modes.includes(s.mode) ? s.mode : ('system' as Mode),
     };
   });
@@ -79,7 +77,7 @@ function useChoice(): [Theme, Mode, (next: { theme?: Theme; mode?: Mode }) => vo
     // The mode and the theme are two islands, each with its own state: the value this control
     // doesn't set is read from storage, where the other one last wrote it, not from this state.
     const stored = saved();
-    const t = next.theme ?? (stored.theme && themes.includes(stored.theme) ? stored.theme : choice.theme);
+    const t = next.theme ?? (stored.theme && THEMES.includes(stored.theme) ? stored.theme : choice.theme);
     const m = next.mode ?? (stored.mode && modes.includes(stored.mode) ? stored.mode : choice.mode);
     setChoice({ theme: t, mode: m });
     // Stored now, not in the transition's callback, which runs later: the other control may

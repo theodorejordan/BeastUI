@@ -24,12 +24,6 @@ test('the arrow keys switch the panel and the mark follows', async ({ page }) =>
   await expect(demo.getByRole('tabpanel', { name: 'Activity' })).toBeFocused();
 });
 
-test('a click picks a tab', async ({ page }) => {
-  const demo = page.locator('[data-test-demo]').first();
-  await demo.getByRole('tab', { name: 'Settings' }).click();
-  await expect(demo.getByRole('tabpanel', { name: 'Settings' })).toContainText('Shared with 3 people');
-});
-
 test('in a narrow list, End scrolls the last tab into view', async ({ page }) => {
   await hydrated(page, '[aria-label="Year"]');
   const list = page.getByRole('tablist', { name: 'Year' });

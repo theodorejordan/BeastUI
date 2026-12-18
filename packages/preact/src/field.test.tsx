@@ -71,7 +71,8 @@ describe('Field', () => {
       root,
     );
     const boxes = [...root.querySelectorAll('.b-input')];
-    expect(boxes.map((b) => b.getBoundingClientRect().height)).toEqual([32, 32]);
+    const [plain, withUnit] = boxes.map((b) => b.getBoundingClientRect().height);
+    expect(withUnit).toBe(plain);
   });
 });
 

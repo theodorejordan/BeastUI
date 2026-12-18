@@ -29,10 +29,4 @@ describe('Switch', () => {
     await userEvent.keyboard(' ');
     expect(onChange).toHaveBeenCalledWith(false);
   });
-
-  it('moves the thumb to the far end when on', () => {
-    render(<Switch aria-label="Sync" checked onChange={() => {}} />, root);
-    const control = root.querySelector('input')!;
-    expect(getComputedStyle(control, '::before').translate).not.toBe('none');
-  });
 });

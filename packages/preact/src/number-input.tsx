@@ -18,7 +18,8 @@
  */
 import type { InputHTMLAttributes, JSX } from 'preact';
 import { useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { FieldContext, join } from './field';
+import { FieldContext } from './field';
+import { cx } from './cx';
 
 type NativeProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -235,7 +236,7 @@ export function NumberInput({
   const keypad = min === undefined || min < 0 ? 'text' : decimals > 0 ? 'decimal' : 'numeric';
 
   return (
-    <span class={join('b-input', 'b-number', extraClass, className)}>
+    <span class={cx('b-input', 'b-number', extraClass, className)}>
       <input
         {...rest}
         ref={input}
@@ -248,7 +249,7 @@ export function NumberInput({
         value={text}
         disabled={disabled}
         readOnly={readOnly}
-        aria-describedby={join(unitId, field?.describedBy, describedBy as string | undefined)}
+        aria-describedby={cx(unitId, field?.describedBy, describedBy as string | undefined)}
         aria-invalid={field?.invalid ? 'true' : invalid}
         onInput={handleInput}
         onKeyDown={handleKey}

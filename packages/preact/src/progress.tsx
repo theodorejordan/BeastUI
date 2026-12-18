@@ -7,6 +7,7 @@
  * length. This file maps props to that contract and sets --b-progress-value (0 to 100).
  */
 import type { HTMLAttributes, JSX } from 'preact';
+import { cx } from './cx';
 
 type NativeProps = Omit<
   HTMLAttributes<HTMLDivElement>,
@@ -55,7 +56,7 @@ export function Progress({
   return (
     <div
       {...rest}
-      class={['b-progress', extraClass, className].filter(Boolean).join(' ')}
+      class={cx('b-progress', extraClass, className)}
       role="progressbar"
       data-size={size === 'thin' ? 'thin' : undefined}
       aria-valuemin={0}

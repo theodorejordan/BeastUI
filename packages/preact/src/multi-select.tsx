@@ -24,7 +24,8 @@
  */
 import type { JSX } from 'preact';
 import { useContext, useId, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { FieldContext, join } from './field';
+import { FieldContext } from './field';
+import { cx } from './cx';
 import { hide, useFloating, type Align } from './floating';
 
 export type MultiSelectOption<T extends string> = {
@@ -228,13 +229,13 @@ export function MultiSelect<T extends string>({
       <button
         type="button"
         id={triggerId}
-        class={join('b-select', extraClass, className)}
+        class={cx('b-select', extraClass, className)}
         disabled={disabled}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
         aria-labelledby={labelId ? `${labelId} ${valueId}` : undefined}
-        aria-describedby={join(field?.describedBy, describedBy)}
+        aria-describedby={cx(field?.describedBy, describedBy)}
         aria-invalid={field?.invalid ? 'true' : invalid}
         popovertarget={listId}
         onPointerDown={() => (start.current = 'list')}

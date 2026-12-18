@@ -5,6 +5,7 @@
  */
 import type { ComponentChildren, JSX } from 'preact';
 import { useId, useLayoutEffect, useRef } from 'preact/hooks';
+import { cx } from './cx';
 
 export type SegmentedOption<T extends string> = {
   value: T;
@@ -85,7 +86,7 @@ export function SegmentedControl<T extends string>({
   }, [value, options]);
 
   return (
-    <div ref={root} class={['b-seg', extraClass, className].filter(Boolean).join(' ')} role="radiogroup" aria-label={label} data-size={size === 'small' ? 'small' : undefined}>
+    <div ref={root} class={cx('b-seg', extraClass, className)} role="radiogroup" aria-label={label} data-size={size === 'small' ? 'small' : undefined}>
       {options.map((option) => (
         <label key={option.value}>
           <input

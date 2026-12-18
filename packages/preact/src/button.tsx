@@ -7,6 +7,7 @@
  * module imports no CSS, so it works with a <link> to a CDN and never ships the CSS twice.
  */
 import type { ButtonHTMLAttributes, JSX } from 'preact';
+import { cx } from './cx';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'quiet' | 'danger' | 'link';
 
@@ -59,7 +60,7 @@ export function Button({
     <button
       {...rest}
       type={type}
-      class={['b-btn', extraClass, className].filter(Boolean).join(' ')}
+      class={cx('b-btn', extraClass, className)}
       data-variant={variant}
       data-icon={iconOnly ? '' : undefined}
       data-pending={pending ? '' : undefined}
