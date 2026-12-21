@@ -44,6 +44,7 @@ const here = Astro.url.pathname.replace(/\/?$/, '/');
 const menu = [
   {
     title: 'Start',
+    url: `${home}start/`,
     links: [
       { title: 'Installation', url: `${home}start/installation/` },
       { title: 'Theming', url: `${home}start/theming/` },
@@ -55,7 +56,7 @@ const menu = [
 ];
 // The sections, as tabs in the bar.
 const tabs = [
-  { title: 'Docs', url: `${home}start/installation/`, on: here.startsWith(`${home}start/`) },
+  { title: 'Docs', url: `${home}start/`, on: here.startsWith(`${home}start/`) },
   { title: 'Components', url: `${home}components/`, on: here.startsWith(`${home}components/`) },
 ];
 const REPO = 'https://github.com/theodorejordan/BeastUI';
