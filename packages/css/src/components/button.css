@@ -39,6 +39,8 @@
     font: var(--b-btn-weight) var(--b-btn-size) / 1 var(--b-btn-font);
     letter-spacing: var(--b-btn-track);
     text-transform: var(--b-case);
+    /* An <a class="b-btn"> must not get the browser underline: only the link variant has one. */
+    text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
     transition:
