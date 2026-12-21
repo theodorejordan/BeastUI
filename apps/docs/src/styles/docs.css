@@ -499,12 +499,12 @@
      page load. */
   @media (prefers-reduced-motion: no-preference) {
     [data-motion] .docs-page {
-      transition: grid-template-columns var(--b-duration-3) ease-out;
+      transition: grid-template-columns var(--b-duration-3) var(--b-easing-soft);
     }
     [data-motion] :is(.docs-nav, .docs-toc) {
       transition:
-        opacity var(--b-duration-3) ease-out,
-        translate var(--b-duration-3) ease-out,
+        opacity var(--b-duration-3) var(--b-easing-soft),
+        translate var(--b-duration-3) var(--b-easing-soft),
         display var(--b-duration-3) allow-discrete;
     }
     @starting-style {
@@ -521,7 +521,7 @@
     .docs-drawer {
       translate: -100% 0;
       transition:
-        translate var(--b-duration-3) ease-out,
+        translate var(--b-duration-3) var(--b-easing-soft),
         display var(--b-duration-3) allow-discrete,
         overlay var(--b-duration-3) allow-discrete;
 
@@ -531,7 +531,7 @@
       &::backdrop {
         opacity: 0;
         transition:
-          opacity var(--b-duration-3) ease-out,
+          opacity var(--b-duration-3) var(--b-easing-soft),
           display var(--b-duration-3) allow-discrete,
           overlay var(--b-duration-3) allow-discrete;
       }

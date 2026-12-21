@@ -48,7 +48,7 @@
     &:not([aria-valuenow])::before {
       inline-size: 30%;
       transition: none;
-      animation: b-progress-sway 1.2s ease-in-out infinite alternate;
+      animation: b-progress-sway calc(3 * var(--b-duration-4)) ease-in-out infinite alternate;
     }
   }
 

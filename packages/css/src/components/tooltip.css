@@ -50,11 +50,12 @@
        can move onto it and read it. The script keeps it open while the pointer is on it. */
 
     /* A quick fade. display and overlay are animated too, so it also fades out (MDN,
-       @starting-style + transition-behavior: allow-discrete). */
+       @starting-style + transition-behavior: allow-discrete). The soft curve, not enter: enter
+       is front-loaded (89% of the way after 60 ms), so a fade on it reads as none. */
     transition:
-      opacity var(--b-duration-1) var(--b-easing-enter),
-      display var(--b-duration-1) allow-discrete,
-      overlay var(--b-duration-1) allow-discrete;
+      opacity var(--b-duration-2) var(--b-easing-soft),
+      display var(--b-duration-2) allow-discrete,
+      overlay var(--b-duration-2) allow-discrete;
 
     /* A bridge over the gap to the control: the pointer goes from one to the other without
        ever being over nothing, so the tooltip stays hoverable however short the close delay. */
