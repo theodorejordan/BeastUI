@@ -15,6 +15,7 @@ export const PAGES: string[] = [
   '/about/',
   '/changelog/',
   '/components/',
+  '/start/',
   '/start/installation/',
   '/start/theming/',
   '/start/tokens/',

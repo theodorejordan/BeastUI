@@ -5,6 +5,11 @@
  */
 @layer docs {
   body {
+    /* A column at least the screen high, and the footer takes the spare room above it
+       (margin-block-start: auto): a short page keeps its footer at the bottom of the screen. */
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100dvh;
     margin: 0;
     background: var(--b-color-surface);
     color: var(--b-color-text);
@@ -85,7 +90,25 @@
       color: var(--b-color-text-muted);
       font-weight: var(--b-font-weight-medium);
       text-decoration: none;
+      isolation: isolate;
       transition: color var(--b-duration-1) var(--b-easing-move);
+      /* The hover fill: a control-high rounded box behind the label, wider than it by one step
+         each side, the sidebar rows' fill. The link itself spans the bar so the mark lands on
+         the hairline. */
+      &::before {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset-block-start: 50%;
+        inset-inline: calc(-1 * var(--b-space-2));
+        block-size: var(--b-size-control);
+        translate: 0 -50%;
+        border-radius: var(--b-radius-control);
+        transition: background-color var(--b-duration-1) var(--b-easing-move);
+      }
+      &:hover::before {
+        background: var(--b-color-hover);
+      }
       &:hover,
       &[aria-current='page'] {
         color: var(--b-color-text);
@@ -163,6 +186,7 @@
 
   /* ---------- Footer ---------- */
   .docs-footer {
+    margin-block-start: auto;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -355,21 +379,18 @@
   .docs-nav__group + .docs-nav__group {
     margin-block-start: var(--b-space-3);
   }
-  :is(.docs-nav__title, .docs-toc__title) {
+  :is(.docs-nav__title, .docs-nav__subtitle, .docs-toc__title) {
     margin: 0 0 var(--b-gap-field);
     color: var(--b-color-text);
     font-weight: var(--b-font-weight-medium);
   }
-  .docs-nav__title {
+  /* A family title (Forms, Actions) is a chapter as the group's title is: same size, ink and
+     weight, so Components and its families read as one level and the pages as the next. */
+  :is(.docs-nav__title, .docs-nav__subtitle) {
     font-size: var(--b-font-size-3);
   }
   .docs-nav__family {
     margin-block-start: var(--b-space-2);
-  }
-  .docs-nav__subtitle {
-    margin: 0 0 var(--b-gap-field);
-    color: var(--b-color-text-muted);
-    font-size: var(--b-font-size-3);
   }
   /* On this page: a rail and a bold edge on the section being read, a position in the page. */
   .docs-toc ul {
@@ -431,7 +452,7 @@
   }
   /* The group title starts where the rows' text does; a family's is a row, a link to its page. A
      group with a page of its own (Components) is a row too, in the title's ink. */
-  :is(.docs-nav, .docs-nav__list) .docs-nav__title {
+  :is(.docs-nav, .docs-nav__list) :is(.docs-nav__title, .docs-nav__subtitle) {
     padding-inline: var(--b-space-3);
 
     &:has(> a) {
@@ -1250,23 +1271,20 @@
    126+, Safari 18.2+, elsewhere the page just loads). Its type, nav, keeps these effects to
    navigation: the theme crossfade (ThemeSwitcher.tsx) is untyped and keeps its own fade.
    - The page as a whole swaps at once: the bar, the footer and the background stay where they are.
-   - The content (docs-main) leaves with a short fade and the next page's rises 8px as it fades in.
-   - The menus (docs-nav, docs-toc) are named too, so they don't fade with the page: between two
-     pages of a section the menu stays still, and a menu that only the new page has (home to docs)
-     fades in by itself, the browser's default for a new-only element. */
+   - The content (docs-main) and "On this page" (docs-toc) are NOT named: a named element's old
+     snapshot is drawn where the new one sits, so a page scrolled down jumped back to the top
+     before it faded, and the two tables of contents overlapped as they blended. The next page's
+     content and toc rise 8px as they fade in instead.
+   - The menu (docs-nav) is named, so it doesn't fade with the page: between two pages of a
+     section it stays still, and a menu that only the new page has (home to docs) fades in by
+     itself, the browser's default for a new-only element. */
 @view-transition {
   navigation: auto;
   types: nav;
 }
 html:active-view-transition-type(nav) {
-  & .docs-main {
-    view-transition-name: docs-main;
-  }
   & .docs-nav {
     view-transition-name: docs-nav;
-  }
-  & .docs-toc {
-    view-transition-name: docs-toc;
   }
   &::view-transition-old(root),
   &::view-transition-new(root) {
@@ -1276,30 +1294,12 @@ html:active-view-transition-type(nav) {
     animation-duration: var(--b-duration-3);
     animation-timing-function: var(--b-easing-move);
   }
-  /* The content keeps its place: the pages differ in height and width, and a group that animates
-     from one box to the other would stretch the snapshots. */
-  &::view-transition-group(docs-main) {
-    animation: none;
+  & :is(.docs-main, .docs-toc) {
+    animation: docs-page-in var(--b-duration-3) var(--b-easing-soft) both;
   }
-  &::view-transition-old(docs-main),
-  &::view-transition-new(docs-main) {
-    mix-blend-mode: normal;
-  }
-  &::view-transition-old(docs-main) {
-    animation: docs-page-out var(--b-duration-2) var(--b-easing-move) both;
-  }
-  &::view-transition-new(docs-main) {
-    animation: docs-page-in var(--b-duration-3) var(--b-easing-enter) var(--b-duration-1) both;
-  }
-  &::view-transition-group(docs-nav),
-  &::view-transition-group(docs-toc) {
+  &::view-transition-group(docs-nav) {
     animation-duration: var(--b-duration-3);
     animation-timing-function: var(--b-easing-move);
-  }
-}
-@keyframes docs-page-out {
-  to {
-    opacity: 0;
   }
 }
 @keyframes docs-page-in {

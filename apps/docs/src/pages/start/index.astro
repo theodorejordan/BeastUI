@@ -1,0 +1,31 @@
+---
+import Docs from '../../layouts/Docs.astro';
+
+type Page = { frontmatter: { title: string; description: string }; url: string };
+const pages = import.meta.glob<Page>('./*.mdx', { eager: true });
+
+// The order of the menu: install first, then what you will set, then what you can rely on.
+const ORDER = ['installation', 'theming', 'tokens', 'accessibility'];
+const cards = ORDER.map((slug) => pages[`./${slug}.mdx`]!).map((p) => ({
+  title: p.frontmatter.title,
+  description: p.frontmatter.description,
+  url: `${p.url}/`,
+}));
+---
+
+<Docs title="Start" description="Install BeastUI, pick a theme, and what it guarantees.">
+  <h1>Start</h1>
+  <p class="docs-lead">Everything to use BeastUI in a project, before the components themselves.</p>
+  <ul class="docs-cards" data-test-start-cards>
+    {
+      cards.map((c) => (
+        <li class="docs-card" data-test-start-card>
+          <h3>
+            <a href={c.url}>{c.title}</a>
+          </h3>
+          <p>{c.description}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Docs>
