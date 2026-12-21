@@ -35,6 +35,14 @@ export const KINDS: { kind: Kind; label: string; summary: [string, string] }[] =
 
 export const changelog: Release[] = [
   {
+    version: '0.3.1',
+    date: '2026-12-21',
+    components: [
+      { name: 'General', features: ['`--b-easing-soft`, a plain ease-out curve, for fades and slides'] },
+      { name: 'Tooltip', visuals: ['It fades in and out over 160 ms on the soft curve: the old curve was so front-loaded that the fade read as none'] },
+    ],
+  },
+  {
     version: '0.3.0',
     date: '2026-12-21',
     components: [
