@@ -1,6 +1,6 @@
 {
   "name": "@beastui/preact",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "BeastUI for Preact: thin components that add behaviour to @beastui/css. No visual rule lives in JS.",
   "homepage": "https://theodorejordan.github.io/BeastUI/",
   "keywords": [
