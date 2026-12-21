@@ -36,7 +36,7 @@ export const KINDS: { kind: Kind; label: string; summary: [string, string] }[] =
 export const changelog: Release[] = [
   {
     version: '0.3.0',
-    date: '2026-12-18',
+    date: '2026-12-21',
     components: [
       {
         name: 'General',
