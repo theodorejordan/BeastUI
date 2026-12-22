@@ -292,3 +292,4 @@ const [open, setOpen] = useState(() => new Set<string>(JSON.parse(localStorage.g
 | `onOpenChange` | `(open: Set<string>) => void` | | Every fold, with the new set. |
 | `toggleLabel` | `(item) => string` | `Expand {label}` | The arrow's name for a screen reader. |
 | `aria-label` | `string` | | Names the list: "Folders". |
+| `...rest` | | | `id`, `data-*`, `aria-*` land on the list. |

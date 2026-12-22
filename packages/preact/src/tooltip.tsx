@@ -17,7 +17,7 @@
 import type { ComponentChildren, HTMLAttributes, JSX, VNode } from 'preact';
 import { cloneElement } from 'preact';
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { place, type Side } from './position';
+import { place, type Align, type Side } from './position';
 
 /**
  * Hover delay before opening (10 ms, near instant; Radix waits 700, MUI 100, Mantine 0),
@@ -72,6 +72,8 @@ export type TooltipProps = TooltipNative & {
   mode?: 'description' | 'label';
   /** The preferred side. It flips when there is no room. */
   side?: Side;
+  /** Centred on the element (default), or lined up with its start or end edge. */
+  align?: Align;
   /** One element that can take focus: a button, a link. A disabled button fires no event: no tooltip. */
   children: VNode<any>;
 };
@@ -89,6 +91,7 @@ export function Tooltip({
   content,
   mode = 'description',
   side = 'top',
+  align = 'center',
   children,
   id: ownId,
   ...rest
@@ -120,12 +123,12 @@ export function Tooltip({
     if (!el || !el.isConnected) return;
     if (open) {
       if (!el.matches(':popover-open')) el.showPopover();
-      if (anchor.current) place(anchor.current, el, side);
+      if (anchor.current) place(anchor.current, el, side, align);
     } else if (el.matches(':popover-open')) {
       el.hidePopover();
       lastClosed = Date.now();
     }
-  }, [open, content, side]);
+  }, [open, content, side, align]);
 
   // While open: Escape, and follow the element when the page scrolls or resizes. A layout
   // effect, so the listeners are there the moment it shows: an Escape right away still counts.
@@ -140,7 +143,7 @@ export function Tooltip({
       hide();
     };
     const follow = (): void => {
-      if (box.current && anchor.current) place(anchor.current, box.current, side);
+      if (box.current && anchor.current) place(anchor.current, box.current, side, align);
     };
     window.addEventListener('keydown', onKey, true);
     window.addEventListener('scroll', follow, true);
@@ -150,7 +153,7 @@ export function Tooltip({
       window.removeEventListener('scroll', follow, true);
       window.removeEventListener('resize', follow);
     };
-  }, [open, side]);
+  }, [open, side, align]);
 
   // Unmounted while waiting or open: no timer left behind.
   useEffect(() => clear, []);

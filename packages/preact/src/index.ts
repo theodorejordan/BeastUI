@@ -11,7 +11,7 @@ export type { NumberInputProps } from './number-input';
 export { Slider } from './slider';
 export type { SliderProps } from './slider';
 export { Select } from './select';
-export type { SelectOption, SelectProps } from './select';
+export type { SelectGroup, SelectOption, SelectProps } from './select';
 export { MultiSelect } from './multi-select';
 export type { MultiSelectGroup, MultiSelectOption, MultiSelectProps } from './multi-select';
 export { Checkbox } from './checkbox';

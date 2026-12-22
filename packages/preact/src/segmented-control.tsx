@@ -3,7 +3,7 @@
  * The look lives in @beastui/css (components/segmented.css). This file renders the native radios
  * of that contract and places the sliding outline (the thumb) under the picked option.
  */
-import type { ComponentChildren, JSX } from 'preact';
+import type { ComponentChildren, HTMLAttributes, JSX } from 'preact';
 import { useId, useLayoutEffect, useRef } from 'preact/hooks';
 import { cx } from './cx';
 
@@ -14,7 +14,13 @@ export type SegmentedOption<T extends string> = {
   disabled?: boolean;
 };
 
-export type SegmentedControlProps<T extends string> = {
+/** Passed through to the group's box: id, data-*, aria-*. */
+type SegmentedNative = Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'class' | 'className' | 'role' | 'children' | 'onChange' | 'label' | 'aria-label' | 'size' | 'name'
+>;
+
+export type SegmentedControlProps<T extends string> = SegmentedNative & {
   /** The group's name for a screen reader ("Sort", "Theme"). Required: the options alone don't
    *  say what is being chosen. */
   label: string;
@@ -39,6 +45,7 @@ export function SegmentedControl<T extends string>({
   name,
   size = 'default',
   class: extraClass,
+  ...rest
 }: SegmentedControlProps<T>): JSX.Element {
   const generated = useId();
   const root = useRef<HTMLDivElement>(null);
@@ -84,7 +91,7 @@ export function SegmentedControl<T extends string>({
   }, [value, options]);
 
   return (
-    <div ref={root} class={cx('b-seg', extraClass)} role="radiogroup" aria-label={label} data-size={size === 'small' ? 'small' : undefined}>
+    <div {...rest} ref={root} class={cx('b-seg', extraClass)} role="radiogroup" aria-label={label} data-size={size === 'small' ? 'small' : undefined}>
       {options.map((option) => (
         <label key={option.value}>
           <input

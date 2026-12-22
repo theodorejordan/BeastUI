@@ -29,6 +29,22 @@ describe('Select', () => {
     );
   });
 
+  it('draws groups as optgroups, around their options', () => {
+    render(
+      <Select
+        aria-label="Time zone"
+        options={[{ label: 'Europe', options: [{ value: 'paris', label: 'Paris' }] }, { value: 'utc', label: 'UTC' }]}
+        value="paris"
+        onChange={() => {}}
+      />,
+      root,
+    );
+    const select = root.querySelector('select')!;
+    expect(select.querySelector('optgroup')?.label).toBe('Europe');
+    expect(select.options).toHaveLength(2);
+    expect(select.value).toBe('paris');
+  });
+
   it('reports the chosen value', async () => {
     const onChange = vi.fn();
     render(<Select aria-label="Export as" options={FORMATS} value="pdf" onChange={onChange} />, root);

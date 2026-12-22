@@ -131,6 +131,38 @@ For two or three short options.
 />
 `} />
 
+### Hint and error
+
+The hint stays under the options; an error says what is wrong and turns the empty circles red.
+
+<Demo html={`
+<fieldset class="b-radio-group" role="radiogroup" aria-invalid="true" aria-describedby="link-hint link-error">
+  <legend class="b-field-label">Link expires</legend>
+  <label class="b-choice">
+    <input class="b-radio" type="radio" name="expiry" value="week" />
+    <span>In a week</span>
+  </label>
+  <label class="b-choice">
+    <input class="b-radio" type="radio" name="expiry" value="never" />
+    <span>Never</span>
+  </label>
+  <p class="b-field-hint" id="link-hint">You can change it later.</p>
+  <p class="b-field-error" id="link-error">Choose when the link expires.</p>
+</fieldset>
+`} preact={`
+<RadioGroup
+  label="Link expires"
+  hint="You can change it later."
+  error="Choose when the link expires."
+  value={expiry}
+  onChange={setExpiry}
+  options={[
+    { value: 'week', label: 'In a week' },
+    { value: 'never', label: 'Never' },
+  ]}
+/>
+`} />
+
 ### Disabled
 
 `disabled` on the fieldset turns every option off at once; on one radio, only that option.
@@ -174,6 +206,7 @@ For two or three short options.
 | `<input class="b-radio" type="radio">` | The 16px circle. |
 | `<label class="b-choice">` around the radio and a `<span>` | The label row, as for the checkbox. |
 | `checked` | An ink disc with a dot. |
+| `class="b-field-hint"` / `class="b-field-error"` after the options | Under the group. Name them in the fieldset's `aria-describedby`; for an error, add `role="radiogroup"` and `aria-invalid="true"`. |
 | `data-orientation="horizontal"` on the fieldset | Options side by side, 16px apart. |
 | `disabled` on the fieldset or a radio | The group, or the option, fades. |
 
@@ -198,6 +231,8 @@ import { RadioGroup } from '@beastui/preact';
 | Prop | Type | Default | |
 |---|---|---|---|
 | `label` | `ComponentChildren` | required | The group's name, as its legend. |
+| `hint` | `ComponentChildren` | | Help under the options. |
+| `error` | `ComponentChildren` | | What is wrong. Marks the group invalid. |
 | `options` | `{ value, label, disabled? }[]` | required | |
 | `value` | `T \| undefined` | required | The component is controlled. |
 | `onChange` | `(value: T) => void` | required | |
@@ -205,3 +240,4 @@ import { RadioGroup } from '@beastui/preact';
 | `disabled` | `boolean` | `false` | Turns the whole group off. |
 | `name` | `string` | made for you | The form field name. |
 | `class` | `string` | | Extra classes, on the fieldset. |
+| `...rest` | | | `id`, `data-*`, `aria-*` land on the fieldset. |

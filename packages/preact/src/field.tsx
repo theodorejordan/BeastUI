@@ -9,7 +9,7 @@
  * Field shares its ids with the Input inside it through a context, so the app writes
  * <Field label="…"><Input /></Field> and never handles an id.
  */
-import { createContext, type ComponentChildren, type Context, type InputHTMLAttributes, type JSX, type TextareaHTMLAttributes } from 'preact';
+import { createContext, type ComponentChildren, type Context, type HTMLAttributes, type InputHTMLAttributes, type JSX, type TextareaHTMLAttributes } from 'preact';
 import { useContext, useId } from 'preact/hooks';
 import { cx } from './cx';
 
@@ -41,7 +41,8 @@ export function useFieldControl(own: { id?: InputHTMLAttributes<HTMLInputElement
   };
 }
 
-export type FieldProps = {
+/** Passed through to the field's box: id, data-*, aria-*. */
+export type FieldProps = Omit<HTMLAttributes<HTMLDivElement>, 'class' | 'className' | 'children' | 'label'> & {
   /** What to enter. Visible: a placeholder is not a label (it goes away as you type). */
   label: ComponentChildren;
   /** Help that stays under the control: a range, a format, an example. */
@@ -54,14 +55,14 @@ export type FieldProps = {
   class?: string;
 };
 
-export function Field({ label, hint, error, children, class: extraClass }: FieldProps): JSX.Element {
+export function Field({ label, hint, error, children, class: extraClass, ...rest }: FieldProps): JSX.Element {
   const id = useId();
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
   const wiring: FieldWiring = { id, labelId: `${id}-label`, describedBy: cx(hintId, errorId), invalid: Boolean(error) };
 
   return (
-    <div class={cx('b-field', extraClass)}>
+    <div {...rest} class={cx('b-field', extraClass)}>
       <label class="b-field-label" id={`${id}-label`} for={id}>
         {label}
       </label>
