@@ -19,6 +19,8 @@ interface Props {
   /** Draws a floating part (modal, drawer) flat in the page, not open. Staging only: not in the code. */
   still?: boolean;
 }
+import { Code } from 'astro:components';
+import { codeTheme } from '../data/code-theme';
 import { indentHtml } from '../data/indent';
 
 const html = Astro.props.html?.trim();
@@ -79,7 +81,7 @@ const id = `demo-${crypto.randomUUID().slice(0, 8)}`;
     {
       tabs.slice(1).map((t) => (
         <div role="tabpanel" id={`${id}-${t.key}`} aria-labelledby={`${id}-${t.key}-tab`} data-test-demo-panel={t.key} hidden>
-          <pre tabindex="0"><code>{t.code}</code></pre>
+          <Code code={t.code} lang={t.key === 'html' ? 'html' : 'tsx'} theme={codeTheme} />
         </div>
       ))
     }

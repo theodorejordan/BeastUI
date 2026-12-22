@@ -128,8 +128,8 @@ const side = menu.filter((g) => (tabs[1]!.on ? g.title === 'Components' : g.titl
       // same key). The segmented control outlines its checked option itself until its thumb runs.
       try {
         const saved = JSON.parse(localStorage.getItem(key) ?? 'null');
-        const select = document.getElementById('docs-theme');
-        if (select && saved?.theme) select.value = saved.theme;
+        const choice = saved?.theme && document.querySelector(`#docs-theme input[value="${saved.theme}"]`);
+        if (choice) choice.checked = true;
         const radio = saved?.mode && document.querySelector(`.docs-switch input[value="${saved.mode}"]`);
         if (radio) radio.checked = true;
       } catch {}
