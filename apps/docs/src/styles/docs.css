@@ -133,6 +133,60 @@
     inline-size: 400px;
     justify-content: start;
   }
+  /* The demo theme: a button and, under it, a list of the same width. Its rows are radios
+     drawn as a menu's rows, the picked one ticked at the end of its line. */
+  .docs-theme {
+    --docs-theme-w: calc(var(--b-size-control) * 4);
+    & .b-btn {
+      inline-size: var(--docs-theme-w);
+      justify-content: space-between;
+    }
+    & .b-popover {
+      inline-size: var(--docs-theme-w);
+      padding: var(--b-inset-nested);
+    }
+    & .b-radio-group {
+      align-items: stretch;
+      gap: var(--b-gap-row);
+    }
+    & .b-choice {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-block-size: var(--b-size-control);
+      padding-inline: max(var(--b-space-2), var(--b-radius-control) - var(--b-inset-nested));
+      border-radius: max(0px, var(--b-radius-control) - var(--b-inset-nested));
+      &:hover {
+        background: var(--b-color-hover);
+      }
+      &:has(:focus-visible) {
+        outline: var(--b-line-bold) solid var(--b-color-focus);
+        outline-offset: calc(-1 * var(--b-line-bold));
+      }
+      & > span {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      & .b-icon {
+        visibility: hidden;
+      }
+      &:has(:checked) .b-icon {
+        visibility: visible;
+      }
+      /* The radio covers its row, unseen: a click anywhere picks, and the keys stay native. */
+      & > .b-radio {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: pointer;
+      }
+    }
+  }
   /* The popover's name is on its button: the group's legend is read, not shown twice. */
   .docs-theme legend,
   .docs-sr {
@@ -798,13 +852,14 @@
       padding: 0;
       overflow: hidden;
       container-type: inline-size;
-      /* The hover's line fades in and thickens inwards, so nothing moves around it. */
-      box-shadow: inset 0 0 0 0 var(--b-color-border-strong);
+      /* The hover's line fades in and thickens. A shadow outside the box: inside, the still's
+         ground covers it, and only the text's half of the card looked thicker. */
+      box-shadow: 0 0 0 0 var(--b-color-border-strong);
       transition:
         border-color var(--b-duration-2) var(--b-easing-soft),
         box-shadow var(--b-duration-2) var(--b-easing-soft);
       &:hover {
-        box-shadow: inset 0 0 0 var(--b-line-hair) var(--b-color-border-strong);
+        box-shadow: 0 0 0 var(--b-line-hair) var(--b-color-border-strong);
       }
     }
     /* No line: the still's ground, a tone off the card's, is the split. */
@@ -827,7 +882,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--b-space-1);
-    padding: var(--b-inset-dialog);
+    padding: var(--b-space-4);
     & h3 {
       font-weight: var(--b-font-weight-medium);
     }

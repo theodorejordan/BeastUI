@@ -17,7 +17,18 @@ type Mode = (typeof modes)[number];
 
 const title = (word: string): string => word[0]!.toUpperCase() + word.slice(1);
 // Each theme's name in its own voice: tool writes its interface lowercase.
-const themeOptions = THEMES.map((value) => ({ value, label: value === 'tool' ? value : title(value) }));
+// The tick at the end of the row, shown on the picked one (docs.css).
+const themeOptions = THEMES.map((value) => ({
+  value,
+  label: (
+    <>
+      {value === 'tool' ? value : title(value)}
+      <svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 12.5l4.5 4.5L19 7.5" />
+      </svg>
+    </>
+  ),
+}));
 // Icons only, each with its name for a screen reader.
 const modeIcons: Record<Mode, JSX.Element> = {
   system: <path d="M4 5h16v11H4zM9 20h6M12 16v4" />,
