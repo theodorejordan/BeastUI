@@ -24,6 +24,8 @@ export { SortHeader, compareText, useDetail, useSelection, useSort } from './tab
 export type { Detail, DetailOptions, Selection, Sort, SortDirection, SortHeaderProps, SortState } from './table';
 export { Tree } from './tree';
 export type { TreeItem, TreeProps } from './tree';
+export { Separator } from './separator';
+export type { SeparatorProps } from './separator';
 export { Progress } from './progress';
 export type { ProgressProps } from './progress';
 export { Drawer, Modal, ModalBody, ModalFooter, ModalHeader } from './modal';

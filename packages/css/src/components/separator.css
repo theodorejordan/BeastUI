@@ -1,0 +1,75 @@
+/*
+ * Separator: a mark between two things. A line or a dot, across a column or inside a row.
+ *
+ * <hr class="b-separator">                                      a line
+ * <hr class="b-separator" data-variant="dot">                   one dot, centred
+ * <div class="b-separator">Today</div>                          a label, then the line
+ * <span class="b-separator" data-orientation="vertical" aria-hidden="true"></span>
+ * <span class="b-separator" data-variant="dot" data-orientation="vertical" aria-hidden="true"></span>
+ *
+ * A labelled separator is not role="separator": that role hides its content from screen readers
+ * (WAI-ARIA, "Children Presentational"). The two vertical forms sit in a flex row.
+ *
+ * Foundations (docs/genesis.md): a line is the hair line in the subtle border colour, as in a
+ * menu. The dots are --b-size-dot and --b-size-dot-small: smaller in tool, bigger in playful.
+ * Everything is drawn with borders, not backgrounds, so it stays in forced-colors mode. A dot is
+ * one border as thick as the dot: half of 3px would snap to 1px and leave a ring.
+ */
+@import '../layers.css';
+
+@layer beast.components {
+  .b-separator {
+    box-sizing: border-box;
+    margin: var(--b-space-2) 0;
+    border: 0;
+    border-block-start: var(--b-line-hair) solid var(--b-color-border-subtle);
+
+    &[data-variant='dot'] {
+      inline-size: var(--b-size-dot);
+      block-size: var(--b-size-dot);
+      margin-inline: auto;
+      border: 0;
+      border-block-start: var(--b-size-dot) solid var(--b-color-border-strong);
+      border-radius: 50%;
+    }
+
+    /* A vertical line is as tall as its row, and never shorter than the badge height. */
+    &[data-orientation='vertical'] {
+      flex: none;
+      align-self: stretch;
+      min-block-size: var(--b-size-badge);
+      margin: 0;
+      border: 0;
+      border-inline-start: var(--b-line-hair) solid var(--b-color-border-strong);
+    }
+
+    /* The dot between two facts on a line: "12 tracks · 48 min". */
+    &[data-variant='dot'][data-orientation='vertical'] {
+      align-self: center;
+      inline-size: var(--b-size-dot-small);
+      block-size: var(--b-size-dot-small);
+      min-block-size: 0;
+      border: 0;
+      border-block-start: var(--b-size-dot-small) solid var(--b-color-text-muted);
+    }
+
+    /* With a label: the name of what follows, then the line to the edge. */
+    &:not(hr, [data-variant], [data-orientation]) {
+      display: flex;
+      align-items: center;
+      /* In a flex row it would shrink to its label, and the line would have no length left. */
+      inline-size: 100%;
+      gap: var(--b-space-3);
+      border: 0;
+      color: var(--b-color-text-muted);
+      font: var(--b-font-weight-medium) var(--b-font-size-0) / var(--b-font-line-height-0) var(--b-font-family-ui);
+      text-transform: var(--b-case);
+
+      &::after {
+        content: '';
+        flex: 1;
+        border-block-start: var(--b-line-hair) solid var(--b-color-border-subtle);
+      }
+    }
+  }
+}

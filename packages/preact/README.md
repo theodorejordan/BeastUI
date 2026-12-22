@@ -41,6 +41,7 @@ import { Button } from '@beastui/preact';
 | `MultiSelect` | Several values from a list: the select's box with "PDF, CSV +2", a listbox with check boxes (APG keys: arrows, Home/End, letters, Space), groups, Field wiring |
 | `RadioGroup` | The fieldset, legend and one shared `name` from `options` |
 | `Switch` | `role="switch"` on a native checkbox, controlled like `Checkbox` |
+| `Separator` | The right element for a line, a dot or a labelled mark |
 | `Progress` | The progressbar ARIA and the fill, from `value` and `max` |
 | `Modal`, `Drawer` | `open` state to `showModal()`/`close()`, backdrop click, focus back to the opener |
 | `Veil` | `busy` → `inert` + `aria-busy` on the region's content, a live title, focus caught and given back |
