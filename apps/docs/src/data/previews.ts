@@ -67,6 +67,8 @@ export const previews: Record<string, string> = {
     <input class="b-input" id="idx-filter" placeholder="Name contains" />
   </div>
 </div>`,
+  separator: `<div class="b-separator">Today</div>
+<hr class="b-separator" data-variant="dot">`,
   progress: `<div class="b-progress" role="progressbar" aria-label="Uploading" aria-valuemin="0" aria-valuemax="12" aria-valuenow="3" style="--b-progress-value: 25"></div>`,
   radio: `<fieldset class="b-radio-group">
   <legend class="b-field-label">Who can open the link</legend>

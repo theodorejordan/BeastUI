@@ -2,6 +2,18 @@
   "$description": "Tool theme, for dense interfaces: squarer, denser, one amber signal. Values only.",
   "size": {
     "$type": "dimension",
+    "dot": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "dot-small": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    },
     "control": {
       "$value": {
         "value": 28,

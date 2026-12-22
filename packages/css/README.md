@@ -59,6 +59,7 @@ Fonts are not bundled: load Inter Tight (300, 400, 500), Outfit (300) and IBM Pl
 | Segmented control | `b-seg` |
 | Tabs | `b-tabs` (`role="tablist"`) with `b-tab` buttons (`role="tab"`, `aria-selected`); panels are plain `role="tabpanel"`; `b-tabs-mark` + `data-mark`, `--b-tabs-x`, `--b-tabs-w` = the sliding mark (needs a script) |
 | Table | `b-table`, with `data-grow` and `data-align` on cells |
+| Separator | `<hr class="b-separator">`, `data-variant="dot"`, `data-orientation="vertical"`; a `<div class="b-separator">` holds a label |
 | Tag | `b-tag`, `data-tone="warning"` |
 | Tree | `b-tree` |
 

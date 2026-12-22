@@ -10,8 +10,9 @@ const { groups, here } = Astro.props;
 ---
 
 {
-  groups.map((group) => (
+  groups.map((group, i) => (
     <div class="docs-nav__group">
+      {i > 0 && <hr class="b-separator" />}
       <p class="docs-nav__title">
         {group.url ? (
           <a href={group.url} aria-current={group.url === here ? 'page' : undefined}>
@@ -34,6 +35,7 @@ const { groups, here } = Astro.props;
       )}
       {group.families?.map((f) => (
         <div class="docs-nav__family">
+          <hr class="b-separator" />
           <p class="docs-nav__subtitle">
             <a href={f.url} aria-current={f.url === here ? 'page' : undefined}>
               {f.title}

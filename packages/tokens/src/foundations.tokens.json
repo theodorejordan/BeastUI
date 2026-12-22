@@ -96,6 +96,18 @@
   "size": {
     "$type": "dimension",
     "$description": "Sizes: one control height per density, small and large one step away.",
+    "dot": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
+    },
+    "dot-small": {
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      }
+    },
     "control": {
       "$value": {
         "value": 32,

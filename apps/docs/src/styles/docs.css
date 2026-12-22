@@ -515,13 +515,10 @@
   :is(.docs-nav, .docs-nav__list) .docs-nav__family ul a {
     padding-inline-start: calc(var(--b-space-3) + var(--b-space-2));
   }
-  /* A hairline above every chapter, the first family too (after the group title), short of both edges: a
-     pseudo-element, so the rows keep the column's full width. */
-  :is(.docs-nav, .docs-nav__list) :is(.docs-nav__group + .docs-nav__group, :is(.docs-nav__title, .docs-nav__family) + .docs-nav__family)::before {
-    content: '';
-    display: block;
+  /* A separator above every chapter, the first family too (after the group title), short of both
+     edges, so the rows keep the column's full width. */
+  :is(.docs-nav, .docs-nav__list) .b-separator {
     margin: 0 var(--b-space-3) var(--b-space-2);
-    border-block-start: var(--b-line-hair) solid var(--b-color-border-subtle);
   }
   .docs-toc li[data-depth='3'] a {
     padding-inline-start: var(--b-space-6);
@@ -1227,6 +1224,19 @@
   .docs-demo__stage > .b-progress {
     inline-size: 100%;
     max-inline-size: 320px;
+  }
+  /* A separator has no width of its own either; a row of facts holds the vertical ones. */
+  .docs-demo__stage > .b-separator {
+    inline-size: 100%;
+    max-inline-size: 320px;
+  }
+  .docs-demo__stage > hr.b-separator[data-variant='dot'] {
+    inline-size: var(--b-size-dot);
+  }
+  .docs-row {
+    display: flex;
+    align-items: center;
+    gap: var(--b-space-3);
   }
   /* Skeletons fill their container: the stage gives them a column to fill, as the progress. */
   .docs-demo__stage:has(> .b-skeleton, > [aria-busy]:not(table)) {

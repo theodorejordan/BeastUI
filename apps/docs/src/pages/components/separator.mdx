@@ -1,0 +1,121 @@
+---
+layout: ../../layouts/Docs.astro
+group: Data display
+title: Separator
+description: "A line or a dot between two things."
+---
+import Demo from '../../components/Demo.astro';
+import Pre from '../../components/Pre.astro';
+
+export const components = { pre: Pre };
+
+# Separator
+
+<p class="docs-lead">A line or a dot between two things, with a label if what follows needs a name.</p>
+
+<Demo preact={`
+<Separator />
+`} html={`
+<hr class="b-separator">
+`} />
+
+## When to use it
+
+To split two groups that space alone doesn't keep apart. Try space first.
+
+- Between the actions of a menu: use `b-menu-separator`.
+
+## Examples
+
+### Dot
+
+One dot, centred: a change of subject inside a long page.
+
+<Demo preact={`
+<Separator variant="dot" />
+`} html={`
+<hr class="b-separator" data-variant="dot">
+`} />
+
+### With a label
+
+The label names what follows: a day in a history, a group in a list.
+
+<Demo preact={`
+<Separator>Today</Separator>
+`} html={`
+<div class="b-separator">Today</div>
+`} />
+
+### Between facts
+
+A small dot inside a row.
+
+<Demo preact={`
+<div class="docs-row">
+  12 tracks
+  <Separator variant="dot" orientation="vertical" />
+  48 min
+  <Separator variant="dot" orientation="vertical" />
+  2026
+</div>
+`} html={`
+<div class="docs-row">
+  12 tracks
+  <span class="b-separator" data-variant="dot" data-orientation="vertical" aria-hidden="true"></span>
+  48 min
+  <span class="b-separator" data-variant="dot" data-orientation="vertical" aria-hidden="true"></span>
+  2026
+</div>
+`} />
+
+### Vertical line
+
+As tall as its row, 20px at least.
+
+<Demo preact={`
+<div class="docs-row">
+  <Button variant="secondary">Share</Button>
+  <Separator orientation="vertical" />
+  <Button variant="secondary">Archive</Button>
+</div>
+`} html={`
+<div class="docs-row">
+  <button class="b-btn" data-variant="secondary" type="button">Share</button>
+  <span class="b-separator" data-orientation="vertical" aria-hidden="true"></span>
+  <button class="b-btn" data-variant="secondary" type="button">Archive</button>
+</div>
+`} />
+
+## Accessibility
+
+- The line and the dot between blocks are an [`<hr>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/hr): a screen reader can say a separator is there.
+- A labelled one has no `role="separator"`: that role [hides its content](https://www.w3.org/TR/wai-aria-1.2/#separator) from screen readers. If the label titles a section, use a heading.
+- The vertical forms are decoration, with `aria-hidden`.
+
+## In HTML
+
+| Markup | Effect |
+|---|---|
+| `<hr class="b-separator">` | A hair line, as wide as its box. |
+| `data-variant="dot"` | One dot, centred. |
+| `<div class="b-separator">Today</div>` | The label, then the line. |
+| `data-orientation="vertical"` | Inside a flex row: a line, or with `data-variant="dot"` a small dot. |
+
+The dots follow the theme: smaller in tool, bigger in playful.
+
+## In Preact
+
+```tsx
+import { Separator } from '@beastui/preact';
+
+<Separator />
+<Separator>Today</Separator>
+<Separator variant="dot" orientation="vertical" />
+```
+
+| Prop | Type | Default | |
+|---|---|---|---|
+| `variant` | `'line' \| 'dot'` | `'line'` | |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | `vertical` sits in a flex row. |
+| children | | | A label. It takes neither `variant` nor `orientation`. |
