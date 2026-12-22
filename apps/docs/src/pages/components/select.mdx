@@ -77,10 +77,8 @@ A native `<select>`. In Chrome and Edge (135 and later) the open list is drawn l
     value={zone}
     onChange={setZone}
     options={[
-      { value: 'london', label: 'London' },
-      { value: 'paris', label: 'Paris' },
-      { value: 'new-york', label: 'New York' },
-      { value: 'sao-paulo', label: 'São Paulo' },
+      { label: 'Europe', options: [{ value: 'london', label: 'London' }, { value: 'paris', label: 'Paris' }] },
+      { label: 'Americas', options: [{ value: 'new-york', label: 'New York' }, { value: 'sao-paulo', label: 'São Paulo' }] },
     ]}
   />
 </Field>
@@ -170,7 +168,7 @@ import { Field, Select } from '@beastui/preact';
 
 | Prop | Type | Default | |
 |---|---|---|---|
-| `options` | `{ value, label, disabled? }[]` | required | `label` is plain text: an option shows text only. |
+| `options` | `{ value, label, disabled? }[]`, or groups `{ label, options }` | required | `label` is plain text: an option shows text only. |
 | `value` | `T \| ''` | required | The component is controlled. `''` shows the placeholder. |
 | `onChange` | `(value: T) => void` | required | |
 | `placeholder` | `string` | | Shown in the box while nothing is chosen; never in the open list. |

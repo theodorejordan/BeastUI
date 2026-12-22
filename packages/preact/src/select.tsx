@@ -17,13 +17,20 @@ export type SelectOption<T extends string> = {
   disabled?: boolean;
 };
 
+export type SelectGroup<T extends string> = {
+  /** The group's name, shown above its options. */
+  label: string;
+  options: readonly SelectOption<T>[];
+};
+
 type NativeProps = Omit<
   SelectHTMLAttributes<HTMLSelectElement>,
   'class' | 'className' | 'role' | 'value' | 'onChange' | 'children' | 'multiple' | 'size'
 >;
 
 export type SelectProps<T extends string> = NativeProps & {
-  options: readonly SelectOption<T>[];
+  /** Options, or groups of options. */
+  options: readonly (SelectOption<T> | SelectGroup<T>)[];
   /** The chosen value. Empty (`''`) shows the placeholder. */
   value: T | '';
   onChange: (value: T) => void;
@@ -47,6 +54,11 @@ export function Select<T extends string>({
   ...rest
 }: SelectProps<T>): JSX.Element {
   const control = useFieldControl({ id, describedBy: describedBy as string | undefined, invalid });
+  const renderOption = (option: SelectOption<T>): JSX.Element => (
+    <option key={option.value} value={option.value} disabled={option.disabled}>
+      {option.label}
+    </option>
+  );
   return (
     <span class={cx('b-select', extraClass)}>
       <select
@@ -62,11 +74,15 @@ export function Select<T extends string>({
             {placeholder}
           </option>
         )}
-        {options.map((option) => (
-          <option key={option.value} value={option.value} disabled={option.disabled}>
-            {option.label}
-          </option>
-        ))}
+        {options.map((entry) =>
+          'options' in entry ? (
+            <optgroup key={`group-${entry.label}`} label={entry.label}>
+              {entry.options.map(renderOption)}
+            </optgroup>
+          ) : (
+            renderOption(entry)
+          ),
+        )}
       </select>
     </span>
   );

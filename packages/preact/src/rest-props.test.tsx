@@ -2,6 +2,10 @@ import '@beastui/css/beastui.css';
 import { render } from 'preact';
 import { afterEach, describe, expect, it } from 'vitest';
 import { Button } from './button';
+import { Field, Input } from './field';
+import { MultiSelect } from './multi-select';
+import { SegmentedControl } from './segmented-control';
+import { Tree } from './tree';
 import { Menu, MenuGroup, MenuItem } from './menu';
 import { Popover } from './popover';
 import { Tab, TabList, TabPanel, Tabs } from './tabs';
@@ -13,6 +17,25 @@ afterEach(() => render(null, root));
 const find = (key: string): HTMLElement | null => root.querySelector(`[data-test-${key}]`);
 
 describe('rest props reach the element, so a test can target it', () => {
+  it('Field, SegmentedControl, MultiSelect and Tree', () => {
+    const options = [{ value: 'pdf', label: 'PDF' }];
+    render(
+      <>
+        <Field label="Name" data-test-field="">
+          <Input />
+        </Field>
+        <SegmentedControl label="Sort" options={options} value="pdf" onChange={() => {}} data-test-seg="" />
+        <MultiSelect aria-label="Formats" options={options} value={[]} onChange={() => {}} data-test-multi="" />
+        <Tree items={[{ id: 'a', label: 'Files' }]} aria-label="Folders" data-test-tree="" />
+      </>,
+      root,
+    );
+    expect(find('field')?.querySelector('input')).not.toBeNull();
+    expect(find('seg')?.getAttribute('role')).toBe('radiogroup');
+    expect(find('multi')?.getAttribute('aria-haspopup')).toBe('listbox');
+    expect(find('tree')?.getAttribute('aria-label')).toBe('Folders');
+  });
+
   it('Tabs: Tab, TabList and TabPanel', () => {
     render(
       <Tabs defaultValue="files">

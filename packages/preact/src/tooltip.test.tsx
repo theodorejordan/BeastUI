@@ -151,3 +151,21 @@ describe('Tooltip', () => {
     root.style.cssText = '';
   });
 });
+
+describe('Tooltip align', () => {
+  it('start lines the box up with the start edge of the element', async () => {
+    render(
+      <div style={{ padding: '80px 200px' }}>
+        <Tooltip content="A rather long line of text" align="start" data-test-tooltip="">
+          <button type="button">Go</button>
+        </Tooltip>
+      </div>,
+      root,
+    );
+    await userEvent.tab();
+    const button = root.querySelector('button')!;
+    const box = root.querySelector<HTMLElement>('[data-test-tooltip]')!;
+    await expect.poll(() => box.matches(':popover-open')).toBe(true);
+    expect(Math.abs(box.getBoundingClientRect().left - button.getBoundingClientRect().left)).toBeLessThanOrEqual(1);
+  });
+});

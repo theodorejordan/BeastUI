@@ -223,5 +223,6 @@ import { Field, MultiSelect } from '@beastui/preact';
 | `aria-label` | `string` | | The name, when there is no `Field` around it. |
 | `id`, `aria-describedby`, `aria-invalid` | | | Set by the `Field`; yours are added. |
 | `class` | `string` | | Extra classes, on the box (`b-select`). |
+| `...rest` | | | `id`, `data-*`, `aria-*` land on the box (the button). |
 
 It is not a form element: a form that posts natively needs a hidden input per value (`<input type="hidden" name="format" value="pdf">`).

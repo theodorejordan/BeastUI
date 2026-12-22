@@ -7,7 +7,7 @@
  * Which branches are open is kept here, or by the app: pass `open` and `onOpenChange` (to
  * remember them between visits, for instance). The chosen item is always the app's.
  */
-import type { JSX } from 'preact';
+import type { HTMLAttributes, JSX } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
 
 /** The ids from the root down to the parent of `id`, or undefined when `id` isn't in `items`. */
@@ -36,7 +36,8 @@ export type TreeItem = {
 /** The shared chevron (chevron.css): right when closed, turned down when open. */
 const chevron = <span class="b-chevron" aria-hidden="true" />;
 
-export type TreeProps = {
+/** Passed through to the list: id, data-*, aria-*. */
+export type TreeProps = Omit<HTMLAttributes<HTMLUListElement>, 'class' | 'className' | 'children' | 'onSelect' | 'open' | 'aria-label'> & {
   items: TreeItem[];
   /** The chosen item's id. */
   selected?: string | null;
@@ -66,6 +67,7 @@ export function Tree({
   toggleLabel = expandLabel,
   'aria-label': ariaLabel,
   class: extraClass,
+  ...rest
 }: TreeProps): JSX.Element {
   const [own, setOwn] = useState<ReadonlySet<string>>(() => new Set(defaultOpen));
   const open = controlled ?? own;
@@ -130,7 +132,7 @@ export function Tree({
   };
 
   return (
-    <ul class={extraClass ? `b-tree ${extraClass}` : 'b-tree'} aria-label={ariaLabel}>
+    <ul {...rest} class={extraClass ? `b-tree ${extraClass}` : 'b-tree'} aria-label={ariaLabel}>
       {items.map((item) => render(item, 0))}
     </ul>
   );

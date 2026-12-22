@@ -22,7 +22,7 @@
  * The closed box writes the chosen labels in the options' order and cuts them where the box
  * ends: "PDF, CSV +2". Its accessible name is the label then the whole value, never the cut one.
  */
-import type { JSX } from 'preact';
+import type { ButtonHTMLAttributes, JSX } from 'preact';
 import { useContext, useId, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { FieldContext, useFieldControl } from './field';
 import { moveFocus } from './roving';
@@ -42,7 +42,15 @@ export type MultiSelectGroup<T extends string> = {
   options: readonly MultiSelectOption<T>[];
 };
 
-export type MultiSelectProps<T extends string> = {
+/** Passed through to the box, a button: data-*, aria-*, title, onBlur. */
+type MultiSelectNative = Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  | 'class' | 'className' | 'type' | 'role' | 'value' | 'onChange' | 'children' | 'disabled' | 'id'
+  | 'popovertarget' | 'onPointerDown' | 'onKeyDown' | 'aria-label' | 'aria-describedby' | 'aria-invalid'
+  | 'aria-haspopup' | 'aria-expanded' | 'aria-controls' | 'aria-labelledby'
+>;
+
+export type MultiSelectProps<T extends string> = MultiSelectNative & {
   /** Options, or groups of options. */
   options: readonly (MultiSelectOption<T> | MultiSelectGroup<T>)[];
   /** The chosen values. Empty shows the placeholder. */
@@ -82,6 +90,7 @@ export function MultiSelect<T extends string>({
   'aria-describedby': describedBy,
   'aria-invalid': invalid,
   class: extraClass,
+  ...passed
 }: MultiSelectProps<T>): JSX.Element {
   const field = useContext(FieldContext);
   const auto = useId();
@@ -209,6 +218,7 @@ export function MultiSelect<T extends string>({
   return (
     <>
       <button
+        {...passed}
         type="button"
         id={triggerId}
         class={cx('b-select', extraClass)}

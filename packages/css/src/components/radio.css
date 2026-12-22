@@ -22,7 +22,11 @@
  * every theme, as a check stays square. On = an ink disc with an on-ink dot, like the checkbox's
  * ink box with its tick: the state reads at a glance, never by colour alone.
  *
- * Needs checkbox.css (.b-choice) when imported alone.
+ * With a hint or an error: <p class="b-field-hint"> / <p class="b-field-error"> after the
+ * options, named by aria-describedby on the fieldset. For an error, the fieldset also takes
+ * role="radiogroup" and aria-invalid="true".
+ *
+ * Needs checkbox.css (.b-choice) when imported alone, and field.css for the legend, hint and error.
  */
 @import '../layers.css';
 
@@ -51,12 +55,26 @@
       column-gap: var(--b-space-4);
     }
 
-    &:disabled {
-      opacity: var(--b-opacity-disabled);
+    /* A hint or an error under the options, a hint's gap away (the flex gap counts in it). */
+    & > :is(.b-field-hint, .b-field-error) {
+      flex-basis: 100%;
+      margin-block-start: calc(var(--b-gap-hint) - var(--b-gap-choice));
     }
-    /* The whole group fades once; its options must not fade a second time. */
-    &:disabled .b-choice:has(> :disabled) {
-      opacity: 1;
+    &[data-orientation='horizontal'] > :is(.b-field-hint, .b-field-error) {
+      margin-block-start: var(--b-gap-hint);
+    }
+    & > .b-field-hint + .b-field-error {
+      margin-block-start: calc(var(--b-gap-hint) - var(--b-gap-choice));
+    }
+
+    &[aria-invalid='true'] .b-radio:not(:checked) {
+      border-color: var(--b-color-danger);
+    }
+
+    /* Off: the legend fades here, each option in checkbox.css. The hint stays readable, as in a
+       field: it may say why. */
+    &:disabled > legend {
+      opacity: var(--b-opacity-disabled);
     }
   }
 

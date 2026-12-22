@@ -30,6 +30,29 @@ function Controlled({ onChange }: { onChange?: (value: string) => void }) {
 }
 
 describe('RadioGroup', () => {
+  it('reads its hint and error with the group, and an error marks it invalid', () => {
+    render(
+      <RadioGroup
+        label="Export as"
+        hint="One file per export."
+        error="Choose a format."
+        options={FORMATS}
+        value={undefined}
+        onChange={() => {}}
+        data-test-radio-group=""
+      />,
+      root,
+    );
+    const group = root.querySelector('[data-test-radio-group]')!;
+    const described = group.getAttribute('aria-describedby')!.split(' ');
+    expect(described.map((id) => document.getElementById(id)?.textContent)).toEqual([
+      'One file per export.',
+      'Choose a format.',
+    ]);
+    expect(group.getAttribute('aria-invalid')).toBe('true');
+    expect(page.getByRole('radiogroup', { name: 'Export as' }).element()).toBe(group);
+  });
+
   it('is a group named by its legend, with one radio per option', () => {
     render(<Controlled />, root);
     expect(page.getByRole('group', { name: 'Export as' }).element()).toBeInstanceOf(HTMLFieldSetElement);
