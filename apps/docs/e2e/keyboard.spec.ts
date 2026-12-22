@@ -32,23 +32,30 @@ test('pending: Enter starts the save, further presses are refused, focus stays',
   await expect(save).not.toHaveAttribute('aria-disabled');
 });
 
-test('the demo theme select works from the keyboard and is remembered, with the mode', async ({ page }) => {
+test('the demo theme choice works from the keyboard and is remembered, with the mode', async ({ page }) => {
   await open(page, '/components/button/', 'core', 'light');
   await hydrated(page, '[data-test-docs-bar-theme]');
-  const theme = page.getByRole('combobox', { name: 'Demo theme' });
+  const button = page.locator('[data-test-docs-theme-button]');
+  const theme = (name: string) => page.getByRole('group', { name: 'Demo theme' }).getByRole('radio', { name });
   await page.getByRole('radiogroup', { name: 'Mode' }).getByRole('radio', { name: 'Dark' }).check();
-  await theme.focus();
-  await theme.selectOption('tool');
+  // Enter opens the choices, Tab goes into them, the arrows pick.
+  await button.focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await expect(theme('Core')).toBeFocused();
+  await page.keyboard.press('ArrowDown');
   await expect(page.locator('[data-test-demo-stage]').first()).toHaveAttribute('data-theme', 'tool');
   // Picking a theme leaves the mode picked in the bar alone.
   await expect(page.locator('html')).toHaveAttribute('data-mode', 'dark');
   await page.reload();
   await expect(page.locator('[data-test-demo-stage]').first()).toHaveAttribute('data-theme', 'tool');
-  // After the reload, and on another component page, the select starts on the saved choice.
+  // After the reload, and on another component page, the choices start on the saved one.
   await hydrated(page, '[data-test-docs-bar-theme]');
-  await expect(theme).toHaveValue('tool');
+  await button.click();
+  await expect(theme('tool')).toBeChecked();
   await page.goto('/components/switch/');
   await hydrated(page, '[data-test-docs-bar-theme]');
-  await expect(theme).toHaveValue('tool');
+  await button.click();
+  await expect(theme('tool')).toBeChecked();
   await expect(page.locator('html')).toHaveAttribute('data-mode', 'dark');
 });

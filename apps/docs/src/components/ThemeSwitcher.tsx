@@ -7,7 +7,7 @@
  * server too, on the defaults, so they are in the bar from the first frame; an inline script puts
  * the saved choice on them before that frame, and the islands take over once loaded.
  */
-import { SegmentedControl, Select } from '@beastui/preact';
+import { Button, Popover, RadioGroup, SegmentedControl } from '@beastui/preact';
 import type { JSX } from 'preact';
 import { useState } from 'preact/hooks';
 import { STORAGE_KEY, THEMES, type Theme } from '../data/themes';
@@ -18,7 +18,25 @@ type Mode = (typeof modes)[number];
 const title = (word: string): string => word[0]!.toUpperCase() + word.slice(1);
 // Each theme's name in its own voice: tool writes its interface lowercase.
 const themeOptions = THEMES.map((value) => ({ value, label: value === 'tool' ? value : title(value) }));
-const modeOptions = modes.map((value) => ({ value, label: title(value) }));
+// Icons only, each with its name for a screen reader.
+const modeIcons: Record<Mode, JSX.Element> = {
+  system: <path d="M4 5h16v11H4zM9 20h6M12 16v4" />,
+  light: (
+    <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19" />
+  ),
+  dark: <path d="M20 14.5A8 8 0 0 1 9.500 4a8 8 0 1 0 10.5 10.5z" />,
+};
+const modeOptions = modes.map((value) => ({
+  value,
+  label: (
+    <>
+      <svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true">
+        {modeIcons[value]}
+      </svg>
+      <span class="docs-sr">{title(value)}</span>
+    </>
+  ),
+}));
 
 // The inline scripts in layouts/Docs.astro read the same key (data/themes.ts) and use the same stage selector.
 // The demos, and the home's mosaic tiles (data-demo-stage), which are demos without code.
@@ -103,14 +121,27 @@ export function ModeSwitcher(): JSX.Element {
   );
 }
 
-/** In the bar, on every page: the theme of the demos. The frame stays in core, so the label
- * says what it changes. A native select: three choices, and room left in the bar. */
+/** In the bar, on every page: the theme of the demos. The frame stays in core, so the name says
+ * what it changes. The choices sit under a "Demo theme" button, as radios. */
 export function ThemeSelect(): JSX.Element {
   const [theme, , pick] = useChoice();
   return (
     <div class="docs-theme" data-test-docs-bar-theme>
-      <label for="docs-theme">Demo theme</label>
-      <Select id="docs-theme" options={themeOptions} value={theme} onChange={(t) => pick({ theme: t })} />
+      <Popover
+        id="docs-theme"
+        align="end"
+        label="Demo theme"
+        trigger={
+          <Button variant="quiet" data-test-docs-theme-button>
+            Demo theme
+            <svg class="b-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </Button>
+        }
+      >
+        <RadioGroup name="docs-theme" label="Demo theme" options={themeOptions} value={theme} onChange={(t) => pick({ theme: t })} />
+      </Popover>
     </div>
   );
 }

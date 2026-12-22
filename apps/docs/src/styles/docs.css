@@ -133,22 +133,15 @@
     inline-size: 400px;
     justify-content: start;
   }
-  .docs-theme {
-    display: flex;
-    align-items: center;
-    gap: var(--b-gap-inline);
-    color: var(--b-color-text-muted);    white-space: nowrap;
-  }
-  /* The label shows where the bar has room for it; it always names the select. */
-  @media (max-width: 1439px) {
-    .docs-theme label {
-      position: absolute;
-      inline-size: 1px;
-      block-size: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
+  /* The popover's name is on its button: the group's legend is read, not shown twice. */
+  .docs-theme legend,
+  .docs-sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .docs-switch {
     display: flex;
@@ -272,9 +265,11 @@
   .docs-page[data-bare] .docs-main {
     grid-column: 1;
   }
-  /* The components index: the menu stays, the column runs under the empty "On this page" side. */
-  .docs-page[data-wide] .docs-main {
-    grid-column: 2 / -1;
+  /* The components index: the menu stays, and the column takes all the room beside it. */
+  @media (min-width: 1024px) {
+    .docs-page[data-wide] {
+      grid-template-columns: var(--docs-side) minmax(0, 1fr);
+    }
   }
   .docs-main {
     min-width: 0;
@@ -788,10 +783,10 @@
      lines up. */
   .docs-cards--components {
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    /* Four to a row from 1440px, no more: below, a card is under 246px wide and the stills clip
-       (the number input's); above, the cards grow rather than a fifth column coming in. */
-    @media (min-width: 1440px) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* At least four to a row from 1200px: a card goes under 260px before a row drops to three,
+       and more columns come in on a wide screen. */
+    @media (min-width: 1200px) {
+      grid-template-columns: repeat(auto-fill, minmax(min(260px, calc((100% - 3 * var(--b-gap-group)) / 4)), 1fr));
     }
     /* The still on top, in a fixed height (the dropzone's) and centred, the text under it, as
        tall as it needs. The cards of a row stretch to the same height, so every still sits at
@@ -802,10 +797,30 @@
       gap: 0;
       padding: 0;
       overflow: hidden;
+      container-type: inline-size;
+      /* The hover's line fades in and thickens inwards, so nothing moves around it. */
+      box-shadow: inset 0 0 0 0 var(--b-color-border-strong);
+      transition:
+        border-color var(--b-duration-2) var(--b-easing-soft),
+        box-shadow var(--b-duration-2) var(--b-easing-soft);
+      &:hover {
+        box-shadow: inset 0 0 0 var(--b-line-hair) var(--b-color-border-strong);
+      }
     }
     /* No line: the still's ground, a tone off the card's, is the split. */
     & .docs-card__stage {
       border-radius: 0;
+    }
+    /* A narrow card (four to a row on a laptop): the still is drawn smaller, not clipped. */
+    @container (max-width: 250px) {
+      .docs-card__stage > * {
+        zoom: 0.85;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      & .docs-card {
+        transition: none;
+      }
     }
   }
   .docs-card__text {
@@ -1018,11 +1033,13 @@
     font-family: var(--b-font-family-mono);
     font-size: var(--b-font-size-1);
   }
+  /* The ground and the colours are Shiki's (data/code-theme.ts), dark in both modes. The line
+     keeps the block's edge on the dark page, where the two grounds are the same. */
   pre {
     overflow-x: auto;
     padding: var(--b-inset-panel);
+    border: var(--b-line-hair) solid var(--b-color-border-subtle);
     border-radius: var(--b-radius-3);
-    background: var(--b-color-surface-card);
     line-height: var(--b-font-line-height-1);
   }
 

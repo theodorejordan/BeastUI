@@ -31,11 +31,17 @@ export function indentHtml(html: string): string {
   let depth = 0;
   let raw = false; // inside a <textarea>: its text is content, kept as written
   const out: string[] = [];
-  // A line too long is first cut between tags that touch (`<svg …><path …/><circle …/></svg>`):
-  // each part then gets its own line and depth.
+  // A tag the source writes over several lines is first put back on one. A line too long, or one
+  // that opens or closes several elements (`<tbody><tr><td>`), is then cut between tags that
+  // touch: each part gets its own line and depth.
   const lines = html
+    .replace(/<[a-zA-Z](?:[^<>"]|"[^"]*")*>/g, (tag) => tag.replace(/\s*\n\s*/g, ' '))
     .split('\n')
-    .flatMap((l) => (l.trim().length > WIDTH && !/<textarea\b/i.test(l) ? l.trim().split(/(?<=>)(?=<)/) : [l]));
+    .flatMap((l) => {
+      const line = l.trim();
+      const cut = (line.length > WIDTH || Math.abs(depthChange(line)) > 1) && !/<textarea\b/i.test(line);
+      return cut ? line.split(/(?<=>)(?=<)/) : [l];
+    });
   for (const source of lines) {
     if (raw) {
       out.push(source);

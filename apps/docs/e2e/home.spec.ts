@@ -14,7 +14,8 @@ for (const { path, name, stage } of STAGES) {
     const stages = page.locator(stage);
     // Core is the frame's own theme: a stage in core carries none.
     await expect(stages.first()).not.toHaveAttribute('data-theme');
-    await page.getByRole('combobox', { name: 'Demo theme' }).selectOption('playful');
+    await page.locator('[data-test-docs-theme-button]').click();
+    await page.getByRole('radio', { name: 'Playful' }).check();
     for (const one of await stages.all()) await expect(one).toHaveAttribute('data-theme', 'playful');
     // The saved theme is on them before the islands run, after a reload too.
     await page.reload();

@@ -4,6 +4,7 @@
 import mdx from '@astrojs/mdx';
 import preact from '@astrojs/preact';
 import { defineConfig } from 'astro/config';
+import { codeTheme } from './src/data/code-theme.ts';
 
 export default defineConfig({
   // On GitHub Pages the site lives under /BeastUI/: the docs workflow passes the origin and the
@@ -12,8 +13,6 @@ export default defineConfig({
   base: process.env.DOCS_BASE || undefined,
   integrations: [preact(), mdx()],
   markdown: {
-    // Shiki's themes bring their own colours. Until a theme drawn from the tokens exists, code
-    // blocks are plain text styled by docs.css.
-    syntaxHighlight: false,
+    shikiConfig: { theme: codeTheme },
   },
 });
