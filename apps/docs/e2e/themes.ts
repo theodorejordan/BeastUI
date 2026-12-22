@@ -1,6 +1,6 @@
 import { readdirSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 import { STORAGE_KEY } from '../src/data/themes';
 
@@ -37,8 +37,8 @@ export async function open(page: Page, path: string, theme: string, mode: string
 }
 
 /** Waits until an island's JS is wired: Astro removes its ssr attribute once it has hydrated. */
-export async function hydrated(page: Page, inside: string): Promise<void> {
-  const island = page.locator('astro-island', { has: page.locator(inside) });
+export async function hydrated(page: Page, inside: string | Locator): Promise<void> {
+  const island = page.locator('astro-island', { has: typeof inside === 'string' ? page.locator(inside) : inside });
   await island.scrollIntoViewIfNeeded(); // client:visible islands hydrate only once seen
   await expect(island).not.toHaveAttribute('ssr');
 }

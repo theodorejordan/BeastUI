@@ -27,7 +27,9 @@ for (const { path, button } of OPEN) {
     for (const mode of MODES) {
       test(`axe: ${path} open, in ${theme}, ${mode}`, async ({ page }) => {
         await open(page, path, theme, mode);
-        await page.getByRole('button', { name: button }).click();
+        const trigger = page.getByRole('button', { name: button });
+        await hydrated(page, trigger);
+        await trigger.click();
         const dialog = page.getByRole('dialog');
         await expect(dialog).toBeVisible();
         await expectNoViolations(page, 'dialog[open]');
@@ -44,7 +46,9 @@ for (const theme of THEMES) {
   for (const mode of MODES) {
     test(`axe: /components/veil/ busy, in ${theme}, ${mode}`, async ({ page }) => {
       await open(page, '/components/veil/', theme, mode);
-      await page.getByRole('button', { name: 'Export folder' }).click();
+      const start = page.getByRole('button', { name: 'Export folder' });
+      await hydrated(page, start);
+      await start.click();
       const card = page.locator('.b-veil-card');
       await expect(card).toBeVisible();
       await expect(page.locator('.b-veil')).toHaveCSS('opacity', '1');
@@ -63,6 +67,7 @@ for (const theme of THEMES) {
     test(`axe: /components/tooltip/ open, in ${theme}, ${mode}`, async ({ page }) => {
       await open(page, '/components/tooltip/', theme, mode);
       const button = page.getByRole('button', { name: 'Download' });
+      await hydrated(page, button);
       await button.focus();
       await page.keyboard.press('Tab');
       await page.keyboard.press('Shift+Tab');
@@ -81,7 +86,9 @@ for (const theme of THEMES) {
   for (const mode of MODES) {
     test(`axe: /components/menu/ open, in ${theme}, ${mode}`, async ({ page }) => {
       await open(page, '/components/menu/', theme, mode);
-      await page.getByRole('button', { name: 'Actions' }).focus();
+      const trigger = page.getByRole('button', { name: 'Actions' });
+      await hydrated(page, trigger);
+      await trigger.focus();
       await page.keyboard.press('ArrowDown');
       const menu = page.getByRole('menu');
       await expect(menu).toBeVisible();
@@ -96,6 +103,7 @@ for (const theme of THEMES) {
     test(`axe: /components/multi-select/ open, in ${theme}, ${mode}`, async ({ page }) => {
       await open(page, '/components/multi-select/', theme, mode);
       const box = page.getByRole('button', { name: /^Export as/ });
+      await hydrated(page, box);
       await box.focus();
       await page.keyboard.press('ArrowDown');
       const list = page.getByRole('listbox', { name: 'Export as' });
@@ -110,7 +118,9 @@ for (const theme of THEMES) {
 
     test(`axe: /components/popover/ open, in ${theme}, ${mode}`, async ({ page }) => {
       await open(page, '/components/popover/', theme, mode);
-      await page.getByRole('button', { name: 'Filter' }).click();
+      const trigger = page.getByRole('button', { name: 'Filter' });
+      await hydrated(page, trigger);
+      await trigger.click();
       const box = page.getByRole('dialog', { name: 'Filter files' });
       await expect(box).toBeVisible();
       await expect(box).toHaveCSS('opacity', '1');
