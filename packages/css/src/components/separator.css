@@ -57,6 +57,8 @@
     &:not(hr, [data-variant], [data-orientation]) {
       display: flex;
       align-items: center;
+      /* In a flex row it would shrink to its label, and the line would have no length left. */
+      inline-size: 100%;
       gap: var(--b-space-3);
       border: 0;
       color: var(--b-color-text-muted);
