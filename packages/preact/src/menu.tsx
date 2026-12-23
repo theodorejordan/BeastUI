@@ -1,5 +1,5 @@
 /**
- * Menu: a list of actions opened by a button. The look lives in @beastui/css
+ * Menu: a list of actions opened by a button, or by a right-click on an area. The look lives in @beastui/css
  * (components/menu.css): class="b-menu".
  *
  * <Menu trigger={<Button>More</Button>}>
@@ -16,13 +16,17 @@
  *   button. The pointer moves the focus too: one highlight, never two.
  * - a disabled item stays in the list, faded, but the keys skip it and a click does nothing.
  *
+ * openOn="contextmenu": `trigger` is an area (a list, a Tree). A right-click opens the menu at the
+ * pointer; the Menu key or Shift+F10 opens it under the focused element, on the first item.
+ *
  * The button gets the ARIA attributes and popovertarget (cloneElement, no wrapper). The menu is
  * rendered right after it, so it inherits a data-theme set on an ancestor.
  */
-import type { ButtonHTMLAttributes, ComponentChildren, HTMLAttributes, JSX, VNode } from 'preact';
+import type { ButtonHTMLAttributes, ComponentChildren, HTMLAttributes, JSX, RefObject, VNode } from 'preact';
 import { cloneElement, createContext } from 'preact';
-import { useContext, useId, useRef } from 'preact/hooks';
-import { chain, hide, useFloating, type Align, type Side } from './floating';
+import { useContext, useEffect, useId, useRef } from 'preact/hooks';
+import { chain, hide, useFloating, type Align, type Origin, type Side } from './floating';
+import { place } from './position';
 import { moveFocus } from './roving';
 
 const MenuContext = createContext<{ close: () => void } | null>(null);
@@ -37,28 +41,93 @@ type MenuNative = Omit<
   'class' | 'className' | 'role' | 'children' | 'popover' | 'tabIndex' | 'onKeyDown' | 'aria-labelledby'
 >;
 
-export type MenuProps = MenuNative & {
-  /** One button. It keeps its own handlers. */
-  trigger: VNode<any>;
+type MenuCommon = MenuNative & {
   /** MenuItem, MenuSeparator, MenuGroup. */
   children: ComponentChildren;
-  /** The preferred side. It flips when there is no room. */
-  side?: Side;
-  /** Lined up with the button's start edge (default), its end edge, or centred on it. */
-  align?: Align;
   /** Called when it opens or closes, however that happened. */
   onOpenChange?: (open: boolean) => void;
 };
 
-export function Menu({
+type ButtonMenuProps = MenuCommon & {
+  /** `click` (default): `trigger` is a button. `contextmenu`: an area to right-click. */
+  openOn?: 'click';
+  /** One button. It keeps its own handlers. */
+  trigger: VNode<any>;
+  /** The preferred side. It flips when there is no room. */
+  side?: Side;
+  /** Lined up with the button's start edge (default), its end edge, or centred on it. */
+  align?: Align;
+  onBeforeOpen?: never;
+};
+
+type AreaMenuProps = MenuCommon & {
+  openOn: 'contextmenu';
+  /** The area: one element, or a component that passes its handlers on (Tree). */
+  trigger: VNode<any>;
+  /** Names the menu: there is no button to do it. */
+  'aria-label': string;
+  /**
+   * Called before it opens, with the element under the pointer (or the focused one): the place to
+   * note which row it is about. Return false to leave the browser's own menu.
+   */
+  onBeforeOpen?: (target: Element) => boolean | void;
+  side?: never;
+  align?: never;
+};
+
+export type MenuProps = ButtonMenuProps | AreaMenuProps;
+
+export function Menu(props: MenuProps): JSX.Element {
+  return props.openOn === 'contextmenu' ? <AreaMenu {...props} /> : <ButtonMenu {...props} />;
+}
+
+type BoxProps = MenuNative & {
+  box: RefObject<HTMLDivElement | null>;
+  close: () => void;
+  labelledBy?: string;
+  children: ComponentChildren;
+};
+
+/** The menu itself, the same whatever opened it. */
+function MenuBox({ box, close, labelledBy, children, ...rest }: BoxProps): JSX.Element {
+  const onKeyDown = (event: KeyboardEvent): void => {
+    const el = box.current;
+    if (!el) return;
+    if (moveFocus(event, items(el), true)) return;
+    if (event.key === 'Tab') {
+      // The APG lets Tab close the menu; focus goes back to where it was, not two stops away.
+      event.preventDefault();
+      close();
+    }
+  };
+
+  return (
+    <div
+      {...rest}
+      ref={box}
+      class="b-menu"
+      role="menu"
+      aria-labelledby={labelledBy}
+      popover="auto"
+      tabIndex={-1}
+      onKeyDown={onKeyDown}
+    >
+      <MenuContext.Provider value={{ close }}>{children}</MenuContext.Provider>
+    </div>
+  );
+}
+
+function ButtonMenu({
   trigger,
   children,
   side = 'bottom',
   align = 'start',
   onOpenChange,
   id,
+  openOn: _openOn,
+  onBeforeOpen: _onBeforeOpen,
   ...rest
-}: MenuProps): JSX.Element {
+}: ButtonMenuProps): JSX.Element {
   const props = trigger.props as Record<string, any>;
   const auto = useId();
   const triggerId: string = props.id ?? `${auto}-trigger`;
@@ -100,33 +169,110 @@ export function Menu({
     }),
   });
 
-  const onKeyDown = (event: KeyboardEvent): void => {
-    const el = box.current;
-    if (!el) return;
-    if (moveFocus(event, items(el), true)) return;
-    if (event.key === 'Tab') {
-      // The APG lets Tab close the menu; focus goes back to the button, not two stops away.
-      event.preventDefault();
-      close();
-    }
-  };
-
   return (
     <>
       {button}
-      <div
+      <MenuBox {...rest} id={menuId} box={box} close={close} labelledBy={triggerId}>
+        {children}
+      </MenuBox>
+    </>
+  );
+}
+
+/**
+ * macOS and Linux send contextmenu while the button is still down. The browser then takes its
+ * release for a click outside, and closes the menu that just opened: `again` reopens it, before
+ * the next paint. Windows sends it after the release: the next press ends the wait.
+ */
+function onRelease(again: () => void): () => void {
+  const stop = (): void => {
+    window.removeEventListener('pointerup', release, true);
+    window.removeEventListener('pointerdown', stop, true);
+  };
+  const release = (): void => {
+    stop();
+    again();
+  };
+  window.addEventListener('pointerup', release, true);
+  window.addEventListener('pointerdown', stop, true);
+  return stop;
+}
+
+function AreaMenu({
+  trigger,
+  children,
+  onOpenChange,
+  onBeforeOpen,
+  openOn: _openOn,
+  side: _side,
+  align: _align,
+  onContextMenu,
+  ...rest
+}: AreaMenuProps): JSX.Element {
+  const props = trigger.props as Record<string, any>;
+  const origin = useRef<Origin | null>(null);
+  const told = useRef(false);
+  const { box } = useFloating('', 'bottom', 'start', (isOpen) => {
+    // Reopened on release (below): the app saw it open once, it isn't told twice.
+    if (told.current !== isOpen) onOpenChange?.(isOpen);
+    told.current = isOpen;
+  }, origin);
+  const stopWaiting = useRef<(() => void) | null>(null);
+  useEffect(() => () => stopWaiting.current?.(), []);
+
+  const close = (): void => hide(box.current, '', origin.current);
+
+  const show = (el: HTMLElement, pointer: boolean): void => {
+    if (!origin.current) return;
+    if (!el.matches(':popover-open')) el.showPopover();
+    place(origin.current.anchor, el, 'bottom', 'start');
+    // Now, not on `toggle`: the Menu key's own contextmenu event then lands in the menu.
+    ((pointer ? null : items(el)[0]) ?? el).focus();
+  };
+
+  /** At `point`, or under `target` when a key opened it. */
+  const openAt = (event: Event, target: Element, point: { x: number; y: number } | null): void => {
+    const el = box.current;
+    // Already handled: by the app, or by a smaller area inside this one.
+    if (!el || event.defaultPrevented || onBeforeOpen?.(target) === false) return;
+    event.preventDefault();
+    const active = document.activeElement;
+    // Safari doesn't focus a clicked button: fall back on the nearest thing that takes the focus.
+    const back =
+      active && active !== document.body && !el.contains(active)
+        ? active
+        : target.closest('button, a[href], input, select, textarea, [tabindex]');
+    origin.current = { anchor: point ?? target, back: back as HTMLElement | null };
+    show(el, point !== null);
+    stopWaiting.current?.();
+    if (point) stopWaiting.current = onRelease(() => show(el, true));
+  };
+
+  const area = cloneElement(trigger, {
+    onContextMenu: chain(props.onContextMenu, (event: MouseEvent) => {
+      // Chromium says -1 when the event came from a key: its position is the middle of the area.
+      const point = event.button === -1 ? null : { x: event.clientX, y: event.clientY };
+      openAt(event, event.target as Element, point);
+    }),
+    onKeyDown: chain(props.onKeyDown, (event: KeyboardEvent) => {
+      // Not every browser turns these keys into a contextmenu event.
+      if (event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey)) {
+        openAt(event, event.target as Element, null);
+      }
+    }),
+  });
+
+  return (
+    <>
+      {area}
+      <MenuBox
         {...rest}
-        ref={box}
-        id={menuId}
-        class="b-menu"
-        role="menu"
-        aria-labelledby={triggerId}
-        popover="auto"
-        tabIndex={-1}
-        onKeyDown={onKeyDown}
+        box={box}
+        close={close}
+        onContextMenu={chain(onContextMenu as any, (event: MouseEvent) => event.preventDefault())}
       >
-        <MenuContext.Provider value={{ close }}>{children}</MenuContext.Provider>
-      </div>
+        {children}
+      </MenuBox>
     </>
   );
 }

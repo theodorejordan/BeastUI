@@ -7,6 +7,7 @@ import { Button } from './button';
 import { Menu, MenuGroup, MenuItem, MenuSeparator } from './menu';
 import { Modal } from './modal';
 import { Popover } from './popover';
+import { Tree } from './tree';
 
 const root = document.body.appendChild(document.createElement('div'));
 afterEach(() => {
@@ -181,6 +182,143 @@ describe('Menu', () => {
     await settle();
     expect(isOpen(menu())).toBe(false);
     expect((document.querySelector('dialog') as HTMLDialogElement).open).toBe(true);
+  });
+});
+
+describe('Menu on right-click', () => {
+  const box = (): HTMLElement => document.querySelector('[data-test-context-menu-box]')!;
+  const area = (): HTMLElement => document.querySelector('[data-test-context-menu-target]')!;
+  const row = (): HTMLElement => document.querySelector('[data-test-context-menu-row]')!;
+  const at = (x: number, y: number) => userEvent.click(area(), { button: 'right', position: { x, y } });
+
+  function Area(props: { onBeforeOpen?: (el: Element) => boolean | void; onOpenChange?: (open: boolean) => void; onSelect?: () => void }) {
+    return (
+      <Menu
+        openOn="contextmenu"
+        aria-label="Row actions"
+        data-test-context-menu-box=""
+        onBeforeOpen={props.onBeforeOpen}
+        onOpenChange={props.onOpenChange}
+        trigger={
+          <div data-test-context-menu-target="" style={{ inlineSize: '300px', blockSize: '200px' }}>
+            <button type="button" data-test-context-menu-row="">
+              Row
+            </button>
+          </div>
+        }
+      >
+        <MenuItem onSelect={props.onSelect}>Rename</MenuItem>
+        <MenuItem>Delete</MenuItem>
+      </Menu>
+    );
+  }
+
+  it('opens at the pointer, no item lit, and a second right-click moves it', async () => {
+    const onOpenChange = vi.fn();
+    render(<Area onOpenChange={onOpenChange} />, root);
+    const a = area().getBoundingClientRect();
+    await at(50, 60);
+    await settle();
+    expect(isOpen(box())).toBe(true);
+    expect(box().getAttribute('role')).toBe('menu');
+    expect(box().getAttribute('aria-label')).toBe('Row actions');
+    expect(document.activeElement).toBe(box());
+    expect(box().getBoundingClientRect().left).toBeCloseTo(a.left + 50, 0);
+    expect(box().getBoundingClientRect().top).toBeCloseTo(a.top + 60, 0);
+    await at(20, 40);
+    await settle();
+    expect(isOpen(box())).toBe(true);
+    expect(box().getBoundingClientRect().left).toBeCloseTo(a.left + 20, 0);
+    expect(box().getBoundingClientRect().top).toBeCloseTo(a.top + 40, 0);
+    expect(onOpenChange.mock.calls).toEqual([[true]]);
+  });
+
+  it.each(['{Shift>}{F10}{/Shift}', '{ContextMenu}'])('%s opens it under the focused element, on the first item', async (keys) => {
+    render(<Area />, root);
+    row().focus();
+    await userEvent.keyboard(keys);
+    await settle();
+    expect(isOpen(box())).toBe(true);
+    expect(focused()).toBe('Rename');
+    const r = row().getBoundingClientRect();
+    expect(box().getBoundingClientRect().left).toBeCloseTo(Math.max(r.left, 8), 0);
+    expect(box().getBoundingClientRect().top).toBeGreaterThan(r.bottom);
+    await userEvent.keyboard('{ArrowDown}');
+    expect(focused()).toBe('Delete');
+  });
+
+  it.each(['{Escape}', '{Tab}', '{Enter}'])('%s closes it, focus back where it was', async (key) => {
+    const onSelect = vi.fn();
+    render(<Area onSelect={onSelect} />, root);
+    row().focus();
+    await userEvent.keyboard('{Shift>}{F10}{/Shift}');
+    await settle();
+    await userEvent.keyboard(key);
+    await settle();
+    expect(isOpen(box())).toBe(false);
+    expect(document.activeElement).toBe(row());
+    expect(onSelect).toHaveBeenCalledTimes(key === '{Enter}' ? 1 : 0);
+  });
+
+  it('stays on the screen near its bottom right corner', async () => {
+    render(<Area />, root);
+    const x = document.documentElement.clientWidth - 3;
+    const y = window.innerHeight - 3;
+    area().dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, button: 2, clientX: x, clientY: y }));
+    await settle();
+    const b = box().getBoundingClientRect();
+    expect(b.right).toBeLessThanOrEqual(x);
+    expect(b.bottom).toBeLessThanOrEqual(y + 1);
+  });
+
+  it('stays open when the release closes it (Firefox, Safari), and says it opened once', async () => {
+    const onOpenChange = vi.fn();
+    render(<Area onOpenChange={onOpenChange} />, root);
+    area().dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, button: 2, clientX: 50, clientY: 60 }));
+    await settle();
+    // What those browsers do just before they send pointerup.
+    box().hidePopover();
+    area().dispatchEvent(new PointerEvent('pointerup', { bubbles: true, button: 2 }));
+    await settle();
+    expect(isOpen(box())).toBe(true);
+    expect(document.activeElement).toBe(box());
+    expect(onOpenChange.mock.calls).toEqual([[true]]);
+  });
+
+  it('a scroll closes it', async () => {
+    render(<Area />, root);
+    await at(50, 60);
+    await settle();
+    window.dispatchEvent(new Event('scroll'));
+    await settle();
+    expect(isOpen(box())).toBe(false);
+  });
+
+  it('onBeforeOpen: false leaves the native menu', async () => {
+    render(<Area onBeforeOpen={() => false} />, root);
+    const event = new MouseEvent('contextmenu', { bubbles: true, cancelable: true, button: 2 });
+    row().dispatchEvent(event);
+    await settle();
+    expect(event.defaultPrevented).toBe(false);
+    expect(isOpen(box())).toBe(false);
+  });
+
+  it('around a Tree: the row under the pointer gives its id', async () => {
+    const seen = vi.fn();
+    render(
+      <Menu
+        openOn="contextmenu"
+        aria-label="Folder actions"
+        trigger={<Tree items={[{ id: 'f-1', label: 'Finance' }]} />}
+        onBeforeOpen={(el) => seen(el.closest<HTMLElement>('[data-item]')?.dataset.item)}
+      >
+        <MenuItem>New folder</MenuItem>
+      </Menu>,
+      root,
+    );
+    await userEvent.click(page.getByRole('button', { name: 'Finance' }), { button: 'right' });
+    await settle();
+    expect(seen).toHaveBeenCalledExactlyOnceWith('f-1');
   });
 });
 

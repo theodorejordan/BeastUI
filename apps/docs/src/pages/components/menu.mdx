@@ -2,9 +2,10 @@
 layout: ../../layouts/Docs.astro
 group: Actions
 title: Menu
-description: "A list of actions opened by a button."
+description: "A list of actions opened by a button or a right-click."
 ---
 import Demo from '../../components/Demo.astro';
+import ContextMenuDemo from '../../components/ContextMenuDemo';
 import MenuDemo from '../../components/MenuDemo';
 import Pre from '../../components/Pre.astro';
 
@@ -48,12 +49,42 @@ When a thing has more actions than you want to show as buttons, or the actions a
 - The content is a form, text or anything that isn't an action: use a popover. Arrow keys and screen readers treat a menu as a list of commands, nothing else.
 - Choosing a value for a field: a select.
 
+## Examples
+
+### On right-click
+
+With `openOn="contextmenu"`, `trigger` is an area instead of a button. Right-click a folder, or focus one and press Shift+F10.
+
+<Demo preact={`
+const [folder, setFolder] = useState('');
+
+<Menu
+  openOn="contextmenu"
+  aria-label="Folder actions"
+  trigger={<Tree items={folders} aria-label="Folders" />}
+  onBeforeOpen={(target) => {
+    const row = target.closest('[data-item]');
+    if (!row) return false;
+    setFolder(row.dataset.item);
+  }}
+>
+  <MenuItem onSelect={() => create(folder)}>New folder</MenuItem>
+  <MenuItem onSelect={() => rename(folder)}>Rename</MenuItem>
+  <MenuSeparator />
+  <MenuItem tone="danger" onSelect={() => remove(folder)}>Delete</MenuItem>
+</Menu>
+`}><ContextMenuDemo client:visible /></Demo>
+
+Nothing on screen says a right-click works, and Safari on iPhone has no such event. Offer the same actions somewhere visible too.
+
 ## How it behaves
 
 - The pointer and the arrow keys move the same highlight: there is never one item under the pointer and another under the keyboard.
 - A click outside, Escape or Tab closes it. Escape closes only the menu: a modal around it stays open.
 - Choosing an item closes the menu, gives focus back to the button, then runs the action. An action that opens a modal gets the focus.
 - It is never cut by a scrolling box or a table cell: it lives in the top layer.
+
+- On right-click it opens at the pointer, and a scroll closes it. In Firefox, Shift + right-click always shows the browser's own menu.
 
 ## Writing it
 
@@ -78,6 +109,8 @@ When a thing has more actions than you want to show as buttons, or the actions a
 | Home, End | | First, last item |
 | A letter | | The next item starting with it |
 | Escape, Tab | | Closes, focus back on the button |
+
+On a right-click area, the Menu key or Shift+F10 opens it under the focused element, on the first item. Closing gives the focus back to that element.
 
 A disabled item stays in the list, faded, so the user sees it exists. The keys skip it.
 
@@ -111,10 +144,13 @@ import { Button, Menu, MenuGroup, MenuItem, MenuSeparator } from '@beastui/preac
 
 | `Menu` | Type | Default | |
 |---|---|---|---|
-| `trigger` | one element | required | The button. It gets the ARIA attributes; its own handlers still run. |
+| `trigger` | one element | required | The button. It gets the ARIA attributes; its own handlers still run. With `openOn="contextmenu"`, the area to right-click. |
+| `openOn` | `'click' \| 'contextmenu'` | `'click'` | What opens it: a click on the button, or a right-click in the area. |
+| `onBeforeOpen` | `(target) => boolean \| void` | | `contextmenu` only. Gets the element under the pointer, or the focused one. Return `false` to leave the browser's own menu. |
+| `aria-label` | `string` | | Required with `contextmenu`: names the menu, since no button does. |
 | `children` | items | required | `MenuItem`, `MenuSeparator`, `MenuGroup`. |
-| `side` | `'bottom' \| 'top'` | `'bottom'` | The preferred side. It flips when there is no room. |
-| `align` | `'start' \| 'end' \| 'center'` | `'start'` | Which edge of the button it lines up with. `end` for a button at the end of a row. |
+| `side` | `'bottom' \| 'top'` | `'bottom'` | `click` only. The preferred side. It flips when there is no room. |
+| `align` | `'start' \| 'end' \| 'center'` | `'start'` | `click` only. Which edge of the button it lines up with. `end` for a button at the end of a row. |
 | `onOpenChange` | `(open) => void` | | Called when it opens or closes, however that happened. |
 | `...rest` | | | Any other native attribute lands on the menu's box, not the button: `id`, `data-*`, `aria-*`. An `id` of your own names the box. |
 
