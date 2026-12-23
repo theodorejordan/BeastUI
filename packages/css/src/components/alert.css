@@ -89,12 +89,16 @@
 
   .b-alert-title {
     margin: 0;
+    /* A long path or command breaks. Not break-word: only anywhere lets the box get narrower
+       than its longest word, in a grid or a flex row. */
+    overflow-wrap: anywhere;
     color: var(--b-alert-accent);
     font-weight: var(--b-font-weight-medium);
   }
 
   .b-alert-description {
     margin: 0;
+    overflow-wrap: anywhere;
 
     & p {
       margin: 0;
