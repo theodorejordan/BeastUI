@@ -245,6 +245,7 @@ In plain HTML the arrow does nothing on its own: set `aria-expanded` and show or
 | `<button class="b-tree-toggle" data-group>` with the arrow and a `<span>` label | A group: the whole row folds it, its label in line with the names. |
 | `aria-current="true"` on the name | Chosen: the tint, kept, and a bold edge on the left. |
 | `data-trail` on a row | A parent of the chosen item, open or closed: keeps the tint, without the edge. `Tree` sets it. |
+| `data-item` on a row | The item's id. `Tree` sets it, so a [right-click menu](../menu/#on-right-click) knows which row it is about. |
 | `<span class="b-tree-count">` | A muted number on the right, tabular figures. |
 
 ## In Preact

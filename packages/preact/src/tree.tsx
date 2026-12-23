@@ -6,6 +6,8 @@
  *
  * Which branches are open is kept here, or by the app: pass `open` and `onOpenChange` (to
  * remember them between visits, for instance). The chosen item is always the app's.
+ *
+ * Each row carries data-item, its item's id: a right-click menu reads it to know the row.
  */
 import type { HTMLAttributes, JSX } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
@@ -87,7 +89,7 @@ export function Tree({
     const expanded = branch && open.has(item.id);
     return (
       <li key={item.id}>
-        <div class="b-tree-row" data-trail={trail.has(item.id) || undefined} style={{ '--b-tree-level': level }}>
+        <div class="b-tree-row" data-item={item.id} data-trail={trail.has(item.id) || undefined} style={{ '--b-tree-level': level }}>
           {item.group ? (
             <button
               type="button"
