@@ -39,6 +39,15 @@ describe('Notifications', () => {
     await expect.poll(() => page.getByRole('alert').element().textContent).toBe('Couldn’t upload Logo.svg');
   });
 
+  it('breaks a long word, so the Dismiss button stays on screen', async () => {
+    render(<Notifications />, root);
+    const path = `/Users/${'averylongfoldername'.repeat(8)}/file.wav`;
+    notify({ title: path, message: path, duration: null });
+    const close = page.getByRole('button', { name: 'Dismiss' });
+    await expect.element(close).toBeVisible();
+    expect(close.element().getBoundingClientRect().right).toBeLessThanOrEqual(window.innerWidth);
+  });
+
   it('leaves on its own after its duration, error and actions included; null stays', async () => {
     render(<Notifications />, root);
     notify({ message: 'Saved', duration: 60 });
