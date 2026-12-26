@@ -1,5 +1,19 @@
 # @beastui/css
 
+## 0.4.0
+
+### Minor Changes
+
+- 7c0bf04: An app can set its own accent: `--b-color-accent` and `--b-color-on-accent` colour the primary button and what is on or chosen (checkbox, radio, switch, slider, progress, multi-select). `--b-font-family-control` and `--b-font-family-title` set the typeface of controls and titles, `--b-seg-fill` fills the picked segmented option. Nothing changes by default.
+- 77db8cd: `RadioGroup` takes a `hint` and an `error`. `Select` takes groups of options. `Tooltip` takes `align`. `Field`, `RadioGroup`, `SegmentedControl`, `MultiSelect` and `Tree` pass `id`, `data-*` and `aria-*` to their element.
+  
+  A disabled radio group now fades its legend and options, not its whole box.
+- 7b933de: New `Separator`: a line or a dot, between blocks or inside a row, with an optional label. New tokens `size.dot` and `size.dot-small`.
+
+### Patch Changes
+
+- da7fd49: `Alert` and `Notifications` break a long word, such as a file path, so the box keeps its width and the Dismiss button stays on screen.
+
 ## 0.3.1
 
 ### Patch Changes
