@@ -1,5 +1,12 @@
 # @beastui/tokens
 
+## 0.4.0
+
+### Minor Changes
+
+- 7c0bf04: An app can set its own accent: `--b-color-accent` and `--b-color-on-accent` colour the primary button and what is on or chosen (checkbox, radio, switch, slider, progress, multi-select). `--b-font-family-control` and `--b-font-family-title` set the typeface of controls and titles, `--b-seg-fill` fills the picked segmented option. Nothing changes by default.
+- 7b933de: New `Separator`: a line or a dot, between blocks or inside a row, with an optional label. New tokens `size.dot` and `size.dot-small`.
+
 ## 0.3.1
 
 ### Patch Changes
