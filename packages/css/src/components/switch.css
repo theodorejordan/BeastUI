@@ -64,8 +64,8 @@
         background-color var(--b-duration-1) var(--b-easing-move);
     }
 
-    &:hover:not(:disabled),
-    .b-choice:hover > &:not(:disabled) {
+    &:hover:not(:disabled, :checked),
+    .b-choice:hover > &:not(:disabled, :checked) {
       border-color: var(--b-color-text);
 
       &::before {
@@ -75,11 +75,11 @@
 
     /* The thumb travels the inside width, minus itself. Logical: it goes left in RTL. */
     &:checked {
-      border-color: var(--b-color-text);
-      background: var(--b-color-text);
+      border-color: var(--b-color-accent);
+      background: var(--b-color-accent);
 
       &::before {
-        background: var(--b-color-on-ink);
+        background: var(--b-color-on-accent);
         translate: calc(var(--b-switch-width) - 2 * var(--b-line-stroke) - 2 * var(--b-switch-air) - var(--b-switch-thumb));
       }
       &:dir(rtl)::before {
@@ -89,7 +89,7 @@
     /* On + hover keeps the on-ink thumb. */
     &:checked:hover:not(:disabled)::before,
     .b-choice:hover > &:checked:not(:disabled)::before {
-      background: var(--b-color-on-ink);
+      background: var(--b-color-on-accent);
     }
 
     &:disabled {

@@ -58,12 +58,12 @@
     --b-slider-thumb-h: var(--b-slider-knob, var(--b-size-glyph));
     --b-slider-thumb-radius: 50%;
     --b-slider-thumb-bg: var(--b-color-surface-card);
-    --b-slider-thumb-line: var(--b-line-bold) solid var(--b-color-text);
+    --b-slider-thumb-line: var(--b-line-bold) solid var(--b-color-accent);
     /* Where the fill ends: under the thumb's centre, which travels the width minus itself. */
     --b-slider-at: calc(var(--b-slider-thumb-w) / 2 + var(--b-slider-value) * (100% - var(--b-slider-thumb-w)));
     --b-slider-paint: linear-gradient(
       var(--b-slider-dir, to right),
-      var(--b-color-text) var(--b-slider-at),
+      var(--b-color-accent) var(--b-slider-at),
       var(--b-slider-tint) var(--b-slider-at)
     );
 
@@ -139,7 +139,7 @@
   .b-slider::-moz-range-progress {
     block-size: var(--b-slider-track);
     border-radius: var(--b-slider-track-radius);
-    background: var(--b-color-text);
+    background: var(--b-color-accent);
   }
   .b-slider::-moz-range-thumb {
     box-sizing: border-box;

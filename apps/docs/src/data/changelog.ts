@@ -35,6 +35,29 @@ export const KINDS: { kind: Kind; label: string; summary: [string, string] }[] =
 
 export const changelog: Release[] = [
   {
+    version: '0.4.0',
+    date: '2026-12-26',
+    components: [
+      {
+        name: 'General',
+        features: [
+          '`--b-color-accent` and `--b-color-on-accent`: a colour of your own on the primary button and on what is on or chosen; the ink by default',
+          '`--b-font-family-control` and `--b-font-family-title`: the typeface of controls and of titles',
+          '`Field`, `RadioGroup`, `SegmentedControl`, `MultiSelect` and `Tree` pass `id`, `data-*` and `aria-*` to their element',
+        ],
+      },
+      { name: 'Segmented control', features: ['`--b-seg-fill`, `--b-seg-line` and `--b-seg-fg` fill the picked option; outlined by default'] },
+      { name: 'Separator', features: ['New: a line or a dot, between blocks or inside a row, with an optional label'] },
+      { name: 'Menu', features: ['`openOn="contextmenu"` opens it on right-click, and `onBeforeOpen` tells which element it is about'] },
+      { name: 'Tree', features: ['Rows carry the id of their item in `data-item`'] },
+      { name: 'Select', features: ['Groups of options'] },
+      { name: 'Tooltip', features: ['`align`'] },
+      { name: 'Radio', features: ['`hint` and `error`'], visuals: ['A disabled group fades its legend and options, not its whole box'] },
+      { name: 'Alert', fixes: ['A long word, such as a file path, breaks instead of widening the box'] },
+      { name: 'Notification', fixes: ['A long word breaks, so the Dismiss button stays on screen'] },
+    ],
+  },
+  {
     version: '0.3.1',
     date: '2026-12-21',
     components: [

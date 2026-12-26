@@ -59,7 +59,7 @@
     border: 0;
     background: none;
     color: var(--b-color-text-muted);
-    font: var(--b-font-weight-medium) var(--b-font-size-2) / 1 var(--b-font-family-ui);
+    font: var(--b-font-weight-medium) var(--b-font-size-2) / 1 var(--b-font-family-control);
     text-transform: var(--b-case);
     white-space: nowrap;
     cursor: pointer;

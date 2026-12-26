@@ -13,8 +13,8 @@
  *
  * Native radios, visually hidden but focusable: arrow keys, one tab stop, form values and the
  * "1 of 3" announcement come from the browser (WAI-ARIA APG, radio group).
- * The picked option has no fill: one outline (the thumb) slides between options. Its place comes
- * from @beastui/preact, which sets --b-seg-x, --b-seg-w and data-thumb, and data-jump when the
+ * The picked option has no fill by default (--b-seg-fill, for an app that wants one): one outline
+ * (the thumb) slides between options. Its place comes from @beastui/preact, which sets --b-seg-x, --b-seg-w and data-thumb, and data-jump when the
  * value changed without the user (no slide then). Without JS the picked
  * option draws its own outline, so the control still works server-rendered.
  *
@@ -33,7 +33,14 @@
     /* The options' corners: concentric with the frame's inner edge. */
     --b-seg-radius: max(var(--b-radius-control) - var(--b-line-hair) - var(--b-seg-gap), 0px);
 
+    /* The picked option: outlined, no fill. An app that wants it filled sets these three on .b-seg. */
+    --b-seg-fill: transparent;
+    --b-seg-line: var(--b-color-border-strong);
+    --b-seg-fg: var(--b-color-text);
+
     position: relative;
+    /* The thumb slides under the labels, inside the control's own stack. */
+    isolation: isolate;
     display: inline-flex;
     width: fit-content;
     height: var(--b-size-control);
@@ -44,6 +51,7 @@
 
     & > label {
       position: relative;
+      z-index: 1;
       display: inline-flex;
       align-items: center;
       height: 100%;
@@ -52,7 +60,7 @@
       border-radius: var(--b-seg-radius);
       color: var(--b-color-text-muted);
       /* The button's text: a segmented control sits in a row of buttons. */
-      font: var(--b-font-weight-medium) var(--b-font-size-2) / 1 var(--b-font-family-ui);
+      font: var(--b-font-weight-medium) var(--b-font-size-2) / 1 var(--b-font-family-control);
       text-transform: var(--b-case);
       white-space: nowrap;
       cursor: pointer;
@@ -107,12 +115,18 @@
       color: var(--b-color-text);
       background: var(--b-color-hover);
     }
-    /* Picked: full-ink text and an outline at 3:1, not only a tint. No fill. */
-    & > label:has(:checked) {
-      color: var(--b-color-text);
+    /* Picked: full-ink text and an outline at 3:1, not only a tint. No fill by default. */
+    & > label:has(:checked),
+    & > label:has(:checked):hover:not(:has(:disabled)) {
+      color: var(--b-seg-fg);
     }
     &:not([data-thumb]) > label:has(:checked) {
-      border-color: var(--b-color-border-strong);
+      border-color: var(--b-seg-line);
+      background: var(--b-seg-fill);
+    }
+    /* The hover tint, over the fill. */
+    &:not([data-thumb]) > label:has(:checked):hover:not(:has(:disabled)) {
+      background: linear-gradient(var(--b-color-hover) 0 0) var(--b-seg-fill);
     }
     /* The radio is invisible, so its label carries the focus ring (base.css values). */
     & > label:has(:focus-visible) {
@@ -132,8 +146,9 @@
     left: 0;
     width: var(--b-seg-w, 0px);
     transform: translateX(var(--b-seg-x, 0px));
-    border: var(--b-line-stroke) solid var(--b-color-border-strong);
+    border: var(--b-line-stroke) solid var(--b-seg-line);
     border-radius: var(--b-seg-radius);
+    background: var(--b-seg-fill);
     pointer-events: none;
     transition:
       transform var(--b-duration-3) var(--b-easing-move),

@@ -78,7 +78,7 @@
     border-radius: var(--b-radius-control);
     background: var(--b-color-surface-card);
     color: var(--b-color-text);
-    font: var(--b-font-weight-regular) var(--b-font-size-2) / var(--b-font-line-height-2) var(--b-font-family-ui);
+    font: var(--b-font-weight-regular) var(--b-font-size-2) / var(--b-font-line-height-2) var(--b-font-family-control);
     transition: border-color var(--b-duration-1) var(--b-easing-move);
 
     &:is(input[type='number'], :has(> input[type='number'])) {

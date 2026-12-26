@@ -72,21 +72,21 @@
       content: '';
       width: var(--b-size-glyph);
       height: var(--b-size-glyph);
-      background: var(--b-color-on-ink);
+      background: var(--b-color-on-accent);
       mask: var(--b-check-tick) center / 100% no-repeat;
       scale: 0;
       transition: scale var(--b-duration-1) var(--b-easing-move);
     }
 
-    &:hover:not(:disabled),
-    .b-choice:hover > &:not(:disabled) {
+    &:hover:not(:disabled, :checked, :indeterminate),
+    .b-choice:hover > &:not(:disabled, :checked, :indeterminate) {
       border-color: var(--b-color-text);
     }
 
     /* On: a filled ink box, not only a tick, so the state reads at a glance and in a column. */
     &:is(:checked, :indeterminate) {
-      border-color: var(--b-color-text);
-      background: var(--b-color-text);
+      border-color: var(--b-color-accent);
+      background: var(--b-color-accent);
 
       &::before {
         scale: 1;

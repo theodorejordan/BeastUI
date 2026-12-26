@@ -112,6 +112,8 @@ The CSS alone gives a working control: the picked option draws its own outline. 
 | `disabled` on the radio | The option fades. |
 | `<span class="b-seg-thumb" aria-hidden="true">` + `data-thumb` + `--b-seg-x`, `--b-seg-w` on the frame | The sliding outline, placed by script. Without `data-thumb`, it stays hidden. |
 
+The picked option is outlined. To fill it instead, set `--b-seg-fill` (the fill), `--b-seg-line` (its outline) and `--b-seg-fg` (its text) on `.b-seg` in your own CSS.
+
 ## In Preact
 
 ```tsx

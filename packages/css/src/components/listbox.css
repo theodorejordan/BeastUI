@@ -106,19 +106,19 @@
       content: '';
       width: var(--b-size-glyph);
       height: var(--b-size-glyph);
-      background: var(--b-color-on-ink);
+      background: var(--b-color-on-accent);
       mask: var(--b-listbox-tick) center / 100% no-repeat;
       scale: 0;
       transition: scale var(--b-duration-1) var(--b-easing-move);
     }
 
-    .b-listbox-option:is(:hover, :focus):not([aria-disabled='true']) > & {
+    .b-listbox-option:is(:hover, :focus):not([aria-disabled='true'], [aria-selected='true']) > & {
       border-color: var(--b-color-text);
     }
 
     .b-listbox-option[aria-selected='true'] > & {
-      border-color: var(--b-color-text);
-      background: var(--b-color-text);
+      border-color: var(--b-color-accent);
+      background: var(--b-color-accent);
 
       &::before {
         scale: 1;

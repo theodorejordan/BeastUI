@@ -17,7 +17,7 @@
 @layer beast.components {
   .b-btn {
     /* The button's own type. No theme changes it, so these are not tokens; an app can still override them on .b-btn. */
-    --b-btn-font: var(--b-font-family-ui);
+    --b-btn-font: var(--b-font-family-control);
     --b-btn-weight: var(--b-font-weight-medium);
     --b-btn-size: var(--b-font-size-2);
     --b-btn-track: 0;
@@ -58,11 +58,11 @@
     }
 
     &[data-variant='primary'] {
-      --b-btn-fg: var(--b-color-on-ink);
-      background: var(--b-color-text);
+      --b-btn-fg: var(--b-color-on-accent);
+      background: var(--b-color-accent);
     }
     &[data-variant='primary']:hover:not(:disabled, [aria-disabled='true']) {
-      background: color-mix(in srgb, var(--b-color-text) 84%, var(--b-color-surface));
+      background: color-mix(in srgb, var(--b-color-accent) 84%, var(--b-color-surface));
     }
     &[data-variant='secondary'] {
       border-color: var(--b-color-border-strong);

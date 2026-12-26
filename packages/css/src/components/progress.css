@@ -39,7 +39,7 @@
       inset-inline-start: 0;
       inline-size: calc(clamp(0, var(--b-progress-value, 0), 100) * 1%);
       border-radius: inherit;
-      background: var(--b-color-text);
+      background: var(--b-color-accent);
       transition: inline-size var(--b-duration-4) var(--b-easing-move);
     }
 
