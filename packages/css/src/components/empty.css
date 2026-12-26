@@ -60,7 +60,7 @@
   }
 
   .b-empty-title {
-    font: var(--b-font-weight-medium) var(--b-font-size-2) / var(--b-font-line-height-2) var(--b-font-family-ui);
+    font: var(--b-font-weight-medium) var(--b-font-size-2) / var(--b-font-line-height-2) var(--b-font-family-title);
   }
 
   .b-empty-description {

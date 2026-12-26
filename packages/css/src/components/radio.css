@@ -104,19 +104,19 @@
       width: var(--b-space-1-5);
       height: var(--b-space-1-5);
       border-radius: 50%;
-      background: var(--b-color-on-ink);
+      background: var(--b-color-on-accent);
       scale: 0;
       transition: scale var(--b-duration-1) var(--b-easing-move);
     }
 
-    &:hover:not(:disabled),
-    .b-choice:hover > &:not(:disabled) {
+    &:hover:not(:disabled, :checked),
+    .b-choice:hover > &:not(:disabled, :checked) {
       border-color: var(--b-color-text);
     }
 
     &:checked {
-      border-color: var(--b-color-text);
-      background: var(--b-color-text);
+      border-color: var(--b-color-accent);
+      background: var(--b-color-accent);
 
       &::before {
         scale: 1;

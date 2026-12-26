@@ -95,7 +95,7 @@
   .b-modal-title {
     margin: 0;
     text-transform: var(--b-case);
-    font: var(--b-font-weight-medium) var(--b-font-size-3) / var(--b-font-line-height-3) var(--b-font-family-ui);
+    font: var(--b-font-weight-medium) var(--b-font-size-3) / var(--b-font-line-height-3) var(--b-font-family-title);
   }
 
   /* The quiet button's box reaches past the inset by the space around its glyph: the X lines up

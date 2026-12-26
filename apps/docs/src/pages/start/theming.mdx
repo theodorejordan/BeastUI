@@ -80,3 +80,18 @@ A theme is a set of [tokens](../tokens/). To change one value, override its vari
   --b-radius-control: 4px;
 }
 ```
+
+### A colour and a typeface of your own
+
+The primary button and everything that is on or chosen (checkbox, radio, switch, slider, progress) share one fill, the accent. It is the ink by default. Set it with the colour of the text and marks on it:
+
+```css
+:root {
+  --b-color-accent: #c4263a;
+  --b-color-on-accent: #f6ecd6;
+}
+```
+
+Keep 4.5:1 between the two, and 3:1 between the accent and the ground: BeastUI only checks its own values.
+
+`--b-font-family-control` sets the typeface of buttons, tabs, segmented options and fields, `--b-font-family-title` that of titles in modals, empty states and veils. Both are the interface typeface by default.

@@ -119,6 +119,14 @@
         "alpha": 0.32
       }
     },
+    "accent": {
+      "$description": "The fill of what is chosen or on, and of the primary button. Ink by default; an app with a colour of its own sets it, with on-accent.",
+      "$value": "{color.text}"
+    },
+    "on-accent": {
+      "$description": "Text and marks on the accent: 4.5:1 on it.",
+      "$value": "{color.on-ink}"
+    },
     "focus": {
       "$value": "{color.text}"
     },

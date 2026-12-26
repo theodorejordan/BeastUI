@@ -85,7 +85,7 @@
 
   .b-veil-title {
     margin: 0;
-    font: var(--b-font-weight-medium) var(--b-font-size-3) / var(--b-font-line-height-3) var(--b-font-family-ui);
+    font: var(--b-font-weight-medium) var(--b-font-size-3) / var(--b-font-line-height-3) var(--b-font-family-title);
   }
 
   .b-veil-body {

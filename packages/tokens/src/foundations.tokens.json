@@ -291,6 +291,14 @@
           "monospace"
         ]
       },
+      "control": {
+        "$description": "Buttons, tabs, segmented options, fields and selects.",
+        "$value": "{font.family.ui}"
+      },
+      "title": {
+        "$description": "Titles of modals, empty states and veils.",
+        "$value": "{font.family.ui}"
+      },
       "num": {
         "$value": "{font.family.ui}"
       }
